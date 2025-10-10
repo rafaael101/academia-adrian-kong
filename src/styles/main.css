@@ -88,6 +88,7 @@ button {
     max-width: 450px;
     position: relative;
     bottom: 30px;
+    right: 35px; /* mover a la izq */
 }
 
 .hero-content {
@@ -139,4 +140,13 @@ button {
 
 .logo .logo-highlight {
     color: var(--light-slate);
+}
+
+/* --- Estilo para el enlace del logo --- */
+.logo a {
+    text-decoration: none; /* Quita el subrayado */
+    color: inherit;        /* Hace que el texto herede el color de su contenedor */
+    display: flex;         /* Mantiene la imagen y el texto alineados */
+    align-items: center;
+    gap: 15px;
 }
