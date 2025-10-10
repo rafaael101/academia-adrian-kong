@@ -1,0 +1,142 @@
+/* --- Reseteo Básico y Variables de Color --- */
+:root {
+    --dark-blue: #0f1934;
+    --light-slate: #fbfcfb;
+    --slate: #e1e3e1;
+    --gold: #e8cb49;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-blue);
+    color: var(--light-slate);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- Estilos del Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.logo h1 {
+    font-size: 40px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    color: var(--dark-blue);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+}
+
+/* --- Estilos del Contenido Principal (Hero) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px;
+    max-width: 1200px;
+    margin: auto;
+
+    padding-top: 120px; /* <--- Este valor empuja el contenido hacia abajo */
+}
+
+.hero-image img {
+    max-width: 450px;
+    position: relative;
+    bottom: 30px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h2 {
+    font-size: 39px;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 span {
+    color: var(--gold);
+}
+
+.hero-content > p {
+    font-size: 20px;
+    color: var(--slate);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.feature-item img {
+    width: 40px;
+}
+
+.feature-item h3 {
+    font-size: 18px;
+    color: var(--light-slate);
+}
+
+.feature-item p {
+    font-size: 14px;
+    color: var(--slate);
+}
+
+.logo .logo-highlight {
+    color: var(--light-slate);
+}
