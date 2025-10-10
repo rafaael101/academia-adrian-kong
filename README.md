@@ -5,5 +5,5 @@ Este proyecto se trata de una página web donde los estudiantes de la carrera **
 
 En esta página, estarán disponibles todos los cursos con los que cuenta el mapa curricular de la carrera mencionada. Dependiendo del semestre que curses, se te recomendarán las materias para practicar. También habrá funcionalidades para cuestiones sociales, permitiendo añadir amigos, crear grupos y entrar a foros que los mismos estudiantes pueden crear para tener un buen ambiente, dependiendo del tema de este mismo.
 
-## Proposito
+## Propósito
 Este repositorio tiene el propósito de mostrar los avances en la creación de las historias de usuario dadas por el equipo de diseño. Esto, con el objetivo de llevar un seguimiento de todo lo que hace el equipo de desarrollo, permitiendo también el trabajo del equipo de pruebas.
