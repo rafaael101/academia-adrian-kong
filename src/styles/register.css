@@ -1,0 +1,164 @@
+:root {
+    --dark-blue: #0f1934;
+    --light-slate: #fbfcfb;
+    --slate: #fbfcfb;
+    --gold: #e8cb49;
+    --cyan: #29b3c3; /* Un color cian para los inputs, como en tu diseño */
+}
+
+body {
+    background-color: var(--dark-blue);
+    color: var(--light-slate);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.register-container {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;    
+}
+
+/* --- Panel Izquierdo --- */
+.left-panel {
+    text-align: center; /* Centra el texto de 'Ya eres miembro?' */
+    position: relative; /* Activamos el posicionamiento para ajustes finos */
+    top: 5px;          /* Mueve todo el panel izquierdo hacia abajo */
+    left: 10px;         /* Mueve todo el panel izquierdo a la derecha */
+}
+
+.left-panel img {
+    max-width: 500px; /* O el tamaño que hayas elegido */
+    margin-bottom: 20px;
+
+    /* --- AÑADE ESTAS LÍNEAS --- */
+    position: relative;
+    left: 10px;  /* <-- Empuja la imagen 20px a la izquierda */
+    top: 40px;    /* <-- Empuja la imagen 20px hacia abajo */
+}
+
+.left-panel p {
+    color: var(--slate);
+}
+.left-panel a {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+.back-button {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    background: #1d3b5c;
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.back-button img {
+    width: 45px;
+}
+
+.right-panel {
+    position: relative; /* <-- Añade esta línea */
+    bottom: 30px;       /* <-- Añade esta línea (ajusta el valor) */
+}
+
+/* --- Panel Derecho (Formulario) --- */
+.right-panel h1 {
+    font-size: 70px;      /* <-- Sube el tamaño de la fuente aquí */
+    font-weight: 700;
+    margin-bottom: 4px;  /* <-- Reduce el margen para compensar */
+    text-align: center;   /* <-- Añade esta línea para centrarlo */
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap:  1px 50px;
+    margin-bottom: 1px;
+    width: 500px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--slate);
+    text-align: center;
+}
+
+.form-group input{
+    width: 100%;
+    padding: 15px;
+    background-color: var(--cyan);
+    border: none;
+    border-radius: 10px;
+    color: var(--slate);
+    font-size: 16px;
+    outline: none; /* Quita el borde al hacer clic */
+}
+
+.form-group select {
+    width: 60%; /* <--- Hazlo más chico (puedes usar % o px) */
+    display: block; /* Necesario para que el centrado con 'margin' funcione */
+    margin: 0 auto; /* <--- Esto lo centra horizontalmente */
+    padding: 15px;
+    background-color: var(--cyan);
+    border: none;
+    border-radius: 10px;
+    color: var(--slate);
+    font-size: 16px;
+    outline: none; /* Quita el borde al hacer clic */
+}
+
+.btn-submit {
+    width: 55%; /* <--- Hazlo más chico */
+    display: block;
+    margin: 15px auto 0 auto;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--gold);
+    color: var(--dark-blue);
+    margin-top: 40px;
+}
+
+.error-message {
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 5px;
+    height: 36px; 
+    overflow-wrap: break-word;
+
+    opacity: 0; /* Hazlo invisible por defecto */
+    transition: opacity 0.3s ease; /* Añade una transición suave para que aparezca bonito */
+}
+
+.error-message.show {
+    opacity: 1; /* Esta clase lo hará visible */
+}
+
+.success-message {
+    color: var(--gold);
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    
+    /* --- AÑADE ESTAS LÍNEAS PARA EVITAR EL SALTO --- */
+    height: 20px; /* Dale una altura fija para reservar su espacio */
+    opacity: 0;   /* Hazlo invisible por defecto */
+    transition: opacity 0.3s ease; /* Transición suave */
+}
+
+/* Y añade esta nueva clase para mostrarlo */
+.success-message.show {
+    opacity: 1;
+}
