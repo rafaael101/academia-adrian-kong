@@ -1,6 +1,6 @@
 // 1. IMPORTS Y CONFIGURACIÓN INICIAL (Fuera de cualquier evento)
 import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
-import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+import { doc, setDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import app, { db } from './firebase-config.js';
 
 const auth = getAuth(app);
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Lógica del Formulario de Registro ---
     const registerForm = document.getElementById('register-form');
     if (registerForm) {
-        registerForm.addEventListener('submit', (event) => {
+        registerForm.addEventListener('submit', async (event) => {
             event.preventDefault();
 
             const emailInput = document.getElementById('email');
@@ -83,38 +83,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 const password = passwordInput.value;
                 const username = usernameInput.value;
 
-                createUserWithEmailAndPassword(auth, email, password)
-                    .then((userCredential) => {
-                        const user = userCredential.user;
-                        return setDoc(doc(db, "users", user.uid), {
-                            nombre: username,
-                            email: email,
-                            puntosTotales: 0,
-                            semestre: document.getElementById('semester').value
-                        });
-                    })
-                    .then(() => {
-                        // Acciones a realizar DESPUÉS de que todo fue exitoso
-                        console.log("Datos del usuario guardados en Firestore.");
+                try {
+                    // 1. Creamos una consulta a la colección "users" para buscar el username
+                    const usersRef = collection(db, "users");
+                    const q = query(usersRef, where("nombre", "==", username));
 
-                        const successMessage = document.getElementById('success-message');
-                        successMessage.textContent = '¡Registro exitoso! Redirigiendo...';
-                        successMessage.classList.add('show'); // Hazlo visible con la clase
+                    // 2. Ejecutamos la consulta
+                    const querySnapshot = await getDocs(q);
 
-                        // Espera 2 segundos para que el usuario pueda leer el mensaje
-                        setTimeout(() => {
-                            registerForm.reset();
-                            if (registerModal) registerModal.style.display = 'none'; // <-- Y esta también
-                            window.location.href = 'dashboard.html';
-                        }, 2000);
-                    })
-                    .catch((error) => {
-                        if (error.code === 'auth/email-already-in-use') {
-                            alert('Error: Este correo electrónico ya está registrado.');
-                        } else {
-                            alert(`Error en el registro: ${error.message}`);
-                        }
+                    // 3. Verificamos si la consulta devolvió algún documento
+                    if (!querySnapshot.empty) {
+                        // Si no está vacía, el nombre de usuario ya existe
+                        const usernameError = usernameInput.nextElementSibling;
+                        usernameError.textContent = 'Este nombre de usuario ya está en uso.';
+                        usernameError.classList.add('show');
+                        return; // Detenemos la ejecución aquí
+                    }
+
+                    // --- SI LLEGAMOS AQUÍ, EL USERNAME ESTÁ DISPONIBLE ---
+
+                    // 4. Procedemos a crear la cuenta en Authentication
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+
+                    // 5. Guardamos los datos en Firestore
+                    await setDoc(doc(db, "users", user.uid), {
+                        nombre: username,
+                        email: email,
+                        puntosTotales: 0,
+                        semestre: document.getElementById('semester').value
                     });
+
+                    // 6. Mostramos el mensaje de éxito y redirigimos
+                    const successMessage = document.getElementById('success-message');
+                    successMessage.textContent = '¡Registro exitoso! Redirigiendo...';
+                    successMessage.classList.add('show');
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+
+                } catch (error) {
+                    // Manejo de errores (tanto de Firestore como de Auth)
+                    console.error("Error en el registro:", error);
+                    const emailError = emailInput.nextElementSibling;
+
+                    if (error.code === 'auth/email-already-in-use') {
+                        emailError.textContent = 'Este correo electrónico ya está en uso.';
+                        emailError.classList.add('show');
+                    } else {
+                        alert(`Error en el registro: ${error.message}`);
+                    }
+                }
             }
         });
     }
