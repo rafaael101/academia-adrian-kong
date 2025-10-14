@@ -2,7 +2,7 @@
 :root {
     --dark-blue: #0f1934;
     --light-slate: #fbfcfb;
-    --slate: #e1e3e1;
+    --slate: #fbfcfb;
     --gold: #e8cb49;
 }
 
@@ -51,13 +51,20 @@ nav {
     gap: 15px;
 }
 
-button {
+/* REEMPLAZA EL CÓDIGO DE ARRIBA CON ESTE */
+.btn,
+button,
+a.btn-primary,
+a.btn-secondary {
+    display: inline-block; /* Importante para que los enlaces <a> se comporten como botones */
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    text-decoration: none; /* Quita el subrayado de los enlaces */
+    text-align: center;
 }
 
 .btn-primary {

@@ -1,0 +1,20 @@
+:root {
+    --dark-blue: #0f1934;
+    --light-slate: #fbfcfb;
+}
+
+body {
+    background-color: var(--dark-blue);
+    color: var(--light-slate);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container h1 {
+    font-size: 48px;
+    font-weight: 700;
+}
