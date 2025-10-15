@@ -1,4 +1,3 @@
-/* --- Reseteo Básico y Variables de Color --- */
 :root {
     --dark-blue: #0f1934;
     --light-slate: #fbfcfb;
@@ -51,14 +50,12 @@ nav {
     gap: 15px;
 }
 
-/* REEMPLAZA EL CÓDIGO DE ARRIBA CON ESTE */
 .btn,
 button,
 a.btn-primary,
 a.btn-secondary {
     display: inline-block; /* Importante para que los enlaces <a> se comporten como botones */
     padding: 10px 20px;
-    border: none;
     border-radius: 5px;
     font-size: 16px;
     font-weight: bold;
@@ -88,7 +85,7 @@ a.btn-secondary {
     max-width: 1200px;
     margin: auto;
 
-    padding-top: 120px; /* <--- Este valor empuja el contenido hacia abajo */
+    padding-top: 120px; /* Este valor empuja el contenido hacia abajo */
 }
 
 .hero-image img {

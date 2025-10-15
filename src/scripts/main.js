@@ -1,5 +1,5 @@
 // 1. IMPORTS Y CONFIGURACIÓN INICIAL (Fuera de cualquier evento)
-import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, fetchSignInMethodsForEmail } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 import { doc, setDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import app, { db } from './firebase-config.js';
 
@@ -84,29 +84,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 const username = usernameInput.value;
 
                 try {
-                    // 1. Creamos una consulta a la colección "users" para buscar el username
+                    // 1. se crea una consulta a la colección "users" para buscar el username
                     const usersRef = collection(db, "users");
                     const q = query(usersRef, where("nombre", "==", username));
 
-                    // 2. Ejecutamos la consulta
+                    // 2. se ejecuta la consulta
                     const querySnapshot = await getDocs(q);
 
-                    // 3. Verificamos si la consulta devolvió algún documento
+                    // 3. se verifica si la consulta devolvió algún documento
                     if (!querySnapshot.empty) {
-                        // Si no está vacía, el nombre de usuario ya existe
+                        // si no está vacía, el nombre de usuario ya existe
                         const usernameError = usernameInput.nextElementSibling;
                         usernameError.textContent = 'Este nombre de usuario ya está en uso.';
                         usernameError.classList.add('show');
-                        return; // Detenemos la ejecución aquí
+                        return; // se detiene la ejecución aquí
                     }
 
-                    // --- SI LLEGAMOS AQUÍ, EL USERNAME ESTÁ DISPONIBLE ---
+                    // USERNAME ESTÁ DISPONIBLE ---
 
-                    // 4. Procedemos a crear la cuenta en Authentication
+                    // 4. se crea la cuenta en Authentication
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     const user = userCredential.user;
 
-                    // 5. Guardamos los datos en Firestore
+                    // 5. se guardan los datos en Firestore
                     await setDoc(doc(db, "users", user.uid), {
                         nombre: username,
                         email: email,
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         semestre: document.getElementById('semester').value
                     });
 
-                    // 6. Mostramos el mensaje de éxito y redirigimos
+                    // 6. se muestra el mensaje de éxito y redirigimos
                     const successMessage = document.getElementById('success-message');
                     successMessage.textContent = '¡Registro exitoso! Redirigiendo...';
                     successMessage.classList.add('show');
@@ -136,6 +136,50 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             }
+        });
+    }
+
+    // --- Lógica del Formulario de Inicio de Sesión ---
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const emailInput = document.getElementById('login-email');
+            const passwordInput = document.getElementById('login-password');
+            const emailError = emailInput.nextElementSibling;
+            const passwordError = passwordInput.nextElementSibling;
+            emailError.classList.remove('show');
+            passwordError.classList.remove('show');
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            // Validación de frontend
+            if (!email.endsWith('@uabc.edu.mx')) {
+                emailError.textContent = 'Correo Electrónico no válido.';
+                emailError.classList.add('show');
+                return;
+            }
+
+            // Llamada a Firebase
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Éxito
+                    window.location.href = 'dashboard.html';
+                })
+                .catch((error) => {
+                    // Manejo de errores de Firebase
+                    console.error("Error al iniciar sesión:", error.code, error.message);
+
+                    // Buscamos el párrafo de error de la contraseña
+                    const passwordError = passwordInput.nextElementSibling;
+
+                    // Para CUALQUIER error al iniciar sesión, mostraremos el mismo mensaje.
+                    // Esto cubre contraseña incorrecta, correo no encontrado, etc., de forma segura.
+                    passwordError.textContent = 'El correo o la contraseña son incorrectos.';
+                    passwordError.classList.add('show');
+                });
         });
     }
 });
