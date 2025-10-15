@@ -1,0 +1,124 @@
+/* Para que el header no se sobreponga */
+.profile-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: 100px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.profile-avatar-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}
+
+.profile-header-info h2 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.profile-header-info {
+    display: flex; /* Alinea los elementos horizontalmente */
+    align-items: center; /* Centra verticalmente el nombre y el ícono de racha */
+    gap: 15px; /* Espacio entre el nombre y el ícono */
+}
+
+/* Nuevo estilo para el contenedor de nombre de usuario y el ícono de edición */
+.username-container {
+    display: flex;
+    align-items: center; /* Esto alinea el ícono verticalmente con el texto */
+    gap: 10px; /* Esto agrega espacio entre el nombre y el ícono */
+}
+
+.edit-profile-btn {
+    margin-left: auto; /* Empuja el botón a la derecha */
+    background-color: var(--cyan);
+    color: var(--light-slate);
+    padding: 20px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.edit-profile-btn:hover { background-color: var(--gold); }
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Crea dos columnas */
+    gap: 20px;
+}
+
+.profile-card {
+    background-color: var(--cyan);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.profile-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: var(--dark-blue);
+}
+
+.data-card p {
+    color: var(--slate);
+    margin-bottom: 10px;
+}
+
+.data-card p strong {
+    color: var(--light-slate);
+}
+
+.placeholder-text {
+    color: var(--slate);
+    font-style: italic;
+}
+/* --- Estilos para el Ícono de Racha en el Perfil --- */
+.profile-streak-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-streak-icon img {
+    height: 44px;
+    width: 44px;
+}
+
+.profile-streak-icon span {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* centrarlo perfectamente */
+    font-size: 18px; 
+    font-weight: bold;
+    color: white;
+}
+
+.edit-icon {
+    width: 24px; /* O el tamaño que prefieras */
+    height: 24px;
+    margin-left: 5px; /* Para darle un pequeño espacio con el texto */
+    cursor: pointer; /* Para indicar que es interactivo */
+}
+
+/* Estilos para el mensaje de éxito*/
+.success-message {
+    color: var(--gold);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.error-message {
+    color: var(--gold);
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Academia Adrian Kong</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <header class="main-header">
+            <div class="logo">
+                <img src="assets/images/logo-banana.png" alt="Logo">
+                <h1>Academia <span>Adrian Kong</span></h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar">
+                <button>🔍</button>
+            </div>
+            <div class="user-actions">
+                <a href="#" class="action-icon streak">
+                    <img src="assets/icons/flame.svg" alt="Racha">
+                    <span>33</span>
+                </a>
+                <a href="#" class="action-icon">
+                    <img src="assets/icons/cart.svg" alt="Tienda">
+                </a>
+                <a href="#" class="action-icon">
+                    <img src="assets/icons/envelope.svg" alt="Mensajes">
+                </a>
+                <a href="#" class="action-icon">
+                    <img src="assets/icons/bell.svg" alt="Notificaciones">
+                </a>
+                <div class="user-profile" id="user-profile-button">
+                    <img src="assets/images/user-avatar-placeholder.png" alt="Avatar">
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="profile.html">Ver mi perfil</a>
+                        <a href="#">Editar mi avatar</a>
+                        <a href="#">Configuración</a>
+                        <a href="#" id="logout-button">Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </header>
+    <main class="profile-main">
+        <div class="profile-header">
+            <img id="profile-avatar" src="assets/images/user-avatar-placeholder.png" alt="Avatar de usuario"
+                class="profile-avatar-img">
+            <div class="profile-header-info">
+                <div class="username-container">
+                    <h2 id="profile-username">Cargando...</h2>
+                    <img src="assets/icons/edit.svg" alt="Editar" class="edit-icon" id="edit-username-icon"
+                        style="display: none;">
+                </div>
+                <p class="error-message" id="username-error-message"></p>
+                <p class="success-message" id="profile-success-message" style="display: none;">¡Cambios guardados con éxito!</p>
+                <div class="profile-streak-icon">
+                    <img src="assets/icons/flame.svg" alt="Racha">
+                    <span id="profile-streak-count">33</span>
+                </div>
+            </div>
+            <button class="edit-profile-btn" id="edit-profile-btn">Editar perfil</button>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-card data-card">
+                <h3>Datos</h3>
+                <p><strong>Semestre:</strong> <span id="profile-semester">Cargando...</span></p>
+                <p><strong>Correo:</strong> <span id="profile-email">Cargando...</span></p>
+                <p>
+                    <strong>Edad:</strong>
+                    <span id="profile-age"></span>
+                    <img src="assets/icons/edit.svg" alt="Editar" class="edit-icon" id="edit-age-icon"
+                        style="display: none;">
+                </p>
+                <p><strong>Carrera:</strong> <span>Ingeniería en Software y Tecnologías Emergentes</span></p>
+            </div>
+
+            <div class="profile-card achievements-card">
+                <h3>Logros de <span class="dynamic-username">Cargando...</span></h3>
+                <p class="placeholder-text">(Aquí se mostrarán los logros cuando se implemente)</p>
+            </div>
+
+            <div class="profile-card friends-card">
+                <h3>Amigos</h3>
+                <p class="placeholder-text">(Aquí se mostrarán los amigos cuando se implemente)</p>
+            </div>
+
+            <div class="profile-card forums-card">
+                <h3>Foros de <span class="dynamic-username">Cargando...</span></h3>
+                <p class="placeholder-text">(Aquí se mostrarán los foros cuando se implemente)</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="scripts/firebase-config.js"></script>
+    <script type="module" src="scripts/profile.js"></script>
+</body>
+
+</html>
