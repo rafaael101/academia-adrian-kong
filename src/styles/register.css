@@ -3,7 +3,7 @@
     --light-slate: #fbfcfb;
     --slate: #fbfcfb;
     --gold: #e8cb49;
-    --cyan: #29b3c3; /* Un color cian para los inputs, como en tu diseño */
+    --cyan: #29b3c3;
 }
 
 body {
@@ -31,13 +31,11 @@ body {
 }
 
 .left-panel img {
-    max-width: 500px; /* O el tamaño que hayas elegido */
+    max-width: 500px; 
     margin-bottom: 20px;
-
-    /* --- AÑADE ESTAS LÍNEAS --- */
     position: relative;
-    left: 10px;  /* <-- Empuja la imagen 20px a la izquierda */
-    top: 40px;    /* <-- Empuja la imagen 20px hacia abajo */
+    left: 10px;  /* <-- Empuja la imagen 10px a la izquierda */
+    top: 40px;    /* <-- Empuja la imagen 40px hacia abajo */
 }
 
 .left-panel p {
@@ -64,16 +62,16 @@ body {
 }
 
 .right-panel {
-    position: relative; /* <-- Añade esta línea */
-    bottom: 30px;       /* <-- Añade esta línea (ajusta el valor) */
+    position: relative; 
+    bottom: 30px;       
 }
 
 /* --- Panel Derecho (Formulario) --- */
 .right-panel h1 {
-    font-size: 70px;      /* <-- Sube el tamaño de la fuente aquí */
+    font-size: 70px;   
     font-weight: 700;
     margin-bottom: 4px;  /* <-- Reduce el margen para compensar */
-    text-align: center;   /* <-- Añade esta línea para centrarlo */
+    text-align: center;   
 }
 
 .form-grid {
@@ -104,9 +102,9 @@ body {
 }
 
 .form-group select {
-    width: 60%; /* <--- Hazlo más chico (puedes usar % o px) */
+    width: 60%;
     display: block; /* Necesario para que el centrado con 'margin' funcione */
-    margin: 0 auto; /* <--- Esto lo centra horizontalmente */
+    margin: 0 auto; /*Esto lo centra horizontalmente */
     padding: 15px;
     background-color: var(--cyan);
     border: none;
@@ -117,7 +115,7 @@ body {
 }
 
 .btn-submit {
-    width: 55%; /* <--- Hazlo más chico */
+    width: 55%;
     display: block;
     margin: 15px auto 0 auto;
     padding: 15px;
@@ -138,8 +136,8 @@ body {
     height: 36px; 
     overflow-wrap: break-word;
 
-    opacity: 0; /* Hazlo invisible por defecto */
-    transition: opacity 0.3s ease; /* Añade una transición suave para que aparezca bonito */
+    opacity: 0; /*invisible por defecto */
+    transition: opacity 0.3s ease; /* transición suave para que aparezca bonito */
 }
 
 .error-message.show {
@@ -151,14 +149,12 @@ body {
     text-align: center;
     margin-top: 15px;
     font-weight: bold;
-    
-    /* --- AÑADE ESTAS LÍNEAS PARA EVITAR EL SALTO --- */
-    height: 20px; /* Dale una altura fija para reservar su espacio */
-    opacity: 0;   /* Hazlo invisible por defecto */
+    height: 20px; 
+    opacity: 0;   /* invisible por defecto */
     transition: opacity 0.3s ease; /* Transición suave */
 }
 
-/* Y añade esta nueva clase para mostrarlo */
+/* lase para mostrarlo */
 .success-message.show {
     opacity: 1;
 }
