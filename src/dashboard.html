@@ -13,9 +13,16 @@
 <body>
     <div class="dashboard-layout">
         <header class="main-header">
-            <div class="logo">
-                <img src="assets/images/logo-banana.png" alt="Logo">
-                <h1>Academia <span>Adrian Kong</span></h1>
+            <div class="header-left">
+                <button class="menu-button" id="menu-toggle">
+                    <img src="assets/icons/menu.svg" alt="Menú">
+                </button>
+                <div class="logo">
+                    <a href="dashboard.html">
+                        <img src="assets/images/logo-banana.png" alt="Logo">
+                        <h1>Academia <span>Adrian Kong</span></h1>
+                    </a>
+                </div>
             </div>
             <div class="search-bar">
                 <input type="text" placeholder="Buscar">
@@ -47,15 +54,15 @@
             </div>
         </header>
 
-        <nav class="sidebar">
+        <nav class="sidebar" id="sidebar">
             <ul>
-                <li><a href="#"><img src="assets/icons/home.svg" alt="Inicio"></a></li>
-                <li><a href="#"><img src="assets/icons/plus-circle.svg" alt="Nuevo"></a></li>
-                <li><a href="#"><img src="assets/icons/book-open.svg" alt="Cursos"></a></li>
-                <li><a href="#"><img src="assets/icons/user.svg" alt="Perfil"></a></li>
-                <li><a href="#"><img src="assets/icons/award.svg" alt="Logros"></a></li>
-                <li><a href="#"><img src="assets/icons/users.svg" alt="Amigos"></a></li>
-                <li><a href="#"><img src="assets/icons/settings.svg" alt="Ajustes"></a></li>
+                <li><a href="dashboard.html"><img src="assets/icons/home.svg" alt="Inicio"> <span>Inicio</span></a></li>
+                <li><a href="new-course.html"><img src="assets/icons/plus-circle.svg" alt="Nuevo"> <span>Nuevo Curso</span></a></li>
+                <li><a href="courses.html"><img src="assets/icons/book-open.svg" alt="Cursos"> <span>Mis Cursos</span></a></li>
+                <li><a href="#"><img src="assets/icons/user.svg" alt="Perfil"> <span>Mi Avatar</span></a></li>
+                <li><a href="#"><img src="assets/icons/award.svg" alt="Logros"> <span>Mis Logros</span></a></li>
+                <li><a href="#"><img src="assets/icons/users.svg" alt="Amigos"> <span>Grupos</span></a></li>
+                <li><a href="#"><img src="assets/icons/settings.svg" alt="Ajustes"> <span>Configuración</span></a></li>
             </ul>
         </nav>
 
@@ -80,10 +87,16 @@
                     <div class="course-card">
                         <h3>Lenguaje C</h3>
                         <img src="assets/icons/c-logo.svg" alt="Logo C">
+                        <div class="loading-overlay">
+                            Cargando...
+                        </div>
                     </div>
                     <div class="course-card">
                         <h3>Redes de Computadoras</h3>
                         <img src="assets/icons/network-logo.svg" alt="Logo Redes">
+                        <div class="loading-overlay">
+                            Cargando...
+                        </div>
                     </div>
                 </div>
             </section>
@@ -92,12 +105,15 @@
                 <div class="course-grid">
                     <div class="course-card small">
                         <h3>Python</h3>
+                        <img src="assets/icons/python.svg" alt="Logo Python">
                     </div>
                     <div class="course-card small">
                         <h3>Ingeniería de Requerimientos</h3>
+                        <img src="assets/icons/requerimientos.svg" alt="Logo Requerimientos">
                     </div>
                     <div class="course-card small">
                         <h3>Programación Orientada a Objetos</h3>
+                        <img src="assets/icons/cpp-logo.svg" alt="Logo C++">
                     </div>
                 </div>
             </section>
