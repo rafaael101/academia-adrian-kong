@@ -11,9 +11,10 @@ const profileUsernameEl = document.getElementById('profile-username');
 const profileAgeEl = document.getElementById('profile-age');
 const editUsernameIcon = document.getElementById('edit-username-icon');
 const editAgeIcon = document.getElementById('edit-age-icon');
-const usernameErrorEl = document.getElementById('username-error-message'); // Nuevo elemento de error
+const usernameErrorEl = document.getElementById('username-error-message');
+const ageErrorEl = document.getElementById('age-error-message'); // Nuevo elemento de error
 
-let originalUsername = ""; // Variable para guardar el nombre de usuario original
+let originalUsername = "";
 
 // --- 1. GUARDIÁN DE LA PÁGINA Y OBTENCIÓN DE DATOS ---
 onAuthStateChanged(auth, async (user) => {
@@ -27,15 +28,11 @@ onAuthStateChanged(auth, async (user) => {
             const userData = docSnap.data();
             console.log("Datos del usuario:", userData);
 
-            // Actualizamos la página con los datos del usuario
             profileUsernameEl.textContent = userData.nombre;
             document.getElementById('profile-email').textContent = userData.email;
             document.getElementById('profile-semester').textContent = userData.semestre;
-
-            // Si la edad existe, la mostramos. Si no, mostramos "Añadir edad".
+            
             profileAgeEl.textContent = userData.edad ? userData.edad : 'Añadir edad';
-
-            // Guardamos el nombre original al cargar los datos
             originalUsername = userData.nombre;
 
             const usernameElements = document.querySelectorAll('.dynamic-username');
@@ -53,27 +50,23 @@ onAuthStateChanged(auth, async (user) => {
 
 // --- 2. LÓGICA DEL MODO DE EDICIÓN ---
 editProfileBtn.addEventListener('click', async () => {
-    isEditMode = !isEditMode; // Alternar el estado
-
-    // Limpiamos el mensaje de error al cambiar de modo
+    isEditMode = !isEditMode;
+    
     usernameErrorEl.textContent = "";
+    ageErrorEl.textContent = "";
 
     if (isEditMode) {
-        // Entrar en modo de edición
         editProfileBtn.textContent = 'Guardar cambios';
         editUsernameIcon.style.display = 'inline';
         editAgeIcon.style.display = 'inline';
 
-        // Hacer el nombre de usuario editable
         profileUsernameEl.contentEditable = true;
         profileUsernameEl.focus();
 
-        // Hacer la edad editable
         profileAgeEl.contentEditable = true;
         profileAgeEl.textContent = profileAgeEl.textContent === 'Añadir edad' ? '' : profileAgeEl.textContent;
-
+        
     } else {
-        // Salir del modo de edición y guardar cambios
         editProfileBtn.textContent = 'Editar perfil';
         editUsernameIcon.style.display = 'none';
         editAgeIcon.style.display = 'none';
@@ -82,10 +75,8 @@ editProfileBtn.addEventListener('click', async () => {
         profileAgeEl.contentEditable = false;
 
         const newUsername = profileUsernameEl.textContent.trim();
-        const newAge = parseInt(profileAgeEl.textContent.trim(), 10);
-
-        // Limpiamos los mensajes de error
-        usernameErrorEl.textContent = "";
+        const newAgeString = profileAgeEl.textContent.trim();
+        const newAge = parseInt(newAgeString, 10);
 
         // Validaciones del nuevo nombre de usuario
         const usernameRegex = /^[a-zA-Z0-9_.-]+$/;
@@ -94,7 +85,6 @@ editProfileBtn.addEventListener('click', async () => {
             return;
         }
 
-        // Si el nombre de usuario no ha cambiado, no es necesario hacer validación de duplicados.
         if (newUsername !== originalUsername) {
             const usersRef = collection(db, "users");
             const q = query(usersRef, where("nombre", "==", newUsername));
@@ -105,6 +95,14 @@ editProfileBtn.addEventListener('click', async () => {
                 return;
             }
         }
+        
+        // --- NUEVAS VALIDACIONES DE EDAD ---
+        if (newAgeString !== '') { // Solo valida si el campo no está vacío
+            if (isNaN(newAge) || newAge < 17 || newAge > 30) {
+                ageErrorEl.textContent = 'La edad debe ser un número entre 17 y 30.';
+                return;
+            }
+        }
 
         // Actualizar datos en Firestore
         const user = auth.currentUser;
@@ -112,25 +110,27 @@ editProfileBtn.addEventListener('click', async () => {
             try {
                 const userRef = doc(db, "users", user.uid);
                 const updates = {};
-
+                
                 if (newUsername !== originalUsername) {
                     updates.nombre = newUsername;
                 }
 
-                if (!isNaN(newAge)) {
+                if (newAgeString !== '') {
                     updates.edad = newAge;
+                } else {
+                    updates.edad = null; // O elimina el campo si lo prefieres
                 }
 
                 if (Object.keys(updates).length > 0) {
                     await updateDoc(userRef, updates);
                     console.log("Perfil actualizado con éxito.");
-                    // --- NUEVA LÓGICA DE MENSAJE Y RECARGA ---
+                    
                     const successMessageEl = document.getElementById('profile-success-message');
                     successMessageEl.style.display = 'block';
 
                     setTimeout(() => {
                         window.location.reload();
-                    }, 1500); // Recarga la página después de 1.5 segundos
+                    }, 1500);
 
                 } else {
                     console.log("No se realizaron cambios en el perfil.");

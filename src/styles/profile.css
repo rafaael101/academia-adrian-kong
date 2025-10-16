@@ -122,3 +122,6 @@
 .error-message {
     color: var(--gold);
 }
+#age-error-message {
+    color: var(--gold);
+}
