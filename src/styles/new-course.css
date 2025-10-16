@@ -1,0 +1,38 @@
+/* --- Estilos para la página "Nuevo Curso" --- */
+
+.course-section-container {
+    margin-bottom: 40px; /* Espacio entre secciones */
+}
+
+.course-section-title {
+    font-size: 24px;
+    color: var(--light-slate);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--card-blue);
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.btn-view-more {
+    display: block;
+    width: 150px;
+    margin: 30px auto 0 auto; /* 30px arriba, centrado, 0 abajo */
+    padding: 12px 20px;
+    background-color: var(--cyan);
+    color: var(--dark-blue);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-view-more:hover {
+    background-color: var(--gold);
+}

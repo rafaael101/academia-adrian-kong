@@ -31,7 +31,7 @@ onAuthStateChanged(auth, async (user) => {
             profileUsernameEl.textContent = userData.nombre;
             document.getElementById('profile-email').textContent = userData.email;
             document.getElementById('profile-semester').textContent = userData.semestre;
-            
+
             profileAgeEl.textContent = userData.edad ? userData.edad : 'Añadir edad';
             originalUsername = userData.nombre;
 
@@ -51,7 +51,7 @@ onAuthStateChanged(auth, async (user) => {
 // --- 2. LÓGICA DEL MODO DE EDICIÓN ---
 editProfileBtn.addEventListener('click', async () => {
     isEditMode = !isEditMode;
-    
+
     usernameErrorEl.textContent = "";
     ageErrorEl.textContent = "";
 
@@ -65,7 +65,7 @@ editProfileBtn.addEventListener('click', async () => {
 
         profileAgeEl.contentEditable = true;
         profileAgeEl.textContent = profileAgeEl.textContent === 'Añadir edad' ? '' : profileAgeEl.textContent;
-        
+
     } else {
         editProfileBtn.textContent = 'Editar perfil';
         editUsernameIcon.style.display = 'none';
@@ -95,7 +95,7 @@ editProfileBtn.addEventListener('click', async () => {
                 return;
             }
         }
-        
+
         // --- NUEVAS VALIDACIONES DE EDAD ---
         if (newAgeString !== '') { // Solo valida si el campo no está vacío
             if (isNaN(newAge) || newAge < 17 || newAge > 30) {
@@ -110,7 +110,7 @@ editProfileBtn.addEventListener('click', async () => {
             try {
                 const userRef = doc(db, "users", user.uid);
                 const updates = {};
-                
+
                 if (newUsername !== originalUsername) {
                     updates.nombre = newUsername;
                 }
@@ -124,7 +124,7 @@ editProfileBtn.addEventListener('click', async () => {
                 if (Object.keys(updates).length > 0) {
                     await updateDoc(userRef, updates);
                     console.log("Perfil actualizado con éxito.");
-                    
+
                     const successMessageEl = document.getElementById('profile-success-message');
                     successMessageEl.style.display = 'block';
 
@@ -176,5 +176,19 @@ if (logoutButton) {
         }).catch((error) => {
             console.error("Error al cerrar sesión:", error);
         });
+    });
+}
+
+// --- LÓGICA PARA EXPANDIR/COLAPSAR EL MENÚ ---
+const menuToggleButton = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const dashboardLayout = document.querySelector('.dashboard-layout');
+
+if (menuToggleButton && sidebar && dashboardLayout) {
+    menuToggleButton.addEventListener('click', () => {
+        // Añade/quita la clase 'expanded' al sidebar para mostrar/ocultar el texto
+        sidebar.classList.toggle('expanded');
+        // Añade/quita la clase al layout principal para que el contenido se ajuste
+        dashboardLayout.classList.toggle('sidebar-expanded');
     });
 }

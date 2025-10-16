@@ -125,3 +125,13 @@
 #age-error-message {
     color: var(--gold);
 }
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espacio entre la banana y el texto */
+}
+
+.main-header .logo h1 {
+    white-space: nowrap; /* Evita que el texto se parta en dos líneas */
+}
