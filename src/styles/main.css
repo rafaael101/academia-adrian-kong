@@ -79,20 +79,25 @@ a.btn-secondary {
 .hero {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 50px;
     padding: 50px;
     max-width: 1200px;
     margin: auto;
 
     padding-top: 120px; /* Este valor empuja el contenido hacia abajo */
+    position: relative; /* <-- AÑADIDO: Para anclar la imagen */
+    height: 670px;
+}
+
+.hero-image {
+    position: absolute; /* Saca la imagen del flujo */
+    top: 120px;         /* La alinea con el padding-top del hero */
+    left: -50px;        /* Espacio desde la izquierda (ajústalo a tu gusto) */
 }
 
 .hero-image img {
-    max-width: 450px;
-    position: relative;
-    bottom: 30px;
-    right: 35px; /* mover a la izq */
+    max-width: 550px; 
 }
 
 .hero-content {
@@ -138,7 +143,7 @@ a.btn-secondary {
 }
 
 .feature-item p {
-    font-size: 14px;
+    font-size: 16px;
     color: var(--slate);
 }
 
