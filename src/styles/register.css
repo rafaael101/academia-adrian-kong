@@ -25,21 +25,21 @@ body {
 /* --- Panel Izquierdo --- */
 .left-panel {
     text-align: center; /* Centra el texto de 'Ya eres miembro?' */
-    position: relative; /* Activamos el posicionamiento para ajustes finos */
-    top: 5px;          /* Mueve todo el panel izquierdo hacia abajo */
-    left: 10px;         /* Mueve todo el panel izquierdo a la derecha */
 }
 
 .left-panel img {
     max-width: 500px; 
     margin-bottom: 20px;
     position: relative;
-    left: 10px;  /* <-- Empuja la imagen 10px a la izquierda */
+    left: -50px;  /* <-- Empuja la imagen 10px a la izquierda */
     top: 40px;    /* <-- Empuja la imagen 40px hacia abajo */
 }
 
 .left-panel p {
     color: var(--slate);
+    position: relative; /* <-- AÑADIR ESTA LÍNEA */
+    top: 5px;           /* <-- AÑADIR ESTA LÍNEA (ajusta este valor) */
+    left: -50px;
 }
 .left-panel a {
     color: var(--gold);
@@ -157,4 +157,24 @@ body {
 /* lase para mostrarlo */
 .success-message.show {
     opacity: 1;
+}
+
+/* --- NUEVOS ESTILOS PARA MOSTRAR/OCULTAR CONTRASEÑA --- */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 15px; 
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: -20px; 
+    transform: translateY(-50%); 
+    cursor: pointer;
+    width: 24px; 
 }
