@@ -48,6 +48,8 @@ header {
 nav {
     display: flex;
     gap: 15px;
+    position: relative; /* <-- AÑADE ESTO */
+    z-index: 1;
 }
 
 .btn,
