@@ -49,9 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Lógica del Formulario de Registro ---
     const registerForm = document.getElementById('register-form');
     if (registerForm) {
-        // CÓDIGO PARA HABILITAR EL BOTÓN
 
-        // Obtener el botón y todos los campos del formulario
+        // --- 1. DECLARAMOS TODAS LAS VARIABLES UNA SOLA VEZ ---
+        // Las definimos aquí arriba para que AMBAS funciones las puedan usar.
         const submitButton = registerForm.querySelector('.btn-submit');
         const emailInput = document.getElementById('email');
         const usernameInput = document.getElementById('username');
@@ -59,6 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const confirmPasswordInput = document.getElementById('confirm-password');
         const semesterInput = document.getElementById('semester');
 
+        // Referencias a los mensajes de error
+        const emailError = emailInput.nextElementSibling;
+        const usernameError = usernameInput.nextElementSibling;
+        const passwordError = passwordInput.closest('.password-wrapper').nextElementSibling;
+        const confirmPasswordError = confirmPasswordInput.closest('.password-wrapper').nextElementSibling;
+
+        // Lista de todos los inputs para la validación de "vacío"
         const allInputs = [
             emailInput,
             usernameInput,
@@ -67,41 +74,34 @@ document.addEventListener('DOMContentLoaded', () => {
             semesterInput
         ];
 
-        // función que revisa si el formulario es válido
+        // --- 2. FUNCIÓN PARA HABILITAR EL BOTÓN ---
         function checkFormValidity() {
             const allFieldsFilled = allInputs.every(input => input.value.trim() !== "");
             submitButton.disabled = !allFieldsFilled;
         }
 
-        // funcion que añade un "oyente" del evento 'input' a cada campo
         // 'input' se dispara cada vez que el usuario escribe o selecciona algo
         allInputs.forEach(input => {
             input.addEventListener('input', checkFormValidity);
         });
 
+        // --- 3. FUNCIÓN QUE SE EJECUTA AL HACER CLIC ---
+        // --- 3. FUNCIÓN QUE SE EJECUTA AL HACER CLIC (CORREGIDA) ---
         registerForm.addEventListener('submit', async (event) => {
             event.preventDefault();
-            
-            const submitButton = registerForm.querySelector('.btn-submit');
 
-            const emailInput = document.getElementById('email');
-            const usernameInput = document.getElementById('username');
-            const passwordInput = document.getElementById('password');
-            const confirmPasswordInput = document.getElementById('confirm-password');
+            // --- 1. MOSTRAR "CARGANDO..." INMEDIATAMENTE ---
+            submitButton.textContent = 'Cargando...';
+            submitButton.disabled = true; // Deshabilitamos al inicio
 
-            // referencias y limpieza de errores
-            const emailError = emailInput.nextElementSibling;
-            const usernameError = usernameInput.nextElementSibling;
-            const passwordError = passwordInput.nextElementSibling;
-            const confirmPasswordError = confirmPasswordInput.nextElementSibling;
-
+            // Limpiamos todos los errores antes de volver a validar
             emailError.classList.remove('show');
             usernameError.classList.remove('show');
             passwordError.classList.remove('show');
             confirmPasswordError.classList.remove('show');
             let isValid = true;
 
-            // Ejecutar validaciones
+            // --- 2. VALIDACIONES (igual que antes) ---
             if (!emailInput.value.endsWith('@uabc.edu.mx')) {
                 emailError.textContent = 'Correo Electrónico no válido.';
                 emailError.classList.add('show');
@@ -132,66 +132,59 @@ document.addEventListener('DOMContentLoaded', () => {
                 isValid = false;
             }
 
-            if (isValid) {
-                submitButton.textContent = 'Cargando...';
+            // --- 3. SI HAY UN ERROR, REVERTIR EL BOTÓN ---
+            if (!isValid) {
+                submitButton.textContent = 'Registrarse'; // Revertir texto
+                submitButton.disabled = false; // Re-habilitar
+                return; // Detener la ejecución
+            }
 
-                submitButton.disabled = true;
-                const email = emailInput.value;
-                const password = passwordInput.value;
-                const username = usernameInput.value;
+            // --- 4. SI TODO ES VÁLIDO, PROCEDEMOS A REGISTRAR (El botón ya dice "Cargando...") ---
+            const email = emailInput.value;
+            const password = passwordInput.value;
+            const username = usernameInput.value;
 
-                try {
-                    // 1. se crea una consulta a la colección "users" para buscar el username
-                    const usersRef = collection(db, "users");
-                    const q = query(usersRef, where("nombre", "==", username));
+            try {
+                // (El resto de tu código 'try/catch' para Firebase va aquí)
+                // (No necesitas cambiar nada dentro del try/catch)
+                const usersRef = collection(db, "users");
+                const q = query(usersRef, where("nombre", "==", username));
+                const querySnapshot = await getDocs(q);
 
-                    // 2. se ejecuta la consulta
-                    const querySnapshot = await getDocs(q);
-
-                    // 3. se verifica si la consulta devolvió algún documento
-                    if (!querySnapshot.empty) {
-                        // si no está vacía, el nombre de usuario ya existe
-                        usernameError.textContent = 'Este nombre de usuario ya está en uso.';
-                        usernameError.classList.add('show');
-
-                        submitButton.textContent = 'Registrarse';
-                        submitButton.disabled = false;
-                        return; // se detiene la ejecución aquí
-                    }
-
-                    // USERNAME ESTÁ DISPONIBLE ---
-
-                    // 4. se crea la cuenta en Authentication
-                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-                    const user = userCredential.user;
-
-                    // 5. se guardan los datos en Firestore
-                    await setDoc(doc(db, "users", user.uid), {
-                        nombre: username,
-                        email: email,
-                        puntosTotales: 0,
-                        semestre: document.getElementById('semester').value
-                    });
-
-                    submitButton.textContent = '¡Registro Exitoso!';
-
-                    setTimeout(() => {
-                        window.location.href = 'dashboard.html';
-                    }, 2000);
-
-                } catch (error) {
-                    // Manejo de errores (tanto de Firestore como de Auth)
-                    console.error("Error en el registro:", error);
-
-                    if (error.code === 'auth/email-already-in-use') {
-                        emailError.textContent = 'Este correo electronico ya esta registrado';
-                        emailError.classList.add('show');
-                    } else {
-                        alert(`Error en el registro: ${error.message}`);
-                    }
+                if (!querySnapshot.empty) {
+                    usernameError.textContent = 'Este nombre de usuario ya está en uso.';
+                    usernameError.classList.add('show');
                     submitButton.textContent = 'Registrarse';
-                    submitButton.disabled = false; 
+                    submitButton.disabled = false;
+                    return;
                 }
+
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                await setDoc(doc(db, "users", user.uid), {
+                    nombre: username,
+                    email: email,
+                    puntosTotales: 0,
+                    semestre: document.getElementById('semester').value
+                });
+
+                submitButton.textContent = '¡Registro Exitoso!';
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error("Error en el registro:", error);
+                if (error.code === 'auth/email-already-in-use') {
+                    emailError.textContent = 'Este correo electronico ya esta registrado';
+                    emailError.classList.add('show');
+                } else {
+                    alert(`Error en el registro: ${error.message}`);
+                }
+                submitButton.textContent = 'Registrarse';
+                submitButton.disabled = false;
             }
         });
     }
