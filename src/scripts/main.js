@@ -192,13 +192,38 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Lógica del Formulario de Inicio de Sesión ---
     const loginForm = document.getElementById('login-form');
     if (loginForm) {
+
+        // --- 1. DECLARAMOS TODAS LAS VARIABLES DE LOGIN ---
+        const submitButton = loginForm.querySelector('.btn-submit');
+        const emailInput = document.getElementById('login-email');
+        const passwordInput = document.getElementById('login-password');
+        const emailError = emailInput.nextElementSibling;
+        const passwordError = passwordInput.closest('.password-wrapper').nextElementSibling;
+
+        const allLoginInputs = [emailInput, passwordInput];
+
+        // --- 2. FUNCIÓN PARA HABILITAR EL BOTÓN ---
+        // (Revisa si los campos están llenos)
+        function checkLoginValidity() {
+            const allFieldsFilled = allLoginInputs.every(input => input.value.trim() !== "");
+            submitButton.disabled = !allFieldsFilled;
+        }
+
+        // Añadimos el "oyente" a cada campo
+        allLoginInputs.forEach(input => {
+            input.addEventListener('input', checkLoginValidity);
+        });
+
+
+        // --- 3. FUNCIÓN DE SUBMIT (AL HACER CLIC) ---
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault();
 
-            const emailInput = document.getElementById('login-email');
-            const passwordInput = document.getElementById('login-password');
-            const emailError = emailInput.nextElementSibling;
-            const passwordError = passwordInput.nextElementSibling;
+            // --- 1. MOSTRAR "CARGANDO..." AL HACER CLIC ---
+            submitButton.textContent = 'Cargando...';
+            submitButton.disabled = true;
+
+            // Limpiamos errores
             emailError.classList.remove('show');
             passwordError.classList.remove('show');
 
@@ -209,26 +234,29 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!email.endsWith('@uabc.edu.mx')) {
                 emailError.textContent = 'Correo Electrónico no válido.';
                 emailError.classList.add('show');
+
+                // --- 2. REVERTIR BOTÓN SI LA VALIDACIÓN FALLA ---
+                submitButton.textContent = 'Iniciar Sesión';
+                submitButton.disabled = false; // Lo re-habilitamos
                 return;
             }
 
             // Llamada a Firebase
             signInWithEmailAndPassword(auth, email, password)
                 .then((userCredential) => {
-                    // Éxito
+                    // Éxito: El botón no importa, la página redirige
                     window.location.href = 'dashboard.html';
                 })
                 .catch((error) => {
                     // Manejo de errores de Firebase
                     console.error("Error al iniciar sesión:", error.code, error.message);
 
-                    // Buscamos el párrafo de error de la contraseña
-                    const passwordError = passwordInput.nextElementSibling;
-
-                    // Para CUALQUIER error al iniciar sesión, mostraremos el mismo mensaje.
-                    // Esto cubre contraseña incorrecta, correo no encontrado, etc., de forma segura.
                     passwordError.textContent = 'El correo o la contraseña son incorrectos.';
                     passwordError.classList.add('show');
+
+                    // --- 3. REVERTIR BOTÓN SI FIREBASE FALLA ---
+                    submitButton.textContent = 'Iniciar Sesión';
+                    submitButton.disabled = false; // Lo re-habilitamos
                 });
         });
     }
