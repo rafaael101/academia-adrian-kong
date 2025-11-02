@@ -24,22 +24,22 @@ body {
 
 /* --- Panel Izquierdo --- */
 .left-panel {
-    text-align: center; /* Centra el texto de 'Ya eres miembro?' */
-    position: relative; /* Activa el posicionamiento para ajustes finos */
-    top: 5px;          /* Mueve todo el panel izquierdo hacia abajo */
-    left: 10px;         /* Mueve todo el panel izquierdo a la derecha */
+    text-align: center; /* Centra el texto de 'Ya eres miembro?' */        
 }
 
 .left-panel img {
     max-width: 500px; 
     margin-bottom: 20px;
     position: relative;
-    left: 10px;  /* <-- Empuja la imagen 10px a la izquierda */
+    left: -50px;  /* <-- Empuja la imagen 10px a la izquierda */
     top: 40px;    /* <-- Empuja la imagen 40px hacia abajo */
 }
 
 .left-panel p {
     color: var(--slate);
+    position: relative;
+    top: 5px;         
+    left: -40px; 
 }
 .left-panel a {
     color: var(--gold);
@@ -132,6 +132,7 @@ body {
     background-color: var(--gold);
     color: var(--dark-blue);
     margin-top: 40px;
+    
 }
 
 .error-message {
@@ -163,4 +164,22 @@ body {
 /*clase para mostrarlo */
 .success-message.show {
     opacity: 1;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 15px; /* Espacio para el ícono */
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: -20px; /* Posición del ícono */
+    transform: translateY(-50%);
+    cursor: pointer;
+    width: 24px;
 }

@@ -37,8 +37,8 @@ body {
 
 .left-panel p {
     color: var(--slate);
-    position: relative; /* <-- AÑADIR ESTA LÍNEA */
-    top: 5px;           /* <-- AÑADIR ESTA LÍNEA (ajusta este valor) */
+    position: relative; 
+    top: 5px;           
     left: -50px;
 }
 .left-panel a {
