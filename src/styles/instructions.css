@@ -1,0 +1,162 @@
+/* --- VARIABLES DE COLOR (Copiadas de dashboard.css) --- */
+:root {
+    --dark-blue: #0f1934;
+    --light-slate: #fbfcfb;
+    --slate: #fbfcfb;
+    --gold: #e8cb49;
+    --cyan: #29b3c3;
+    --card-blue: #1d2b45;
+}
+
+body { 
+    background-color: var(--dark-blue); 
+    color: var(--light-slate); 
+    font-family: 'Poppins', sans-serif; 
+    margin: 0; 
+    padding-top: 70px; /* Espacio para el header fijo */
+}
+
+/* --- 1. HEADER MODO CONCENTRACIÓN --- */
+.concentration-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: var(--card-blue);
+    box-sizing: border-box; 
+}
+
+.concentration-header .header-left { display: flex; align-items: center; gap: 20px; }
+.concentration-header .logo a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.concentration-header .logo img { height: 30px; }
+.concentration-header .logo h1 { font-size: 20px; color: var(--light-slate); }
+.concentration-header .logo h1 span { color: var(--gold); }
+.concentration-header .user-actions { display: flex; align-items: center; gap: 20px; }
+.concentration-header .action-icon img { height: 44px; width: 44px; }
+.concentration-header .action-icon.streak { position: relative; display: flex; align-items: center; justify-content: center; }
+.concentration-header .action-icon.streak span { position: absolute; top: 65%; left: 50%; transform: translate(-50%, -50%); font-size: 18px; font-weight: bold; color: white; }
+.concentration-header .user-profile img { width: 40px; border-radius: 50%; }
+
+.back-button {
+    background: none;
+    border: none;
+    padding: 0;
+}
+.back-button img {
+    width: 44px;
+    height: 44px;
+}
+
+/* --- 2. CONTENIDO PRINCIPAL (MODAL) --- */
+.instructions-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 70px); /* Altura total menos el header */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.instructions-modal {
+    background-color: var(--cyan);
+    color: var(--slate);
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.instructions-modal h2 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.instructions-modal ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 40px;
+}
+
+.instructions-modal li {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Añade la viñeta de • */
+.instructions-modal li::before {
+    content: '•';
+    color: var(--slate);
+    font-weight: bold;
+    font-size: 24px;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.btn-comenzar {
+    display: block;
+    width: 100%;
+    background-color: var(--gold);
+    color: var(--dark-blue);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-comenzar:hover {
+    transform: scale(1.02);
+}
+
+/* Posiciona el contenedor */
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Oculta el menú por defecto y lo posiciona */
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px; /* Abajo del ícono */
+    right: 0;  /* Alineado a la derecha */
+    background-color: var(--cyan);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+    width: 160px; /* Ancho del menú */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Esta es la clase que el JS añade para MOSTRAR el menú */
+.user-dropdown.show {
+    display: block;
+}
+
+/* Estilos de los enlaces dentro del menú */
+.user-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.user-dropdown a:hover {
+    background-color: var(--gold);
+}
