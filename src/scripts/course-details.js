@@ -105,10 +105,9 @@ async function loadCourseDetails(userId, courseId) {
         // 3. Añadimos el evento de clic al botón (para HU-09)
         actionBtn.addEventListener('click', () => {
             console.log(`Redirigiendo a HU-09 para el curso: ${courseId}`);
-            // En el futuro, esto te llevará a la siguiente pantalla:
-            // window.location.href = `instructions.html?id=${courseId}`;
+            // ¡Redirección HABILITADA!
+            window.location.href = `instructions.html?id=${courseId}`;
         });
-
     } catch (error) {
         console.error("Error cargando los detalles del curso:", error);
         alert("Hubo un error al cargar la información.");
