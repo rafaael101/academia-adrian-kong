@@ -78,3 +78,31 @@ courseCards.forEach(card => {
     }
   });
 });
+
+// --- LÓGICA PARA REDIRIGIR A DETALLES DEL CURSO ---
+
+const ID_DEL_CURSO_DE_REDES = "redes-de-computadoras";
+
+// 2. Seleccionamos la tarjeta específica que identificamos en el HTML
+const cardRedes = document.getElementById('card-redes');
+
+if (cardRedes) {
+    // 3. Le asignamos un nuevo evento de 'click'
+    cardRedes.addEventListener('click', (event) => {
+        
+        // 4. Prevenimos que se ejecute el otro 'click' (el del overlay)
+        event.stopPropagation(); 
+        
+        // 5. Mostramos el overlay para que el usuario vea el "Cargando..."
+        const overlay = cardRedes.querySelector('.loading-overlay');
+        if (overlay) {
+            overlay.classList.add('show');
+        }
+
+        // 6. Redirigimos a la página de detalles, pasando el ID en la URL
+        // (Le damos un pequeño retraso para que el "Cargando..." se alcance a ver)
+        setTimeout(() => {
+            window.location.href = `course-details.html?id=${ID_DEL_CURSO_DE_REDES}`;
+        }, 500); // 0.5 segundos
+    });
+}
