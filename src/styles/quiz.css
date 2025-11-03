@@ -118,7 +118,7 @@
 
 .option-card:hover {
     transform: translateY(-5px);
-    border-color: var(--gold);
+    border-color: var(--cyan);
 }
 
 .option-letter {
@@ -166,4 +166,63 @@
     color: #8a99b5;
     cursor: not-allowed;
     transform: none;
+}
+
+/* --- 8. Estilos de Modal (HU-11) --- */
+
+/* El fondo oscuro */
+.modal-overlay {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Overlay oscuro */
+    z-index: 1000; /* Por encima de todo */
+}
+
+/* El modal (basado en el mockup) */
+.feedback-modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrado perfecto */
+    
+    background-color: var(--gold); /* Color del mockup */
+    color: var(--dark-blue);
+    padding: 40px 60px;
+    border-radius: 12px;
+    z-index: 1001;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.feedback-modal h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 30px 0;
+}
+
+.btn-modal-continue {
+    background-color: var(--dark-blue);
+    color: var(--light-slate);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 60px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-continue:hover {
+    transform: scale(1.05);
+}
+
+/* Clases para mostrar el modal */
+.modal-overlay.show,
+.feedback-modal.show {
+    display: block;
 }
