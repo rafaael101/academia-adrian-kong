@@ -1,6 +1,6 @@
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 import app from './firebase-config.js';
-
+import { seedCourseQuestions } from '.database-scripts/question-seeder.js';
 const auth = getAuth(app);
 
 // onAuthStateChanged se ejecuta cada vez que el estado de sesión cambia.
@@ -106,3 +106,6 @@ if (cardRedes) {
         }, 500); // 0.5 segundos
     });
 }
+
+// Al final de scripts/dashboard.js
+window.seedCourseQuestions = seedCourseQuestions;
