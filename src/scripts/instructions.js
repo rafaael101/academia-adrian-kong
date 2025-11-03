@@ -1,4 +1,4 @@
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 import app from './firebase-config.js';
 
 const auth = getAuth(app);
@@ -29,12 +29,15 @@ onAuthStateChanged(auth, (user) => {
         const startQuizBtn = document.getElementById('start-quiz-btn');
         if (startQuizBtn) {
             startQuizBtn.addEventListener('click', () => {
-                // Lo mandamos a la futura página del quiz (HU-10)
+                // Lo mandamos a la página del quiz (HU-10)
                 // Es importante pasarle el ID del curso también
                 console.log(`Iniciando quiz para el curso: ${courseId}`);
-                // window.location.href = `quiz.html?id=${courseId}`; // (Descomenta esto cuando HU-10 esté lista)
+                
+                // 🔑 ¡ESTA ES LA LÍNEA QUE SE ACTIVÓ!
+                window.location.href = `quiz.html?id=${courseId}`; 
             });
         }
+        
         // 4. LÓGICA DEL MENÚ DESPLEGABLE DEL USUARIO
         const userProfileButton = document.getElementById('user-profile-button');
         const userDropdown = document.getElementById('user-dropdown');
