@@ -121,7 +121,19 @@ body {
 .card-icon { display: flex; align-items: center; justify-content: center; }
 .card-icon img { height: 40px; width: 40px; }
 .course-section { margin-bottom: 30px; }
-.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; width: 65%; }
+
+/* * 🔑 --- ¡AQUÍ ESTÁ EL CAMBIO! --- 🔑
+ * He cambiado 'minmax(300px, 1fr)' a 'minmax(350px, 1fr)'
+ * para forzar 3 columnas en la mayoría de monitores de escritorio,
+ * en lugar de 4.
+ */
+.course-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 20px; 
+    width: 100%; 
+}
+
 .course-card { 
     background-color: 
     var(--cyan); color: 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Retroalimentación - Academia Adrian Kong</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
+    
+    <link rel="stylesheet" href="styles/instructions.css"> 
+    <link rel="stylesheet" href="styles/retroalimentacion.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 1. Header (Reutilizado de quiz/instructions) -->
+    <header class="concentration-header">
+        <div class="header-left">
+            <a href="#" class="back-button" id="exit-quiz-btn">
+                <img src="assets/icons/arrow-left.svg" alt="Salir">
+            </a>
+            <div class="logo">
+                <a href="#">
+                    <img src="assets/images/logo-banana.png" alt="Logo">
+                    <h1>Academia <span>Adrian Kong</span></h1>
+                </a>
+            </div>
+        </div>
+        <div class="user-actions">
+            <a href="#" class="action-icon streak">
+                <img src="assets/icons/flame.svg" alt="Racha">
+                <span id="user-streak">...</span> 
+            </a>
+            <div class="user-profile" id="user-profile-button">
+                <img id="user-avatar" src="assets/images/user-avatar-placeholder.png" alt="Avatar">
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="profile.html">Ver mi perfil</a>
+                    <a href="#" id="logout-button">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Contenido Principal (basado en los mockups) -->
+    <main class="retro-main">
+        
+        <h2 id="quiz-title">Cargando...</h2>
+
+        <div class="question-container">
+            <h3 id="question-text">Cargando pregunta...</h3>
+        </div>
+
+        <!-- Contenedor para las dos tarjetas de respuesta -->
+        <div class="answers-container">
+            
+            <div class="answer-card" id="chosen-answer-card">
+                <h4>Respuesta Elegida:</h4>
+                <div class="option-display">
+                    <span class="option-letter" id="chosen-option-letter">?</span>
+                    <p id="chosen-option-text">...</p>
+                </div>
+            </div>
+            
+            <div class="answer-card" id="correct-answer-card">
+                <h4>Respuesta Correcta:</h4>
+                <div class="option-display">
+                    <span class="option-letter" id="correct-option-letter">?</span>
+                    <p id="correct-option-text">...</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contenedor de Explicación -->
+        <div class="explanation-container">
+            <h4>EXPLICACIÓN:</h4>
+            <p id="explanation-text">Cargando explicación...</p>
+        </div>
+
+        <!-- 🔑 --- INICIO DEL CAMBIO --- 🔑 -->
+        <!-- Nuevo contenedor para alinear el mensaje y el botón -->
+        <div class="footer-actions">
+            <!-- Mensaje de Ánimo (ahora a la izquierda) -->
+            <h3 class="result-message" id="result-message"></h3>
+            
+            <!-- Botón para seguir (ahora a la derecha) -->
+            <button class="btn-continue" id="continue-btn">Continuar</button>
+        </div>
+        <!-- 🔑 --- FIN DEL CAMBIO --- 🔑 -->
+        
+    </main>
+
+    <script type="module" src="scripts/firebase-config.js"></script>
+    <script type="module" src="scripts/retroalimentacion.js"></script>
+</body>
+
+</html>
+

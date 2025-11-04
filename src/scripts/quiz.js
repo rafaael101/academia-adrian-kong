@@ -41,13 +41,10 @@ let timeLeft = 30;
 let currentCourseId = null; 
 let currentQuestionId = null; 
 let lastEvaluationResult = null; 
-let isExiting = false; // 🔑 NUEVA VARIABLE DE ESTADO
+let isExiting = false; 
 
 // --- 6. LÓGICA DEL QUIZ ---
 
-/**
- * Llama al backend (Cloud Function) para obtener la siguiente pregunta.
- */
 async function loadQuestionFromBackend() {
     if (!currentCourseId) return;
 
@@ -74,9 +71,6 @@ async function loadQuestionFromBackend() {
     }
 }
 
-/**
- * Carga la pregunta y las opciones en la pantalla.
- */
 function displayQuestion(questionData) {
     quizTitleEl.textContent = questionData.titulo; 
     questionTextEl.textContent = questionData.pregunta;
@@ -91,7 +85,7 @@ function displayQuestion(questionData) {
     timerElement.textContent = timeLeft;
     selectedOption = null;
     confirmButton.disabled = true;
-    confirmButton.textContent = 'Confirmar'; // 🔑 Resetear texto del botón
+    confirmButton.textContent = 'Confirmar'; 
     optionCards.forEach(c => {
         c.classList.remove('selected');
         c.style.pointerEvents = 'auto'; 
@@ -101,9 +95,6 @@ function displayQuestion(questionData) {
     startTimer(); 
 }
 
-/**
- * Inicia el contador regresivo.
- */
 function startTimer() {
     if (timerInterval) clearInterval(timerInterval);
 
@@ -115,37 +106,29 @@ function startTimer() {
             clearInterval(timerInterval);
             selectedOption = "TIME_OUT"; 
             optionCards.forEach(card => card.style.pointerEvents = 'none');
-            handleConfirm(); // Llama a evaluar
+            handleConfirm(); 
         }
     }, 1000);
 }
 
-/**
- * Función que se llamará al confirmar la respuesta (o al agotarse el tiempo).
- */
 async function handleConfirm() {
-    clearInterval(timerInterval); // Detiene el timer
-    
-    // 🔑 Asegurarnos de que no estamos en modo "Saliendo"
+    clearInterval(timerInterval); 
     isExiting = false; 
     
     if (selectedOption) {
-        // Deshabilitar la UI mientras se evalúa
         confirmButton.disabled = true;
         confirmButton.textContent = 'Evaluando...';
         optionCards.forEach(card => card.style.pointerEvents = 'none');
         
         try {
-            // Llamada a la Cloud Function de evaluación
             const result = await evaluarRespuesta({ 
                 courseId: currentCourseId, 
                 preguntaId: currentQuestionId, 
                 respuestaUsuario: selectedOption 
             });
 
-            lastEvaluationResult = result.data; // Guardamos el resultado
+            lastEvaluationResult = result.data; 
 
-            // Mostrar el modal
             if (lastEvaluationResult.esCorrecta) {
                 modalTitle.textContent = "Respuesta Correcta";
             } else {
@@ -158,7 +141,6 @@ async function handleConfirm() {
         } catch (error) {
             console.error("Error al evaluar en el backend:", error);
             alert("Error de conexión con el servidor. Intenta de nuevo.");
-            // Si falla, re-habilitamos
             confirmButton.disabled = false;
             confirmButton.textContent = 'Confirmar';
             optionCards.forEach(card => card.style.pointerEvents = 'auto');
@@ -166,36 +148,25 @@ async function handleConfirm() {
     }
 }
 
-/**
- * 🔑 --- FUNCIÓN DE SALIDA MODIFICADA ---
- * Función que se llamará al hacer clic en el botón de Salir.
- */
 async function handleExit() {
     clearInterval(timerInterval); 
-    
-    // 🔑 1. Establecer el estado de "Saliendo"
     isExiting = true; 
     
-    // Deshabilitar UI
     confirmButton.disabled = true;
     optionCards.forEach(card => card.style.pointerEvents = 'none');
     
     try {
-        // 🔑 2. Llamar a evaluar para registrar la salida (CA)
-        // (Usamos "USER_EXIT" como respuesta para que el backend la marque como incorrecta)
         await evaluarRespuesta({ 
             courseId: currentCourseId, 
             preguntaId: currentQuestionId, 
             respuestaUsuario: "USER_EXIT" 
         });
 
-        // 🔑 3. Mostrar el modal de "Respuesta Incorrecta"
-        modalTitle.textContent = "Respuesta Incorrecta"; // Como solicitaste
+        modalTitle.textContent = "Respuesta Incorrecta"; 
         modalOverlay.classList.add('show');
         feedbackModal.classList.add('show');
 
     } catch (error) {
-        // Si el backend falla, simplemente salimos
         console.error("Error al registrar salida, saliendo de todas formas...", error);
         window.location.href = `course-details.html?id=${currentCourseId}`;
     }
@@ -214,26 +185,25 @@ optionCards.forEach(card => {
 confirmButton.addEventListener('click', handleConfirm);
 exitButton.addEventListener('click', (e) => { 
     e.preventDefault(); 
-    handleExit(); // 🔑 Llamamos a la nueva función asíncrona de salida
+    handleExit(); 
 });
 
 // 🔑 --- BOTÓN "CONTINUAR" DEL MODAL (MODIFICADO) ---
 modalContinueBtn.addEventListener('click', () => {
-    // Ocultar modal
     modalOverlay.classList.remove('show');
     feedbackModal.classList.remove('show');
     
-    // 🔑 1. Revisar el estado
     if (isExiting) {
-        // 🔑 2. Si estábamos saliendo, ir a detalles del curso
-        isExiting = false; // Resetear el estado
+        isExiting = false; 
         window.location.href = `course-details.html?id=${currentCourseId}`;
     } else {
-        // 🔑 3. Si era una respuesta normal, ir a retroalimentación (HU-12)
+        // 🔑 ¡AQUÍ ESTÁ EL CAMBIO!
+        // Añadimos 'cid' (courseId) a la URL para que la siguiente página sepa qué curso es.
         const correctParam = lastEvaluationResult.esCorrecta ? 'true' : 'false';
-        const answerParam = lastEvaluationResult.respuestaCorrecta;
+        const answerParam = selectedOption; // Pasamos la letra que el usuario eligió
+        const correctLetterParam = lastEvaluationResult.respuestaCorrecta; // Pasamos la letra correcta
         
-        window.location.href = `retroalimentacion.html?q=${currentQuestionId}&correct=${correctParam}&ans=${answerParam}`;
+        window.location.href = `retroalimentacion.html?cid=${currentCourseId}&q=${currentQuestionId}&correct=${correctParam}&ans=${answerParam}&correctans=${correctLetterParam}`;
     }
 });
 
@@ -245,9 +215,16 @@ onAuthStateChanged(auth, (user) => {
         currentCourseId = urlParams.get('id'); 
 
         if (!currentCourseId) {
-            alert("Error: No se ha especificado un curso.");
-            window.location.href = 'dashboard.html';
-            return;
+            // Esta lógica es para cuando se entra a quiz.html directamente
+            // Si venimos de retroalimentacion.html, usamos el 'cid'
+            const retroUrlParams = new URLSearchParams(window.location.search);
+            currentCourseId = retroUrlParams.get('cid');
+            
+            if (!currentCourseId) {
+                alert("Error: No se ha especificado un curso.");
+                window.location.href = 'dashboard.html';
+                return;
+            }
         }
         
         loadQuestionFromBackend(); 
