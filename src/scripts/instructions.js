@@ -37,15 +37,6 @@ onAuthStateChanged(auth, (user) => {
                 window.location.href = `quiz.html?id=${courseId}`; 
             });
         }
-        
-        // 4. LÓGICA DEL MENÚ DESPLEGABLE DEL USUARIO
-        const userProfileButton = document.getElementById('user-profile-button');
-        const userDropdown = document.getElementById('user-dropdown');
-        if (userProfileButton) {
-            userProfileButton.addEventListener('click', () => {
-                userDropdown.classList.toggle('show');
-            });
-        }
 
         // 5. LÓGICA PARA CERRAR SESIÓN
         const logoutButton = document.getElementById('logout-button');

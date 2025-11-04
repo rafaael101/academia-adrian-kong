@@ -229,16 +229,6 @@ onAuthStateChanged(auth, (user) => {
         
         loadQuestionFromBackend(); 
 
-        // Lógica de Menús
-        if (userProfileButton) {
-            userProfileButton.addEventListener('click', () => userDropdown.classList.toggle('show'));
-        }
-        if (logoutButton) {
-            logoutButton.addEventListener('click', (event) => {
-                event.preventDefault();
-                signOut(auth);
-            });
-        }
     } else {
         window.location.href = 'login.html';
     }
