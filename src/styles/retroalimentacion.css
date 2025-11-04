@@ -1,0 +1,150 @@
+/* --- ESTILOS PARA LA PÁGINA DE RETROALIMENTACIÓN (HU-12) --- */
+
+/* 1. Contenedor Principal */
+.retro-main {
+    max-width: 900px;
+    margin: 20px auto 0 auto;
+    padding: 20px;
+}
+
+/* 2. Título del Curso (reutilizado) */
+#quiz-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--light-slate);
+    margin: 0 0 30px 0;
+}
+
+/* 3. Contenedor de la Pregunta (reutilizado) */
+.question-container {
+    margin-bottom: 30px;
+}
+
+#question-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--light-slate);
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* 4. Contenedor de las dos tarjetas (Elegida vs Correcta) */
+.answers-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.answer-card {
+    border-radius: 12px;
+    padding: 20px;
+    /* Por defecto, el color de "incorrecta" */
+    background-color: var(--cyan); 
+    color: var(--dark-blue);
+    border: 4px solid transparent;
+}
+
+.answer-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+.option-display {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.option-display .option-letter {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.option-display p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Modificadores de color --- */
+
+/* Clase para la tarjeta correcta (y la elegida si se acertó) */
+.answer-card.correct {
+    background-color: var(--gold);
+    color: var(--dark-blue);
+    border-color: var(--gold);
+}
+
+/* Clase para la elegida si se falló */
+.answer-card.incorrect {
+    background-color: var(--cyan);
+    color: var(--dark-blue);
+    border-color: var(--cyan);
+}
+
+
+/* 5. Contenedor de Explicación */
+.explanation-container {
+    background-color: var(--card-blue);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.explanation-container h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0 0 10px 0;
+}
+
+#explanation-text {
+    font-size: 16px;
+    color: var(--light-slate);
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* 🔑 --- INICIO DEL CAMBIO (Tu solicitud de diseño) --- 🔑 */
+
+/* 6. Contenedor de Acciones (Mensaje + Botón) */
+.footer-actions {
+    display: flex;
+    justify-content: space-between; /* Mensaje a la izq, botón a la der */
+    align-items: center; /* Alineados verticalmente */
+    margin-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* 7. Mensaje de Ánimo (Modificado) */
+.result-message {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0; /* Ya no necesita márgenes */
+    text-align: left; /* Alineado a la izquierda */
+}
+
+/* 8. Botón de Continuar (Modificado) */
+.btn-continue {
+    background-color: var(--gold);
+    color: var(--dark-blue);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 60px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* Ya no necesita 'margin: auto' */
+}
+
+.btn-continue:hover {
+    transform: scale(1.05);
+}
+/* 🔑 --- FIN DEL CAMBIO --- 🔑 */
+

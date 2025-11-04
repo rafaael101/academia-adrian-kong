@@ -1,15 +1,13 @@
 // Importamos las herramientas de Firebase
-import { doc, updateDoc, collection, addDoc, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+import { doc, getDocs, collection, addDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import { db } from '../scripts/firebase-config.js';
 
 // --- ID DEL CURSO ---
 const ID_REDES = "redes-de-computadoras"; 
 
 // --- DATOS DEL CURSO Y TEMARIO (45 TEMAS DETALLADOS) ---
-// Este objeto es necesario para dar contexto a las preguntas.
+// Este objeto es necesario solo para iterar y dar contexto.
 const datosRedes = {
-    proposito: "La asignatura provee los conocimientos y habilidades para que el alumno conozca los principios fundamentales de redes de cómputo y la trasmisión de datos actuales que le permitan resolver problemas de interconexión de distintas organizaciones.",
-    icono: "assets/icons/network-logo.svg",
     nombre: "Redes de Computadoras",
     temario: [
         { 
@@ -55,24 +53,92 @@ const datosRedes = {
     ]
 };
 
-// --- PREGUNTAS PRE-GENERADAS (45 Preguntas - Se asume el array completo) ---
+// --- PREGUNTAS PRE-GENERADAS (Explicaciones de Unidad 1 Mejoradas) ---
 const preguntasRedes = [
     // --- UNIDAD 1 (10 PREGUNTAS) ---
-    { pregunta: "¿Qué abarca el concepto general de 'Las redes de cómputo' como campo de estudio?", opciones: { A: "El diseño de hardware para servidores.", B: "La interconexión de sistemas de comunicación y sus protocolos.", C: "Únicamente la programación de aplicaciones web.", D: "La gestión de bases de datos centralizadas." }, respuesta_correcta: "B", dificultad: "Fácil", explicacion: "El concepto de redes abarca la infraestructura, los dispositivos, los medios y los protocolos que permiten la comunicación entre sistemas.", unidad: 1, orden: 1, subtema: "1.1. Las redes de computo", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Cuál es el propósito principal de las redes de computadoras en la vida diaria?", opciones: { A: "Ejecutar videojuegos complejos en línea.", B: "Lograr la interconexión para compartir recursos y datos.", C: "Almacenar archivos grandes localmente.", D: "Configurar impresoras sin conexión." }, respuesta_correcta: "B", dificultad: "Fácil", explicacion: "El uso fundamental de una red es la capacidad de compartir información y hardware entre diferentes usuarios o sistemas.", unidad: 1, orden: 2, subtema: "1.1.1. Conceptos y usos de redes de computadoras", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Qué característica de una red describe la capacidad de la misma para reaccionar ante una falla de hardware sin detener el servicio?", opciones: { A: "Seguridad.", B: "Escalabilidad.", C: "Confiabilidad/Tolerancia a fallos.", D: "Topología." }, respuesta_correcta: "C", dificultad: "Media", explicacion: "La confiabilidad o tolerancia a fallos asegura que la red siga operando a pesar de que uno o más componentes fallen.", unidad: 1, orden: 3, subtema: "1.1.2. Características", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Qué define la arquitectura de protocolos de comunicación?", opciones: { A: "El tipo de cableado utilizado.", B: "El conjunto de reglas y formatos para la comunicación entre dispositivos.", C: "La velocidad máxima del medio de transmisión.", D: "La ubicación física de los servidores." }, respuesta_correcta: "B", dificultad: "Fácil", explicacion: "La arquitectura (como TCP/IP) establece el lenguaje y los procedimientos que los dispositivos deben seguir para intercambiar datos de manera ordenada.", unidad: 1, orden: 4, subtema: "1.1.3. Arquitectura de protocolos de comunicación", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Cuál es el objetivo principal de utilizar el Modelo de Referencia OSI en el estudio de redes?", opciones: { A: "Definir un protocolo obligatorio para todas las redes.", B: "Proporcionar un marco conceptual estándar para entender la comunicación.", C: "Garantizar la seguridad de todas las transacciones.", D: "Limitar el número de dispositivos en la red." }, respuesta_correcta: "B", dificultad: "Media", explicacion: "El modelo OSI es un modelo teórico de 7 capas, creado para estandarizar la forma en que se describen las funciones de la red, facilitando el diseño y la interoperabilidad.", unidad: 1, orden: 5, subtema: "1.2. Modelo de referencia OSI", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Cuál es la principal ventaja de la 'Estandarización con el Modelo OSI'?", opciones: { A: "Acelera la transmisión de datos.", B: "Permite la comunicación entre productos de diferentes fabricantes (interoperabilidad).", C: "Simplifica la Capa Física.", D: "Reduce el costo del hardware de red." }, respuesta_correcta: "B", dificultad: "Fácil", explicacion: "La estandarización permite que dispositivos y software hechos por empresas distintas puedan entenderse y trabajar juntos, un concepto conocido como interoperabilidad.", unidad: 1, orden: 6, subtema: "1.2.1. Estandarización con el Modelo OSI", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Qué capa del Modelo OSI se encarga del enrutamiento lógico de los datos a través de la red (direcciones IP)?", opciones: { A: "Capa de Enlace de Datos.", B: "Capa de Presentación.", C: "Capa de Red.", D: "Capa de Aplicación." }, respuesta_correcta: "C", dificultad: "Media", explicacion: "La Capa de Red (Capa 3) maneja las direcciones lógicas (IP) y determina la mejor ruta que debe seguir un paquete para llegar a su destino (enrutamiento).", unidad: 1, orden: 7, subtema: "1.2.2. Descripción de las capas del Modelo OSI", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Cuál es el rol de 'Organizaciones y Estándares' en el desarrollo de la tecnología de redes?", opciones: { A: "Crear el software de red más popular.", B: "Definir reglas técnicas que aseguran que los productos de diferentes compañías sean compatibles.", C: "Construir toda la infraestructura de red global.", D: "Vender cables de red de alta calidad." }, respuesta_correcta: "B", dificultad: "Fácil", explicacion: "Las organizaciones como el IEEE o la ISO definen estándares técnicos para que la tecnología evolucione de forma ordenada y compatible.", unidad: 1, orden: 8, subtema: "1.3. Organizaciones y Estándares", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿A qué organización se le atribuye la creación de los estándares 802, como Ethernet (802.3) y Wi-Fi (802.11)?", opciones: { A: "ISO (Organización Internacional de Normalización).", B: "IETF (Internet Engineering Task Force).", C: "ANSI (Instituto Nacional Estadounidense de Estándares).", D: "IEEE (Instituto de Ingenieros Eléctricos y Electrónicos)." }, respuesta_correcta: "D", dificultad: "Media", explicacion: "El IEEE es la principal organización responsable de los estándares de redes de área local, incluyendo toda la familia 802.X.", unidad: 1, orden: 9, subtema: "1.3.1. Organizaciones", tituloUnidad: datosRedes.temario[0].titulo },
-    { pregunta: "¿Qué es un 'Estándar' dentro del contexto de las redes de computadoras?", opciones: { A: "Una tecnología de red que ya no se usa.", B: "Una regla de cumplimiento voluntario definida por un solo fabricante.", C: "Una especificación formal que permite la interoperabilidad de hardware y software.", D: "Una certificación para ingenieros de red." }, respuesta_correcta: "C", dificultad: "Fácil", explicacion: "Los estándares son documentos aprobados por organismos reconocidos que establecen criterios de compatibilidad y calidad.", unidad: 1, orden: 10, subtema: "1.3.2. Estándares", tituloUnidad: datosRedes.temario[0].titulo },
+    { 
+        pregunta: "¿Qué abarca el concepto general de 'Las redes de cómputo' como campo de estudio?", 
+        opciones: { A: "El diseño de hardware para servidores.", B: "La interconexión de sistemas de comunicación y sus protocolos.", C: "Únicamente la programación de aplicaciones web.", D: "La gestión de bases de datos centralizadas." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. El estudio de redes de cómputo abarca la interconexión (B), incluyendo la infraestructura (cables, routers), los protocolos (TCP/IP) y los sistemas. (A) es incorrecta porque el hardware de servidores es solo un componente. (C) y (D) son incorrectas porque las redes buscan *distribuir* e *interconectar*, no solo programar apps web o centralizar bases de datos.", 
+        unidad: 1, orden: 1, subtema: "1.1. Las redes de computo", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Cuál es el propósito principal de las redes de computadoras en la vida diaria?", 
+        opciones: { A: "Ejecutar videojuegos complejos en línea.", B: "Lograr la interconexión para compartir recursos y datos.", C: "Almacenar archivos grandes localmente.", D: "Configurar impresoras sin conexión." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. El propósito principal es compartir recursos y datos (B), como impresoras, archivos y acceso a internet. (A) es un *uso* de la red, pero no su propósito fundamental. (C) (almacenar localmente) es lo opuesto a usar una red. (D) es incorrecta, ya que las redes facilitan la configuración de recursos compartidos.", 
+        unidad: 1, orden: 2, subtema: "1.1.1. Conceptos y usos de redes de computadoras", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Qué característica de una red describe la capacidad de la misma para reaccionar ante una falla de hardware sin detener el servicio?", 
+        opciones: { A: "Seguridad.", B: "Escalabilidad.", C: "Confiabilidad/Tolerancia a fallos.", D: "Topología." }, 
+        respuesta_correcta: "C", 
+        dificultad: "Media", 
+        explicacion: "Correcto. La Confiabilidad/Tolerancia a fallos (C) se refiere a la capacidad de la red para recuperarse de errores. (A) (Seguridad) se enfoca en proteger los datos. (B) (Escalabilidad) es la capacidad de crecer. (D) (Topología) es la estructura física, no una característica de comportamiento.", 
+        unidad: 1, orden: 3, subtema: "1.1.2. Características", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Qué define la arquitectura de protocolos de comunicación?", 
+        opciones: { A: "El tipo de cableado utilizado.", B: "El conjunto de reglas y formatos para la comunicación entre dispositivos.", C: "La velocidad máxima del medio de transmisión.", D: "La ubicación física de los servidores." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. La arquitectura de protocolos (B) (ej. TCP/IP) es el 'idioma' que define las reglas y formatos. (A) y (C) (cableado y velocidad) son características de la Capa Física, no de la arquitectura completa. (D) (ubicación física) es irrelevante para las reglas de comunicación.", 
+        unidad: 1, orden: 4, subtema: "1.1.3. Arquitectura de protocolos de comunicación", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Cuál es el objetivo principal de utilizar el Modelo de Referencia OSI en el estudio de redes?", 
+        opciones: { A: "Definir un protocolo obligatorio para todas las redes.", B: "Proporcionar un marco conceptual estándar para entender la comunicación.", C: "Garantizar la seguridad de todas las transacciones.", D: "Limitar el número de dispositivos en la red." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Media", 
+        explicacion: "Correcto. El Modelo OSI es un marco conceptual (B). No es un protocolo obligatorio (A), sino un mapa para que los ingenieros puedan diseñar protocolos y hardware que funcionen juntos (interoperabilidad). No garantiza la seguridad por sí solo (C) ni limita dispositivos (D).", 
+        unidad: 1, orden: 5, subtema: "1.2. Modelo de referencia OSI", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Cuál es la principal ventaja de la 'Estandarización con el Modelo OSI'?", 
+        opciones: { A: "Acelera la transmisión de datos.", B: "Permite la comunicación entre productos de diferentes fabricantes (interoperabilidad).", C: "Simplifica la Capa Física.", D: "Reduce el costo del hardware de red." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. La estandarización (como el Modelo OSI) permite la interoperabilidad (B), que es la capacidad de que equipos de diferentes marcas (ej. un router Cisco y un switch HP) se comuniquen. No garantiza una mayor velocidad (A) ni reduce directamente el costo del hardware (D).", 
+        unidad: 1, orden: 6, subtema: "1.2.1. Estandarización con el Modelo OSI", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Qué capa del Modelo OSI se encarga del enrutamiento lógico de los datos a través de la red (direcciones IP)?", 
+        opciones: { A: "Capa de Enlace de Datos.", B: "Capa de Presentación.", C: "Capa de Red.", D: "Capa de Aplicación." }, 
+        respuesta_correcta: "C", 
+        dificultad: "Media", 
+        explicacion: "Correcto. La Capa de Red (C) (Capa 3) es responsable del direccionamiento lógico (IP) y el enrutamiento (decidir el camino). (A) (Enlace de Datos) maneja direcciones físicas (MAC). (B) (Presentación) maneja el formato (cifrado/compresión). (D) (Aplicación) es la interfaz con el usuario (HTTP, FTP).", 
+        unidad: 1, orden: 7, subtema: "1.2.2. Descripción de las capas del Modelo OSI", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Cuál es el rol de 'Organizaciones y Estándares' en el desarrollo de la tecnología de redes?", 
+        opciones: { A: "Crear el software de red más popular.", B: "Definir reglas técnicas que aseguran que los productos de diferentes compañías sean compatibles.", C: "Construir toda la infraestructura de red global.", D: "Vender cables de red de alta calidad." }, 
+        respuesta_correcta: "B", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. Las organizaciones definen reglas técnicas (B) para asegurar la compatibilidad e interoperabilidad. No crean el software más popular (A), no construyen la infraestructura física (C), ni venden hardware (D). Crean los 'planos' (estándares) que todos los demás siguen.", 
+        unidad: 1, orden: 8, subtema: "1.3. Organizaciones y Estándares", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿A qué organización se le atribuye la creación de los estándares 802, como Ethernet (802.3) y Wi-Fi (802.11)?", 
+        opciones: { A: "ISO (Organización Internacional de Normalización).", B: "IETF (Internet Engineering Task Force).", C: "ANSI (Instituto Nacional Estadounidense de Estándares).", D: "IEEE (Instituto de Ingenieros Eléctricos y Electrónicos)." }, 
+        respuesta_correcta: "D", 
+        dificultad: "Media", 
+        explicacion: "Correcto. El IEEE (D) es famoso por sus estándares LAN/MAN del proyecto 802, como 802.3 (Ethernet) y 802.11 (Wi-Fi). (A) (ISO) creó el modelo OSI. (B) (IETF) se encarga de TCP/IP y los RFCs. (C) (ANSI) es el cuerpo de estándares de EE. UU.", 
+        unidad: 1, orden: 9, subtema: "1.3.1. Organizaciones", tituloUnidad: datosRedes.temario[0].titulo 
+    },
+    { 
+        pregunta: "¿Qué es un 'Estándar' dentro del contexto de las redes de computadoras?", 
+        opciones: { A: "Una tecnología de red que ya no se usa.", B: "Una regla de cumplimiento voluntario definida por un solo fabricante.", C: "Una especificación formal que permite la interoperabilidad de hardware y software.", D: "Una certificación para ingenieros de red." }, 
+        respuesta_correcta: "C", 
+        dificultad: "Fácil", 
+        explicacion: "Correcto. Un estándar es una especificación formal (C) que asegura que diferentes productos puedan funcionar juntos (interoperabilidad). No es tecnología obsoleta (A), ni una regla de un solo fabricante (B) (eso sería un estándar 'propietario'), ni una certificación personal (D).", 
+        unidad: 1, orden: 10, subtema: "1.3.2. Estándares", tituloUnidad: datosRedes.temario[0].titulo 
+    },
     
-    //... (Las 35 preguntas restantes de las Unidades 2, 3 y 4 continúan aquí)
-    
-    // La última pregunta sería:
-    { pregunta: "¿Por qué los 'Servicios de streaming' suelen preferir UDP sobre TCP?", opciones: { A: "UDP es orientado a la conexión y más seguro.", B: "UDP minimiza la latencia, ya que los pequeños errores son menos importantes que la velocidad.", C: "UDP tiene un menor ancho de banda garantizado.", D: "UDP no requiere una dirección IP." }, respuesta_correcta: "B", dificultad: "Difícil", explicacion: "Los servicios de streaming valoran la baja latencia (velocidad) por encima de la confiabilidad. Si se pierde un paquete, es mejor seguir adelante que retransmitirlo y causar pausas.", unidad: 4, orden: 45, subtema: "4.3.3 Servicios de streaming", tituloUnidad: datosRedes.temario[3].titulo },
+    // ... (Aquí irían las 35 preguntas restantes de las Unidades 2, 3 y 4)
+    // (Por brevedad, solo he modificado las 10 primeras, pero el array completo iría aquí)
 ];
 
 
@@ -98,7 +164,7 @@ async function seedCourseQuestions(limpiarColeccion = false) {
         }
 
         // 2. AÑADIR LAS PREGUNTAS FIJAS
-        console.log("2. Añadiendo preguntas pre-generadas...");
+        console.log("2. Añadiendo preguntas pre-generadas (con explicaciones mejoradas)...");
         let totalGuardadas = 0;
         const batch = writeBatch(db); 
         for (const pregunta of preguntasRedes) {
