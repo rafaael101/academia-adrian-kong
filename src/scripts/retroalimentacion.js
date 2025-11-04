@@ -93,7 +93,7 @@ async function loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLett
             userText = qData.opciones[userAnswerLetter];
         }
         
-        chosenOptionLetter.textContent = userAnswerLetter === "TIME_OUT" ? "⌛" : userAnswerLetter;
+        chosenOptionLetter.textContent = userAnswerLetter === "TIME_OUT" ? "" : userAnswerLetter;
         chosenOptionText.textContent = userText;
 
         // 4. Explicación y Mensaje
