@@ -113,25 +113,3 @@ async function loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLett
         questionTextEl.textContent = "Error al cargar la retroalimentación. Intenta recargar.";
     }
 }
-
-
-/**
- * Configura la UI compartida (menú de usuario, etc.)
- */
-function setupUI(user) {
-    const userProfileButton = document.getElementById('user-profile-button');
-    const userDropdown = document.getElementById('user-dropdown');
-    const logoutButton = document.getElementById('logout-button');
-    
-    // Aquí puedes añadir lógica para cargar la racha y avatar del usuario si lo deseas
-
-    if (userProfileButton) {
-        userProfileButton.addEventListener('click', () => userDropdown.classList.toggle('show'));
-    }
-    if (logoutButton) {
-        logoutButton.addEventListener('click', (event) => {
-            event.preventDefault();
-            signOut(auth);
-        });
-    }
-}
