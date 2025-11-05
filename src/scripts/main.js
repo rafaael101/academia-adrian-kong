@@ -7,7 +7,6 @@ const auth = getAuth(app);
 
 // 2. LÓGICA QUE INTERACTÚA CON LA PÁGINA (Dentro de DOMContentLoaded)
 document.addEventListener('DOMContentLoaded', () => {
-
     // --- Lógica del Modal (abrir y cerrar) ---
     const registerModal = document.getElementById('register-modal');
     const registerButton = document.querySelector('header .btn-primary');

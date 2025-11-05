@@ -61,7 +61,21 @@
             </div>
         </div>
     </main>
-
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const logoutMessage = sessionStorage.getItem('logout_message');
+                
+                if (logoutMessage) {
+                    alert(logoutMessage); 
+                    
+                    sessionStorage.removeItem('logout_message'); 
+                }
+            } catch (e) {
+                console.error("Error al leer sessionStorage:", e);
+            }
+        });
+    </script>
 </body>
 
 </html>
