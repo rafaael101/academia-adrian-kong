@@ -29,12 +29,22 @@ if (userProfileButton) {
   });
 }
 
+// --- LÓGICA PARA CERRAR SESIÓN (MODIFICADA) ---
 const logoutButton = document.getElementById('logout-button');
 if (logoutButton) {
   logoutButton.addEventListener('click', (event) => {
-    event.preventDefault();
+    event.preventDefault(); // Previene que el enlace navegue a '#'
+    
     signOut(auth).then(() => {
-      console.log("Usuario ha cerrado sesión.");
+      // Cierre de sesión exitoso.
+      console.log("Usuario ha cerrado sesión. Redirigiendo a index.html...");
+      
+      // 1. Guardamos el mensaje de éxito en sessionStorage
+      sessionStorage.setItem('logout_message', 'Has cerrado sesión exitosamente.');
+      
+      // 2. Redirigimos manualmente a la página de inicio (HU-00)
+      window.location.href = 'index.html';
+      
     }).catch((error) => {
       console.error("Error al cerrar sesión:", error);
     });
