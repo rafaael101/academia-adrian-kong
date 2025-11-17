@@ -33,6 +33,15 @@ import { db } from '../scripts/firebase-config.js';
 //import {ID_PATRONES_SOFTWARE, preguntasPatronesSoftware} from './data/semestre-5/patrones-software.js';
 //import {ID_TEDS, preguntasTEDS} from './data/semestre-5/teds.js';
 
+// Semestre 6
+//import { ID_ANALISIS_DISENO_SOFTWARE, preguntasAnalisisDisenoSoftware } from "./data/semestre-6/analisis-y-diseno-software.js";
+//import { ID_APLICACIONES_WEB, preguntasAplicacionesWeb } from "./data/semestre-6/aplicaciones-web.js";
+//import { ID_DESARROLLO_ORGANIZACIONAL, preguntasDesarrolloOrganizacional } from "./data/semestre-6/desarrollo-organizacional.js";
+//import { ID_GESTION_SEGURIDAD_REDES, preguntasGestionSeguridadRedes } from "./data/semestre-6/gestion-seguridad-redes.js";
+//import { ID_HERRAMIENTAS_DESARROLLO_SOFTWARE, preguntasHerramientasDesarrolloSoftware } from "./data/semestre-6/herramientas-desarrollo-software.js";
+//import { ID_INTERACCION_HUMANO_COMPUTADORA, preguntasInteraccionHumanoComputadora } from "./data/semestre-6/interaccion-hum-computadora.js";
+//import { ID_VALIDACION_VERIFICACION_SOFTWARE, preguntasValidacionVerificacionSoftware } from "./data/semestre-6/validacion-verificacion-soft.js";
+
 // Semestre 7
 //import { ID_ADMIN_PROYECTOS_SOFTWARE, preguntasAdminProyectosSoftware } from "./data/semestre-7/administracion-proyectos-software.js";
 //import { ID_APLICACIONES_MOVILES, preguntasAplicacionesMoviles } from "./data/semestre-7/aplicaciones-moviles.js";
@@ -131,6 +140,15 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_PATRONES_SOFTWARE, preguntasPatronesSoftware, "Patrones de Software", true),
         //seedCourseQuestions(ID_TEDS, preguntasTEDS, "Teoría de Estabilidad y Diseño de Sistemas", true),
         
+        // Tareas 6to Semestre
+        //seedCourseQuestions(ID_ANALISIS_DISENO_SOFTWARE, preguntasAnalisisDisenoSoftware, "Análisis y Diseño de Software", true),
+        //seedCourseQuestions(ID_APLICACIONES_WEB, preguntasAplicacionesWeb, "Desarrollo de Aplicaciones Web", true),
+        //seedCourseQuestions(ID_DESARROLLO_ORGANIZACIONAL, preguntasDesarrolloOrganizacional, "Desarrollo Organizacional", true),
+        //seedCourseQuestions(ID_GESTION_SEGURIDAD_REDES, preguntasGestionSeguridadRedes, "Gestión y Seguridad de Redes", true),
+        //seedCourseQuestions(ID_HERRAMIENTAS_DESARROLLO_SOFTWARE, preguntasHerramientasDesarrolloSoftware, "Herramientas para el Desarrollo de Software", true),
+        //seedCourseQuestions(ID_INTERACCION_HUMANO_COMPUTADORA, preguntasInteraccionHumanoComputadora, "Interacción Humano-Computadora", true),
+        //seedCourseQuestions(ID_VALIDACION_VERIFICACION_SOFTWARE, preguntasValidacionVerificacionSoftware, "Validación y Verificación del Software", true),
+
         // Tareas 7mo Semestre
         //seedCourseQuestions(ID_ADMIN_PROYECTOS_SOFTWARE, preguntasAdminProyectosSoftware, "Administración de Proyectos de Software", true),
         //seedCourseQuestions(ID_APLICACIONES_MOVILES, preguntasAplicacionesMoviles, "Aplicaciones Móviles", true),
