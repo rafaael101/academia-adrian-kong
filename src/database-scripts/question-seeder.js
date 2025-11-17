@@ -19,8 +19,9 @@ import { db } from '../scripts/firebase-config.js';
 //import { ID_REQUERIMIENTOS, preguntasRequerimientos } from './data/semestre-4/ing-requerimientos.js';
 //import { ID_ESTRUCTURAS, preguntasEstructuras } from './data/semestre-4/estructuras-de-datos.js';
 //import { ID_PARADIGMAS, preguntasParadigmas } from './data/semestre-4/paradigmas.js';
-//import { ID_ATE, preguntasATE } from './data/semestre-4/ate.js';
+//import { ID_ATE, preguntasTecnologiasEmergentes} from './data/semestre-4/ate.js';
 //import { ID_POO, preguntasPOO } from './data/semestre-4/programacion-poo.js';
+//import { ID_REDES, preguntasRedes } from "./data/semestre-4/redes.js";
 
 // Semestre 5
 //import {ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos } from './data/semestre-5/admin-sistemas-operativos.js';
@@ -31,6 +32,21 @@ import { db } from '../scripts/firebase-config.js';
 //import {ID_JAVA, preguntasJava} from './data/semestre-5/java.js';
 //import {ID_PATRONES_SOFTWARE, preguntasPatronesSoftware} from './data/semestre-5/patrones-software.js';
 //import {ID_TEDS, preguntasTEDS} from './data/semestre-5/teds.js';
+
+// Semestre 7
+//import { ID_ADMIN_PROYECTOS_SOFTWARE, preguntasAdminProyectosSoftware } from "./data/semestre-7/administracion-proyectos-software.js";
+//import { ID_APLICACIONES_MOVILES, preguntasAplicacionesMoviles } from "./data/semestre-7/aplicaciones-moviles.js";
+//import { ID_ASEGURAMIENTO_CALIDAD_SOFTWARE, preguntasAseguramientoCalidadSoftware } from "./data/semestre-7/aseguramiento-calidad-software.js";
+//import { ID_COMPUTO_NUBE, preguntasComputoNube } from "./data/semestre-7/computo-en-la-nube.js";
+//import { ID_EMPRENDIMIENTO_SOFTWARE, preguntasEmprendimientoSoftware } from "./data/semestre-7/emprendimiento-negocios-software.js";
+//import { ID_SEGURIDAD_SOFTWARE, preguntasSeguridadSoftware } from "./data/semestre-7/seguridad-software.js";
+
+// Semestre 8
+//import { preguntasAplicacionesInnovadoras, ID_APLICACIONES_INNOVADORAS } from "./data/semestre-8/desarrollo-aplicaciones-innovadoras.js";
+//import { ID_DESARROLLO_ORGANIZACIONAL, preguntasDesarrolloOrganizacional } from "./data/semestre-8/desarrollo-organizacional.js";
+//import { ID_GESTION_INNOVACION, preguntasGestionInnovacion } from "./data/semestre-8/gestion-innovacion.js";
+//import { ID_LABORATORIO_USABILIDAD, preguntasLaboratorioUsabilidad } from "./data/semestre-8/laboratorio-usabilidad.js";
+//import { ID_TOPICOS_INVESTIGACION, preguntasTopicosInvestigacion } from "./data/semestre-8/topicos-selectos-investigacion.js";
 
 // --- FUNCIÓN DE EJECUCIÓN DEL SEEDER (Genérica) ---
 async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpiarColeccion = false) {
@@ -101,8 +117,9 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_REQUERIMIENTOS, preguntasRequerimientos, "Ingeniería de Requerimientos", true),
         //seedCourseQuestions(ID_ESTRUCTURAS, preguntasEstructuras, "Estructuras de Datos", true),
         //seedCourseQuestions(ID_PARADIGMAS, preguntasParadigmas, "Paradigmas de la Programación", true),
-        //seedCourseQuestions(ID_ATE, preguntasATE, "Análisis de Tecnologías Emergentes", true),
+        //seedCourseQuestions(ID_ATE, preguntasTecnologiasEmergentes, "Análisis de Tecnologías Emergentes", true),
         //seedCourseQuestions(ID_POO, preguntasPOO, "Programación Orientada a Objetos", true),
+        //seedCourseQuestions(ID_REDES, preguntasRedes, "Redes de computadoras", true),
 
         // Tareas 5to Semestre
         //eedCourseQuestions(ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos, "Administración de Sistemas Operativos", true),
@@ -114,7 +131,21 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_PATRONES_SOFTWARE, preguntasPatronesSoftware, "Patrones de Software", true),
         //seedCourseQuestions(ID_TEDS, preguntasTEDS, "Teoría de Estabilidad y Diseño de Sistemas", true),
         
-        
+        // Tareas 7mo Semestre
+        //seedCourseQuestions(ID_ADMIN_PROYECTOS_SOFTWARE, preguntasAdminProyectosSoftware, "Administración de Proyectos de Software", true),
+        //seedCourseQuestions(ID_APLICACIONES_MOVILES, preguntasAplicacionesMoviles, "Aplicaciones Móviles", true),
+        //seedCourseQuestions(ID_ASEGURAMIENTO_CALIDAD_SOFTWARE, preguntasAseguramientoCalidadSoftware, "Aseguramiento de la Calidad del Software", true),
+        //seedCourseQuestions(ID_COMPUTO_NUBE, preguntasComputoNube, "Cómputo en la Nube", true),
+        //seedCourseQuestions(ID_EMPRENDIMIENTO_SOFTWARE, preguntasEmprendimientoSoftware, "Emprendimiento de Negocios de Software", true),
+        //seedCourseQuestions(ID_SEGURIDAD_SOFTWARE, preguntasSeguridadSoftware, "Seguridad del Software", true),
+
+        // Tareas 8vo Semestre
+        //seedCourseQuestions(ID_APLICACIONES_INNOVADORAS, preguntasAplicacionesInnovadoras, "Desarrollo de Aplicaciones Innovadoras", true),
+        //seedCourseQuestions(ID_DESARROLLO_ORGANIZACIONAL, preguntasDesarrolloOrganizacional, "Desarrollo Organizacional", true),
+        //seedCourseQuestions(ID_GESTION_INNOVACION, preguntasGestionInnovacion, "Gestión de la Innovación", true),
+        //seedCourseQuestions(ID_LABORATORIO_USABILIDAD, preguntasLaboratorioUsabilidad, "Laboratorio de Usabilidad", true),
+        //seedCourseQuestions(ID_TOPICOS_INVESTIGACION, preguntasTopicosInvestigacion, "Tópicos Selectos de Investigación", true),
+
     ];
 
     // Ejecutar todas las tareas en paralelo
