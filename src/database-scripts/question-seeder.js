@@ -23,12 +23,12 @@ import { db } from '../scripts/firebase-config.js';
 //import { ID_POO, preguntasPOO } from './data/semestre-4/programacion-poo.js';
 
 // Semestre 5
-//import {ID_ADMINISTRACION_SISTEMAS_OPERATIVOS} from './data/semestre-5/admin-sistemas-operativos.js';
+//import {ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos } from './data/semestre-5/admin-sistemas-operativos.js';
 //import {ID_AMBIENTES_PROGRAMACION_VISUAL, preguntasAmbientesProgramacionVisual } from './data/semestre-5/ambientes-prog-visual.js';
 //import {ID_ANALISIS_ALGORITMOS, preguntasAnalisisAlgoritmos } from './data/semestre-5/analisis-algoritmos.js';
 //import {ID_BASES_DATOS, preguntasBasesDatos } from './data/semestre-5/bases-de-datos.js';
 //import {ID_INGENIERIA_PROCESOS, preguntasIngenieriaProcesos } from './data/semestre-5/ing-procesos.js';
-//import {ID_JAVA} from './data/semestre-5/java.js';
+//import {ID_JAVA, preguntasJava} from './data/semestre-5/java.js';
 //import {ID_PATRONES_SOFTWARE, preguntasPatronesSoftware} from './data/semestre-5/patrones-software.js';
 //import {ID_TEDS, preguntasTEDS} from './data/semestre-5/teds.js';
 
@@ -105,7 +105,7 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_POO, preguntasPOO, "Programación Orientada a Objetos", true),
 
         // Tareas 5to Semestre
-        //seedCourseQuestions(ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos, "Administración de Sistemas Operativos", true),
+        //eedCourseQuestions(ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos, "Administración de Sistemas Operativos", true),
         //seedCourseQuestions(ID_AMBIENTES_PROGRAMACION_VISUAL, preguntasAmbientesProgramacionVisual, "Ambientes de Programación Visual", true),
         //seedCourseQuestions(ID_ANALISIS_ALGORITMOS, preguntasAnalisisAlgoritmos, "Análisis de Algoritmos", true),
         //seedCourseQuestions(ID_BASES_DATOS, preguntasBasesDatos, "Bases de Datos", true),
