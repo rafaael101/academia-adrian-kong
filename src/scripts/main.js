@@ -165,7 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     nombre: username,
                     email: email,
                     puntosTotales: 0,
-                    semestre: document.getElementById('semester').value
+                    // 🔑 ASEGURAMOS QUE EL VALOR GUARDADO SEA UN NÚMERO
+                    semestre: parseInt(document.getElementById('semester').value, 10)
                 });
 
                 submitButton.textContent = '¡Registro Exitoso!';
