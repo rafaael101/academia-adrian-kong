@@ -11,6 +11,8 @@ import { db } from '../scripts/firebase-config.js';
 //import { ID_METODOLOGIA_INVESTIGACION, preguntasMetodologiaInvestigacion } from './data/semestre-3/metodologia-investigacion.js';
 //import { ID_ORGANIZACION_COMPUTADORAS, preguntasOrganizacionComputadoras } from './data/semestre-3/organizacion-computadoras.js';
 //import { ID_PROGRAMACION_ESTRUCTURADA, preguntasProgramacionEstructurada } from './data/semestre-3/programacion-estructurada.js';
+//import { ID_ESTADISTICA_AVANZADA, preguntasEstadisticaAvanzada } from './data/semestre-3/estadistica-avanzada.js';
+//import { ID_TALLER_UNIX, preguntasTallerUnix } from './data/semestre-3/taller-sistema-operativo-unix.js';
 
 // Semestre 4
 //import { ID_PYTHON, preguntasPython } from './data/semestre-4/python.js';
@@ -20,6 +22,15 @@ import { db } from '../scripts/firebase-config.js';
 //import { ID_ATE, preguntasATE } from './data/semestre-4/ate.js';
 //import { ID_POO, preguntasPOO } from './data/semestre-4/programacion-poo.js';
 
+// Semestre 5
+//import {ID_ADMINISTRACION_SISTEMAS_OPERATIVOS} from './data/semestre-5/admin-sistemas-operativos.js';
+//import {ID_AMBIENTES_PROGRAMACION_VISUAL, preguntasAmbientesProgramacionVisual } from './data/semestre-5/ambientes-prog-visual.js';
+//import {ID_ANALISIS_ALGORITMOS, preguntasAnalisisAlgoritmos } from './data/semestre-5/analisis-algoritmos.js';
+//import {ID_BASES_DATOS, preguntasBasesDatos } from './data/semestre-5/bases-de-datos.js';
+//import {ID_INGENIERIA_PROCESOS, preguntasIngenieriaProcesos } from './data/semestre-5/ing-procesos.js';
+//import {ID_JAVA} from './data/semestre-5/java.js';
+//import {ID_PATRONES_SOFTWARE, preguntasPatronesSoftware} from './data/semestre-5/patrones-software.js';
+//import {ID_TEDS, preguntasTEDS} from './data/semestre-5/teds.js';
 
 // --- FUNCIÓN DE EJECUCIÓN DEL SEEDER (Genérica) ---
 async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpiarColeccion = false) {
@@ -82,6 +93,8 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_METODOLOGIA_INVESTIGACION, preguntasMetodologiaInvestigacion, "Metodología de la Investigación", true),
         //seedCourseQuestions(ID_ORGANIZACION_COMPUTADORAS, preguntasOrganizacionComputadoras, "Organización de Computadoras", true),
         //seedCourseQuestions(ID_PROGRAMACION_ESTRUCTURADA, preguntasProgramacionEstructurada, "Programación Estructurada", true),
+        //seedCourseQuestions(ID_ESTADISTICA_AVANZADA, preguntasEstadisticaAvanzada, "Estadística Avanzada", true),
+        //seedCourseQuestions(ID_TALLER_UNIX, preguntasTallerUnix, "Taller de Sistema Operativo Unix", true),
         
         // Tareas 4to Semestre
         //seedCourseQuestions(ID_PYTHON, preguntasPython, "Lenguaje de Programación Python", true),
@@ -91,6 +104,16 @@ async function seedCourseQuestions(courseId, preguntasArray, nombreCurso, limpia
         //seedCourseQuestions(ID_ATE, preguntasATE, "Análisis de Tecnologías Emergentes", true),
         //seedCourseQuestions(ID_POO, preguntasPOO, "Programación Orientada a Objetos", true),
 
+        // Tareas 5to Semestre
+        //seedCourseQuestions(ID_ADMINISTRACION_SISTEMAS_OPERATIVOS, preguntasAdministracionSistemasOperativos, "Administración de Sistemas Operativos", true),
+        //seedCourseQuestions(ID_AMBIENTES_PROGRAMACION_VISUAL, preguntasAmbientesProgramacionVisual, "Ambientes de Programación Visual", true),
+        //seedCourseQuestions(ID_ANALISIS_ALGORITMOS, preguntasAnalisisAlgoritmos, "Análisis de Algoritmos", true),
+        //seedCourseQuestions(ID_BASES_DATOS, preguntasBasesDatos, "Bases de Datos", true),
+        //seedCourseQuestions(ID_INGENIERIA_PROCESOS, preguntasIngenieriaProcesos, "Ingeniería de Procesos", true),
+        //seedCourseQuestions(ID_JAVA, preguntasJava, "Lenguaje de Programación Java", true),
+        //seedCourseQuestions(ID_PATRONES_SOFTWARE, preguntasPatronesSoftware, "Patrones de Software", true),
+        //seedCourseQuestions(ID_TEDS, preguntasTEDS, "Teoría de Estabilidad y Diseño de Sistemas", true),
+        
         
     ];
 
