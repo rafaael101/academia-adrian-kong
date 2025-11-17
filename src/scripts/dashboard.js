@@ -1,6 +1,7 @@
+import { doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 // Eliminamos la importación de Firestore (doc, getDoc, etc.) para evitar errores de inicialización.
-import app from './firebase-config.js';
+import app, { db } from './firebase-config.js';
 
 const auth = getAuth(app);
 
@@ -11,6 +12,7 @@ onAuthStateChanged(auth, (user) => {
     // El usuario está conectado.
     console.log("Acceso permitido para:", user.email);
     // 🔑 Llamamos a la lógica principal que asigna los clics DESPUÉS de asegurar la autenticación.
+    loadDashboardData(user.uid);
     applyAllCardListeners(); 
   } else {
     // Redirigir a la página de login.
@@ -18,6 +20,53 @@ onAuthStateChanged(auth, (user) => {
     window.location.href = 'login.html';
   }
 });
+
+/**
+ * Carga los datos del usuario y renderiza las asignaturas de su semestre.
+ * @param {string} userId - UID del usuario autenticado.
+ */
+async function loadDashboardData(userId) {
+    // 1. Obtener los datos del usuario para saber su semestre
+    const userRef = doc(db, "users", userId);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+        console.error("Datos de usuario no encontrados.");
+        return;
+    }
+
+    // 🔑 USAMOS EL VALOR EXACTO DEL CAMPO 'semestre'
+    const userData = userSnap.data();
+    const semesterNumber = parseInt(userData.semestre, 10);
+    // 2. Consultar asignaturas de ESE semestre
+    const coursesRef = collection(db, "cursos");
+    // 🔑 Filtramos la colección 'cursos' donde el campo 'semestre' coincida
+    const q = query(coursesRef, where("semestre", "==", semesterNumber));
+    const querySnapshot = await getDocs(q);
+
+    // 3. Renderizar los cursos
+    const myCoursesGrid = document.querySelector('.course-section .course-grid');
+    myCoursesGrid.innerHTML = ''; // Limpiamos el contenido estático del HTML
+    
+    querySnapshot.forEach(doc => {
+        const course = doc.data();
+        const courseId = doc.id; // ID del documento para la redirección
+        
+        const cardHTML = `
+            <div class="course-card" data-course-id="${courseId}">
+                <h3>${course.nombre}</h3>
+                <img src="${course.icono}" alt="Logo ${course.nombre}">
+                <div class="loading-overlay">
+                    Cargando...
+                </div>
+            </div>
+        `;
+        myCoursesGrid.innerHTML += cardHTML;
+    });
+
+    // 4. Re-aplicar los oyentes de eventos a las nuevas tarjetas (crucial)
+    applyAllCardListeners(); 
+}
 
 // --- LÓGICA COMPARTIDA DE UI (Menú, Sidebar, Logout) ---
 
