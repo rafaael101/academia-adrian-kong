@@ -46,13 +46,13 @@
     <main class="quiz-main">
         
         <div class="quiz-header">
-            <h2 id="quiz-title">Redes de Computadoras / Unidad I: Redes de computadoras</h2>
+            <h2 id="quiz-title">Cargando...</h2>
             
             <div class="quiz-status">
                 <div class="difficulty-container">
                     <div class="difficulty-bar">
-                        <div class="bar-fill" style="width: 80%;"></div> </div>
-                    <span id="quiz-difficulty">Difícil</span>
+                        <div class="bar-fill" style="width: 10%;"></div> </div>
+                    <span id="quiz-difficulty">Cargando...</span>
                 </div>
                 <div class="timer-circle" id="quiz-timer">30</div>
             </div>
@@ -83,6 +83,14 @@
 
         <div class="confirm-button-container">
             <button class="btn-confirm" id="confirm-btn" disabled>Confirmar</button>
+        </div>
+        <div class="exit-confirm-modal" id="exit-confirm-modal">
+            <h2>¿Estás seguro?</h2>
+            <p>Si sales, esta pregunta se marcará como incorrecta.</p>
+            <div class="exit-modal-actions">
+                <button class="btn-modal-cancel" id="exit-cancel-btn">Cancelar</button>
+                <button class="btn-modal-confirm" id="exit-confirm-btn">Sí, salir</button>
+            </div>
         </div>
         <!-- =========== INICIO DE HU-11: MODAL DE FEEDBACK =========== -->
         

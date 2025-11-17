@@ -226,3 +226,75 @@
 .feedback-modal.show {
     display: block;
 }
+
+/* --- 9. Estilos de Modal de Salida (Nuevo) --- */
+
+.exit-confirm-modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background-color: var(--card-blue); /* Color de fondo oscuro */
+    color: var(--light-slate);
+    padding: 30px 40px;
+    border-radius: 12px;
+    z-index: 1001;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 450px;
+}
+
+.exit-confirm-modal.show {
+    display: block;
+}
+
+.exit-confirm-modal h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: var(--light-slate);
+}
+
+.exit-confirm-modal p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: var(--slate);
+}
+
+.exit-modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-modal-cancel,
+.btn-modal-confirm {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botón de Cancelar (Secundario) */
+.btn-modal-cancel {
+    background-color: #3a4a6a; /* Color grisáceo/deshabilitado */
+    color: #fbfcfb;
+}
+.btn-modal-cancel:hover {
+    background-color: #4f638a;
+}
+
+/* Botón de Confirmar Salida (Primario/Destructivo) */
+.btn-modal-confirm {
+    background-color: var(--gold); /* Color dorado */
+    color: var(--dark-blue);
+}
+.btn-modal-confirm:hover {
+    transform: scale(1.05);
+}

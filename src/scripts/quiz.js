@@ -24,15 +24,17 @@ const optionAEl = document.getElementById('option-text-A');
 const optionBEl = document.getElementById('option-text-B');
 const optionCEl = document.getElementById('option-text-C');
 const optionDEl = document.getElementById('option-text-D');
-const userProfileButton = document.getElementById('user-profile-button');
-const userDropdown = document.getElementById('user-dropdown');
-const logoutButton = document.getElementById('logout-button');
 
 // Elementos del Modal (HU-11)
 const modalOverlay = document.getElementById('modal-overlay');
 const feedbackModal = document.getElementById('feedback-modal');
 const modalTitle = document.getElementById('modal-title');
 const modalContinueBtn = document.getElementById('modal-continue-btn');
+
+// 🔑 --- ¡AÑADE ESTAS 3 LÍNEAS! --- 🔑
+const exitConfirmModal = document.getElementById('exit-confirm-modal');
+const exitCancelBtn = document.getElementById('exit-cancel-btn');
+const exitConfirmBtn = document.getElementById('exit-confirm-btn');
 
 // --- 5. VARIABLES DE ESTADO DEL QUIZ ---
 let selectedOption = null; 
@@ -42,6 +44,7 @@ let currentCourseId = null;
 let currentQuestionId = null; 
 let lastEvaluationResult = null; 
 let isExiting = false; 
+let isExitModalOpen = false;
 
 // --- 6. LÓGICA DEL QUIZ ---
 
@@ -104,6 +107,16 @@ function startTimer() {
 
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
+            // 🔑 --- INICIO DEL CAMBIO (Edge Case Timer) --- 🔑
+            // Requerimiento: Si el temporizador llega a 0 mientras el modal
+            // de "Salir" está abierto, ciérralo y procede al timeout.
+            if (isExitModalOpen) {
+                // 1. Cierra el modal de "Salir"
+                modalOverlay.classList.remove('show');
+                exitConfirmModal.classList.remove('show');
+                isExitModalOpen = false;
+            }   
+            // 🔑 --- FIN DEL CAMBIO --- 🔑
             selectedOption = "TIME_OUT"; 
             optionCards.forEach(card => card.style.pointerEvents = 'none');
             handleConfirm(); 
@@ -162,9 +175,9 @@ async function handleExit() {
             respuestaUsuario: "USER_EXIT" 
         });
 
-        modalTitle.textContent = "Respuesta Incorrecta"; 
-        modalOverlay.classList.add('show');
-        feedbackModal.classList.add('show');
+        // 2. Redirigir directamente a Detalles de Asignatura (HU-08)
+        // (Ya no pasamos por el modal de feedback HU-11)
+        window.location.href = `course-details.html?id=${currentCourseId}`;
 
     } catch (error) {
         console.error("Error al registrar salida, saliendo de todas formas...", error);
@@ -183,9 +196,34 @@ optionCards.forEach(card => {
 });
 
 confirmButton.addEventListener('click', handleConfirm);
+
 exitButton.addEventListener('click', (e) => { 
     e.preventDefault(); 
-    handleExit(); 
+    
+    // Requerimiento: NO detener el timer.
+    // Solo mostramos el modal de confirmación.
+    modalOverlay.classList.add('show');
+    exitConfirmModal.classList.add('show');
+    isExitModalOpen = true; // Ponemos la bandera de estado
+});
+// 🔑 --- AÑADIR LISTENERS PARA EL NUEVO MODAL --- 🔑
+
+// Requerimiento: Si el usuario cancela, cerrar el modal y continuar.
+exitCancelBtn.addEventListener('click', () => {
+    modalOverlay.classList.remove('show');
+    exitConfirmModal.classList.remove('show');
+    isExitModalOpen = false; // Quitamos la bandera
+});
+
+// Requerimiento: Si el usuario confirma, llamar a la lógica de salida (handleExit)
+exitConfirmBtn.addEventListener('click', () => {
+    modalOverlay.classList.remove('show');
+    exitConfirmModal.classList.remove('show');
+    isExitModalOpen = false; // Quitamos la bandera
+    
+    // Ahora sí llamamos a la función que detiene el timer,
+    // marca como incorrecto y redirige.
+    handleExit();
 });
 
 // 🔑 --- BOTÓN "CONTINUAR" DEL MODAL (MODIFICADO) ---
