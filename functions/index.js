@@ -9,28 +9,50 @@ initializeApp();
 const db = getFirestore();
 // --- 🔑 FUNCIONES HELPER PARA FECHAS (EN EL SERVIDOR) ---
 /**
+ * Convierte cualquier cosa (Timestamp o Date) a un objeto Date de JS.
+ * @param {object} timestamp - El timestamp o fecha a convertir.
+ * @return {Date} - El objeto Date o null si no es válido.
+ */
+function toJsDate(timestamp) {
+  if (!timestamp) return null;
+  // Si tiene el método toDate (es un Timestamp de Firestore), úsalo.
+  if (typeof timestamp.toDate === "function") {
+    return timestamp.toDate();
+  }
+  // Si ya es una fecha de JS, úsala directamente.
+  if (timestamp instanceof Date) {
+    return timestamp;
+  }
+  return null;
+}
+
+/**
  * Comprueba si un Timestamp de Firestore es de hoy.
- * @param {FirebaseFirestore.Timestamp} timestamp - El timestamp a comprobar.
+ * @param {object} timestamp - El timestamp a comprobar.
  * @return {boolean} - True si es hoy.
  */
 function isToday(timestamp) {
-  if (!timestamp) return false;
+  const date = toJsDate(timestamp);
+  if (!date) return false;
+
   const today = new Date();
-  const checkDate = timestamp.toDate();
-  return checkDate.toDateString() === today.toDateString();
+  // Comparamos solo la fecha (día/mes/año)
+  return date.toDateString() === today.toDateString();
 }
 
 /**
  * Comprueba si un Timestamp de Firestore es de ayer.
- * @param {FirebaseFirestore.Timestamp} timestamp - El timestamp a comprobar.
+ * @param {object} timestamp - El timestamp a comprobar.
  * @return {boolean} - True si es ayer.
  */
 function isYesterday(timestamp) {
-  if (!timestamp) return false;
+  const date = toJsDate(timestamp);
+  if (!date) return false;
+
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
-  const checkDate = timestamp.toDate();
-  return checkDate.toDateString() === yesterday.toDateString();
+  // Comparamos solo la fecha
+  return date.toDateString() === yesterday.toDateString();
 }
 
 /**
