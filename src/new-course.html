@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuevo Curso - Academia Adrian Kong</title>
+    <title>Nuevas Asignaturas - Academia Adrian Kong</title>
     <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
     <link rel="stylesheet" href="styles/dashboard.css">
     <link rel="stylesheet" href="styles/new-course.css">
@@ -30,14 +30,17 @@
                 <button>🔍</button>
             </div>
             <div class="user-actions">
-                <a href="#" class="action-icon streak"><img src="assets/icons/flame.svg" alt="Racha"><span>33</span></a>
+                <a href="#" class="action-icon streak" id="header-streak-icon">
+                    <img src="assets/icons/flame.svg" alt="Racha" id="header-streak-img">
+                    <span id="header-streak-count">...</span>
+                </a>
                 <a href="#" class="action-icon"><img src="assets/icons/cart.svg" alt="Tienda"></a>
                 <a href="#" class="action-icon"><img src="assets/icons/envelope.svg" alt="Mensajes"></a>
                 <a href="#" class="action-icon"><img src="assets/icons/bell.svg" alt="Notificaciones"></a>
                 <div class="user-profile" id="user-profile-button">
                     <img src="assets/images/user-avatar-placeholder.png" alt="Avatar">
                     <div class="user-dropdown" id="user-dropdown">
-                        <a href="profile.html">Ver mi perfil</a>
+                        <a href="#">Ver mi perfil</a>
                         <a href="#">Editar mi avatar</a>
                         <a href="#">Configuración</a>
                         <a href="#" id="logout-button">Cerrar Sesión</a>
@@ -49,8 +52,8 @@
         <nav class="sidebar" id="sidebar">
              <ul>
                 <li><a href="dashboard.html"><img src="assets/icons/home.svg" alt="Inicio"> <span>Inicio</span></a></li>
-                <li><a href="new-course.html"><img src="assets/icons/plus-circle.svg" alt="Nuevo"> <span>Nuevo Curso</span></a></li>
-                <li><a href="courses.html"><img src="assets/icons/book-open.svg" alt="Cursos"> <span>Mis Cursos</span></a></li>
+                <li><a href="new-course.html"><img src="assets/icons/plus-circle.svg" alt="Nuevo"> <span>Nueva Asignatura</span></a></li>
+                <li><a href="courses.html"><img src="assets/icons/book-open.svg" alt="Cursos"> <span>Mis Asignaturas</span></a></li>
                 <li><a href="#"><img src="assets/icons/user.svg" alt="Avatar"> <span>Mi Avatar</span></a></li>
                 <li><a href="#"><img src="assets/icons/award.svg" alt="Logros"> <span>Mis Logros</span></a></li>
                 <li><a href="#"><img src="assets/icons/users.svg" alt="Amigos"> <span>Grupos</span></a></li>
@@ -59,24 +62,13 @@
         </nav>
 
         <main class="main-content">
-            <section class="course-section-container">
-                <h2 class="course-section-title">Recomendado para tu Semestre</h2>
-                <div class="course-grid">
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Python</h3><img src="assets/icons/python.svg" alt="Python"></div>
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Ingeniería de Requerimientos</h3><img src="assets/icons/requerimientos.svg" alt="Ingeniería de Requerimientos"></div>
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Programación Orientada a Objetos</h3><img src="assets/icons/cpp-logo.svg" alt="POO"></div>
+            <h1 class="courses-page-title">Explorar Asignaturas</h1>
+            
+            <div class="filter-container" id="semester-filters">
                 </div>
-                <a href="#" class="btn-view-more">Ver más</a>
-            </section>
 
-            <section class="course-section-container">
-                <h2 class="course-section-title">5to Semestre</h2>
-                <div class="course-grid">
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Java</h3><img src="assets/icons/java-logo.svg" alt="Java"></div>
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Ingeniería de Procesos</h3><img src="assets/icons/processes-logo.svg" alt="Ingeniería de Procesos"></div>
-                    <div class="course-card"><div class="loading-overlay">Cargando...</div><h3>Análisis de Algoritmos</h3><img src="assets/icons/algorithms-logo.svg" alt="Análisis de Algoritmos"></div>
+            <div class="course-grid" id="new-courses-grid">
                 </div>
-            </section>
         </main>
     </div>
 

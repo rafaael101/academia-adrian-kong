@@ -1,38 +1,55 @@
-/* --- Estilos para la página "Nuevo Curso" --- */
+/* --- Estilos para la página "Nueva Asignatura" (HU-24) --- */
 
-.course-section-container {
-    margin-bottom: 40px; /* Espacio entre secciones */
+.courses-page-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: var(--light-slate);
 }
 
-.course-section-title {
-    font-size: 24px;
-    color: var(--light-slate);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+/* 1. Contenedor de Filtros */
+.filter-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los botones bajen si no caben */
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
     border-bottom: 1px solid var(--card-blue);
 }
 
+.filter-btn {
+    background-color: var(--card-blue);
+    color: var(--light-slate);
+    border: 2px solid var(--card-blue);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--dark-blue);
+}
+
+/* Estilo para el botón de filtro activo */
+.filter-btn.active {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark-blue);
+}
+
+
+/* 2. Cuadrícula de Cursos */
+/* (Reutilizamos la clase .course-grid de dashboard.css) */
+/* (Las tarjetas .course-card también se reutilizan de dashboard.css) */
+
 .course-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* Usamos la regla de 3 columnas que definimos en dashboard.css */
+    grid-template-columns: repeat(3, 1fr); 
     gap: 20px;
     width: 100%;
-}
-
-.btn-view-more {
-    display: block;
-    width: 150px;
-    margin: 30px auto 0 auto; /* 30px arriba, centrado, 0 abajo */
-    padding: 12px 20px;
-    background-color: var(--cyan);
-    color: var(--dark-blue);
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-}
-
-.btn-view-more:hover {
-    background-color: var(--gold);
 }
