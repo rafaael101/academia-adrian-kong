@@ -187,3 +187,10 @@ body {
 .stat-card-link {
     text-decoration: none; /* Quita el subrayado */
 }
+
+/* --- ESTILO PARA LINK ACTIVO DEL SIDEBAR (HU-23) --- */
+.sidebar a.active {
+    background-color: var(--cyan);
+    color: var(--dark-blue);
+    font-weight: 700;
+}

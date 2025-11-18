@@ -28,6 +28,7 @@ function isYesterdayClient(timestamp) {
 onAuthStateChanged(auth, (user) => {
   if (user) {
     // El usuario está conectado.
+    highlightActiveLink();
     console.log("Acceso permitido para:", user.email);
     // 🔑 Llamamos a la lógica principal que asigna los clics DESPUÉS de asegurar la autenticación.
     loadDashboardData(user.uid);
@@ -312,4 +313,21 @@ async function loadUserRank(currentUserPuntos) {
         // Cópialo, pégalo en tu navegador, y Firebase creará el índice
         // que necesita para ordenar por 'puntos_totales'.
     }
+}
+
+function highlightActiveLink() {
+    // Obtenemos el nombre del archivo actual (ej. "dashboard.html")
+    const currentPath = window.location.pathname.split('/').pop(); 
+    const sidebarLinks = document.querySelectorAll('.sidebar a');
+    
+    sidebarLinks.forEach(link => {
+        const linkPath = link.getAttribute('href').split('/').pop();
+        
+        // Comparamos el href del link con el archivo actual
+        if (linkPath === currentPath) {
+            link.classList.add('active'); // Aplica la clase .active
+        } else {
+            link.classList.remove('active'); // Se asegura que los otros no la tengan
+        }
+    });
 }
