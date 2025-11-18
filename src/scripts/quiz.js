@@ -32,6 +32,9 @@ const feedbackModal = document.getElementById('feedback-modal');
 const modalTitle = document.getElementById('modal-title');
 const modalContinueBtn = document.getElementById('modal-continue-btn');
 
+// 🔑 AÑADE EL NUEVO ELEMENTO DEL MODAL
+const modalPointsEl = document.getElementById('modal-points');
+
 // 🔑 --- ¡AÑADE ESTAS 3 LÍNEAS! --- 🔑
 const exitConfirmModal = document.getElementById('exit-confirm-modal');
 const exitCancelBtn = document.getElementById('exit-cancel-btn');
@@ -155,15 +158,19 @@ async function handleConfirm() {
             const result = await evaluarRespuesta({ 
                 courseId: currentCourseId, 
                 preguntaId: currentQuestionId, 
-                respuestaUsuario: selectedOption 
+                respuestaUsuario: selectedOption,
+                timeLeft: timeLeft 
             });
 
             lastEvaluationResult = result.data; 
 
+            // 🔑 ACTUALIZAMOS LA UI DEL MODAL CON LOS PUNTOS
             if (lastEvaluationResult.esCorrecta) {
                 modalTitle.textContent = "Respuesta Correcta";
+                modalPointsEl.textContent = `+${lastEvaluationResult.puntosGanados} Puntos`;
             } else {
                 modalTitle.textContent = "Respuesta Incorrecta";
+                modalPointsEl.textContent = "+0 Puntos"; // Muestra +0 Puntos
             }
             
             modalOverlay.classList.add('show');

@@ -106,7 +106,7 @@ exports.obtenerSiguientePregunta = onCall(
  */
 exports.evaluarRespuesta = onCall(
     async (request) => {
-      const {courseId, preguntaId, respuestaUsuario} = request.data;
+      const {courseId, preguntaId, respuestaUsuario, timeLeft} = request.data;
       const userId = request.auth.uid;
 
       if (!userId || !courseId || !preguntaId) {
@@ -115,9 +115,10 @@ exports.evaluarRespuesta = onCall(
 
       const isExitOrTimeout = (respuestaUsuario === "USER_EXIT" || respuestaUsuario === "TIME_OUT");
       let esCorrecta = false;
+      let puntosGanados = 0;
 
       try {
-        // --- 1. Obtener la respuesta correcta de Firestore ---
+      // --- 1. Obtener la respuesta correcta de Firestore ---
         const preguntaRef = db.collection("cursos").doc(courseId).collection("preguntas").doc(preguntaId);
         const preguntaSnap = await preguntaRef.get(); // <--- .get() en Admin SDK
 
@@ -131,6 +132,7 @@ exports.evaluarRespuesta = onCall(
         const respuestaCorrecta = data.respuesta_correcta;
         // eslint-disable-next-line camelcase
         const explicacion = data.explicacion; // Para HU-12
+        const dificultad = data.dificultad || "Fácil";
 
         // --- 2. Evaluar la respuesta ---
         if (isExitOrTimeout) {
@@ -151,30 +153,47 @@ exports.evaluarRespuesta = onCall(
         };
         await progresoRef.set(progresoData, {merge: true});
 
+        // 4.2. 🔑 LÓGICA DE PUNTOS Y RACHA
+        const userSnap = await userRef.get();
+        const userData = userSnap.data();
+        const updates = {}; // Objeto para todas las actualizaciones del usuario
+
         // 3.3. 🔑 LÓGICA DE RACHA (SOLO SI ES CORRECTA)
         if (esCorrecta) {
-          const userSnap = await userRef.get();
-          const userData = userSnap.data();
+        // --- CÁLCULO DE PUNTOS (NUEVO) ---
+          let puntosBase = 0;
+          switch (dificultad) {
+            case "Fácil": puntosBase = 10; break;
+            case "Media": puntosBase = 20; break;
+            case "Difícil": puntosBase = 30; break;
+            default: puntosBase = 10;
+          }
+          // Bonus de tiempo (asegurándonos de que sea un número)
+          const bonusTiempo = Number.isInteger(timeLeft) && timeLeft > 0 ? timeLeft : 0;
+          puntosGanados = puntosBase + bonusTiempo; // Fórmula Final
+
+          // Añadimos los puntos al objeto de actualización
+          updates.puntosTotales = FieldValue.increment(puntosGanados);
+
           const lastStreakTimestamp = userData.fecha_ultima_racha; // (será undefined si no existe)
 
-          const updates = {};
-
           if (lastStreakTimestamp && isToday(lastStreakTimestamp)) {
-            // El usuario ya contestó una bien hoy. No hacer nada.
+          // El usuario ya contestó una bien hoy. No hacer nada.
           } else if (lastStreakTimestamp && isYesterday(lastStreakTimestamp)) {
-            // Racha continúa: Incrementar y actualizar fecha
+          // Racha continúa: Incrementar y actualizar fecha
             updates.racha = FieldValue.increment(1);
             updates.fecha_ultima_racha = FieldValue.serverTimestamp();
           } else {
-            // Racha rota o nueva: Empezar/Resetear en 1
+          // Racha rota o nueva: Empezar/Resetear en 1
             updates.racha = 1;
             updates.fecha_ultima_racha = FieldValue.serverTimestamp();
           }
+        }
+        // (Si no es correcta, puntosGanados se queda en 0 y no se actualiza la racha)
 
-          // Aplicar la actualización si hay cambios
-          if (Object.keys(updates).length > 0) {
-            await userRef.update(updates);
-          }
+        // 4.3. Aplicar actualizaciones al usuario (si hay algo que actualizar)
+        if (Object.keys(updates).length > 0) {
+          await userRef.update(updates);
         }
 
         // --- 4. Devolver la retroalimentación al Frontend ---
@@ -182,6 +201,7 @@ exports.evaluarRespuesta = onCall(
           esCorrecta: esCorrecta,
           respuestaCorrecta: respuestaCorrecta,
           explicacion: explicacion,
+          puntosGanados: puntosGanados, // 🔑 Devolvemos los puntos
         };
       } catch (error) {
         console.error("Error al evaluar la respuesta:", error);
