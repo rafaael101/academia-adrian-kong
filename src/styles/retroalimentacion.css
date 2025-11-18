@@ -110,6 +110,46 @@
 
 
 /* 🔑 --- INICIO DEL CAMBIO (Tu solicitud de diseño) --- 🔑 */
+/* --- 6. (NUEVO) Contenedor de Progreso de Ranking --- */
+.ranking-progress-container {
+    background-color: var(--card-blue);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.ranking-progress-container h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0 0 20px 0;
+}
+
+.rank-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.rank-stat {
+    text-align: center;
+}
+
+.rank-stat span {
+    /* "Puntos Obtenidos:" */
+    font-size: 14px;
+    color: var(--slate);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.rank-stat p {
+    /* "+150 Puntos" o "#10" */
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--light-slate);
+    margin: 0;
+}
 
 /* 6. Contenedor de Acciones (Mensaje + Botón) */
 .footer-actions {

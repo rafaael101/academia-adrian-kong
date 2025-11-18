@@ -1,12 +1,12 @@
-// --- 1. IMPORTACIONES ---
+// --- 1. IMPORTACIONES (CORREGIDAS) ---
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
-import { doc, getDoc, getFirestore } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+import { doc, getDoc, getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import app, { db } from './firebase-config.js';
 
 // --- 2. INICIALIZACIÓN DE SERVICIOS ---
 const auth = getAuth(app);
 
-// --- 3. ELEMENTOS DEL DOM ---
+// --- 3. ELEMENTOS DEL DOM (TODOS) ---
 const quizTitleEl = document.getElementById('quiz-title');
 const questionTextEl = document.getElementById('question-text');
 const chosenAnswerCard = document.getElementById('chosen-answer-card');
@@ -20,7 +20,11 @@ const resultMessageEl = document.getElementById('result-message');
 const continueBtn = document.getElementById('continue-btn');
 const exitButton = document.getElementById('exit-quiz-btn');
 
-// 🔑 PÉGALAS CERCA DEL INICIO DE CADA ARCHIVO JS
+// 🔑 NUEVOS ELEMENTOS DE RANKING
+const rankPointsEl = document.getElementById('rank-points-earned');
+const rankPositionEl = document.getElementById('rank-position-current');
+
+// --- 4. FUNCIONES HELPER DE FECHA (PARA LA RACHA) ---
 /** Comprueba si un Timestamp de Firestore es de hoy */
 function isTodayClient(timestamp) {
   if (!timestamp) return false;
@@ -38,17 +42,20 @@ function isYesterdayClient(timestamp) {
   return checkDate.toDateString() === yesterday.toDateString();
 }
 
-// --- 4. GUARDIÁN DE AUTENTICACIÓN Y LÓGICA PRINCIPAL ---
+// --- 5. GUARDIÁN DE AUTENTICACIÓN Y LÓGICA PRINCIPAL ---
 onAuthStateChanged(auth, (user) => {
     if (user) {
-        loadHeaderStreak(user.uid);
-        // Leer los datos de la URL
+        // 1. Cargar racha del header
+        loadHeaderStreak(user.uid); 
+
+        // 2. Leer todos los parámetros de la URL
         const urlParams = new URLSearchParams(window.location.search);
         const courseId = urlParams.get('cid');
         const questionId = urlParams.get('q');
         const wasCorrect = urlParams.get('correct') === 'true';
-        const userAnswerLetter = urlParams.get('ans'); // La letra que eligió el usuario
-        const correctLetter = urlParams.get('correctans'); // La letra correcta (enviada desde quiz.js)
+        const userAnswerLetter = urlParams.get('ans');
+        const correctLetter = urlParams.get('correctans');
+        const puntosGanados = urlParams.get('pts') || '0'; 
 
         if (!courseId || !questionId) {
             alert("Error: Faltan datos para cargar la retroalimentación.");
@@ -56,20 +63,17 @@ onAuthStateChanged(auth, (user) => {
             return;
         }
 
-        // Configurar botón de "Salir"
+        // 3. Configurar botones
         exitButton.href = `course-details.html?id=${courseId}`;
         
-        // Configurar botón "Continuar"
-        // Siempre vuelve al quiz. quiz.js se encargará de cargar la sig. pregunta o terminar.
         continueBtn.addEventListener('click', () => {
             window.location.href = `quiz.html?id=${courseId}`;
         });
 
-        // Cargar los datos de la pregunta desde Firestore
+        // 4. Ejecutar las funciones de carga
         loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLetter, correctLetter);
-
-        // Lógica de UI (Menú de usuario, etc.)
-        setupUI(user);
+        loadRankingProgress(user.uid, puntosGanados);
+        setupUI(user); 
 
     } else {
         window.location.href = 'login.html';
@@ -90,17 +94,15 @@ async function loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLett
 
         const qData = qSnap.data();
 
-        // --- Llenar la UI con los datos ---
-
         // 1. Título y Pregunta
         quizTitleEl.textContent = `${qData.nombreCurso || 'Curso'} / Unidad ${qData.unidad}: ${qData.tituloUnidad}`;
         questionTextEl.textContent = qData.pregunta;
 
-        // 2. Tarjeta de Respuesta Correcta (Siempre se llena)
+        // 2. Tarjeta de Respuesta Correcta
         const correctText = qData.opciones[correctLetter];
         correctOptionLetter.textContent = correctLetter;
         correctOptionText.textContent = correctText;
-        correctAnswerCard.classList.add('correct'); // La correcta siempre es dorada
+        correctAnswerCard.classList.add('correct');
 
         // 3. Tarjeta de Respuesta Elegida
         let userText = "";
@@ -134,57 +136,92 @@ async function loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLett
 }
 
 /**
- * 🔑 REEMPLAZA la vieja 'loadHeaderStreak' CON ESTA
- * Carga la racha actual del usuario y actualiza el header.
- * Muestra la flama gris si la racha está "en riesgo".
+ * Muestra los puntos ganados y calcula el nuevo ranking.
+ */
+async function loadRankingProgress(userId, puntosGanados) {
+    rankPointsEl.textContent = `+${puntosGanados} Puntos`;
+
+    try {
+        const userRef = doc(db, "users", userId);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+            throw new Error("Usuario no encontrado para ranking.");
+        }
+        const currentUserPuntos = userSnap.data().puntosTotales || 0; 
+
+        const usersRef = collection(db, "users");
+        const q = query(usersRef, where("puntosTotales", ">", currentUserPuntos)); 
+        const querySnapshot = await getDocs(q);
+        
+        const rank = querySnapshot.size + 1;
+
+        rankPositionEl.textContent = `Ranking Global: #${rank}`;
+
+    } catch (error)
+    {
+        console.error("Error al calcular el ranking en retroalimentación:", error);
+        rankPositionEl.textContent = "Ranking no disponible";
+    }
+}
+
+/**
+ * 🔑 LÓGICA DE RACHA (3 ESTADOS) - AHORA COMPLETA
  */
 async function loadHeaderStreak(userId) {
     try {
-        // 1. IDs de los elementos del header
         const headerStreakImg = document.getElementById('header-streak-img');
         const headerStreakCount = document.getElementById('header-streak-count');
 
         if (!headerStreakImg || !headerStreakCount) {
-            return; // La página no tiene header de racha
+            return;
         }
 
-        // 2. Referencia al usuario
         const userRef = doc(db, "users", userId);
         const userSnap = await getDoc(userRef);
 
         if (!userSnap.exists()) {
             console.warn("No se encontraron datos de racha para el header.");
-            return;
+            return; // 🔑 <--- AQUÍ FALTABA EL CIERRE DE LA FUNCIÓN
         }
         
         const userData = userSnap.data();
         const currentStreak = userData.racha || 0;
         const lastStreakTimestamp = userData.fecha_ultima_racha;
 
-        // 3. Revisar estado de las fechas
         const wasToday = isTodayClient(lastStreakTimestamp);
         const wasYesterday = isYesterdayClient(lastStreakTimestamp);
 
-        // 4. LÓGICA DE UI ACTUALIZADA
-        
+        // LÓGICA DE UI DE 3 ESTADOS
         if (wasToday && currentStreak > 0) {
-            // --- CASO 1: Racha SEGURA (Ya jugó hoy) ---
             headerStreakCount.textContent = currentStreak;
             headerStreakImg.src = 'assets/icons/flame.svg';
-
         } else if (wasYesterday && currentStreak > 0) {
-            // --- CASO 2: Racha EN RIESGO (Jugó ayer) ---
             headerStreakCount.textContent = currentStreak;
-            headerStreakImg.src = 'assets/icons/flame-off.svg'; // Flama gris
-            
+            headerStreakImg.src = 'assets/icons/flame-off.svg';
         } else {
-            // --- CASO 3: Racha ROTA o NUEVA (currentStreak es 0) ---
-            // (O si no fue hoy ni ayer)
             headerStreakCount.textContent = '0';
             headerStreakImg.src = 'assets/icons/flame-off.svg';
         }
         
     } catch (error) {
         console.error("Error al cargar la racha del header:", error);
+    }
+} // 🔑 <--- Y AQUÍ
+
+/**
+ * Configura los listeners de la UI que no están relacionados con el quiz.
+ */
+function setupUI(user) {
+    const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            signOut(auth).then(() => {
+                sessionStorage.setItem('logout_message', 'Has cerrado sesión exitosamente.');
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                console.error("Error al cerrar sesión:", error);
+            });
+        });
     }
 }
