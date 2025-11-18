@@ -9,8 +9,8 @@ const auth = getAuth(app); // <-- Aquí creamos 'auth' (una sola vez)
 const functions = getFunctions(app); // <-- Aquí creamos 'functions'
 
 // --- 3. REFERENCIAS A CLOUD FUNCTIONS ---
-const obtenerSiguientePregunta = httpsCallable(functions, 'obtenerSiguientePregunta'); 
-const evaluarRespuesta = httpsCallable(functions, 'evaluarRespuesta'); 
+const obtenerSiguientePregunta = httpsCallable(functions, 'obtenerSiguientePregunta');
+const evaluarRespuesta = httpsCallable(functions, 'evaluarRespuesta');
 
 // --- 4. ELEMENTOS DEL DOM ---
 const optionCards = document.querySelectorAll('.option-card');
@@ -41,43 +41,43 @@ const exitCancelBtn = document.getElementById('exit-cancel-btn');
 const exitConfirmBtn = document.getElementById('exit-confirm-btn');
 
 // --- 5. VARIABLES DE ESTADO DEL QUIZ ---
-let selectedOption = null; 
-let timerInterval = null;  
-let timeLeft = 30;         
-let currentCourseId = null; 
-let currentQuestionId = null; 
-let lastEvaluationResult = null; 
-let isExiting = false; 
+let selectedOption = null;
+let timerInterval = null;
+let timeLeft = 30;
+let currentCourseId = null;
+let currentQuestionId = null;
+let lastEvaluationResult = null;
+let isExiting = false;
 let isExitModalOpen = false;
 
 // 🔑 PÉGALAS CERCA DEL INICIO DE CADA ARCHIVO JS
 /** Comprueba si un Timestamp de Firestore es de hoy */
 function isTodayClient(timestamp) {
-  if (!timestamp) return false;
-  const today = new Date();
-  const checkDate = timestamp.toDate();
-  return checkDate.toDateString() === today.toDateString();
+    if (!timestamp) return false;
+    const today = new Date();
+    const checkDate = timestamp.toDate();
+    return checkDate.toDateString() === today.toDateString();
 }
 
 /** Comprueba si un Timestamp de Firestore es de ayer */
 function isYesterdayClient(timestamp) {
-  if (!timestamp) return false;
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  const checkDate = timestamp.toDate();
-  return checkDate.toDateString() === yesterday.toDateString();
+    if (!timestamp) return false;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const checkDate = timestamp.toDate();
+    return checkDate.toDateString() === yesterday.toDateString();
 }
 // --- 6. LÓGICA DEL QUIZ ---
 
 async function loadQuestionFromBackend() {
     if (!currentCourseId) return;
 
-    setLoadingState(true); 
-    clearInterval(timerInterval); 
+    setLoadingState(true);
+    clearInterval(timerInterval);
 
     try {
         const result = await obtenerSiguientePregunta({ courseId: currentCourseId });
-        const questionData = result.data; 
+        const questionData = result.data;
 
         if (questionData.quizCompleto) {
             alert(questionData.message);
@@ -96,7 +96,7 @@ async function loadQuestionFromBackend() {
 }
 
 function displayQuestion(questionData) {
-    quizTitleEl.textContent = questionData.titulo; 
+    quizTitleEl.textContent = questionData.titulo;
     questionTextEl.textContent = questionData.pregunta;
     optionAEl.textContent = questionData.opciones.A;
     optionBEl.textContent = questionData.opciones.B;
@@ -109,14 +109,14 @@ function displayQuestion(questionData) {
     timerElement.textContent = timeLeft;
     selectedOption = null;
     confirmButton.disabled = true;
-    confirmButton.textContent = 'Confirmar'; 
+    confirmButton.textContent = 'Confirmar';
     optionCards.forEach(c => {
         c.classList.remove('selected');
-        c.style.pointerEvents = 'auto'; 
+        c.style.pointerEvents = 'auto';
     });
-    
-    setLoadingState(false); 
-    startTimer(); 
+
+    setLoadingState(false);
+    startTimer();
 }
 
 function startTimer() {
@@ -136,33 +136,33 @@ function startTimer() {
                 modalOverlay.classList.remove('show');
                 exitConfirmModal.classList.remove('show');
                 isExitModalOpen = false;
-            }   
+            }
             // 🔑 --- FIN DEL CAMBIO --- 🔑
-            selectedOption = "TIME_OUT"; 
+            selectedOption = "TIME_OUT";
             optionCards.forEach(card => card.style.pointerEvents = 'none');
-            handleConfirm(); 
+            handleConfirm();
         }
     }, 1000);
 }
 
 async function handleConfirm() {
-    clearInterval(timerInterval); 
-    isExiting = false; 
-    
+    clearInterval(timerInterval);
+    isExiting = false;
+
     if (selectedOption) {
         confirmButton.disabled = true;
         confirmButton.textContent = 'Evaluando...';
         optionCards.forEach(card => card.style.pointerEvents = 'none');
-        
+
         try {
-            const result = await evaluarRespuesta({ 
-                courseId: currentCourseId, 
-                preguntaId: currentQuestionId, 
+            const result = await evaluarRespuesta({
+                courseId: currentCourseId,
+                preguntaId: currentQuestionId,
                 respuestaUsuario: selectedOption,
-                timeLeft: timeLeft 
+                timeLeft: timeLeft
             });
 
-            lastEvaluationResult = result.data; 
+            lastEvaluationResult = result.data;
 
             // 🔑 ACTUALIZAMOS LA UI DEL MODAL CON LOS PUNTOS
             if (lastEvaluationResult.esCorrecta) {
@@ -172,7 +172,7 @@ async function handleConfirm() {
                 modalTitle.textContent = "Respuesta Incorrecta";
                 modalPointsEl.textContent = "+0 Puntos"; // Muestra +0 Puntos
             }
-            
+
             modalOverlay.classList.add('show');
             feedbackModal.classList.add('show');
 
@@ -187,17 +187,17 @@ async function handleConfirm() {
 }
 
 async function handleExit() {
-    clearInterval(timerInterval); 
-    isExiting = true; 
-    
+    clearInterval(timerInterval);
+    isExiting = true;
+
     confirmButton.disabled = true;
     optionCards.forEach(card => card.style.pointerEvents = 'none');
-    
+
     try {
-        await evaluarRespuesta({ 
-            courseId: currentCourseId, 
-            preguntaId: currentQuestionId, 
-            respuestaUsuario: "USER_EXIT" 
+        await evaluarRespuesta({
+            courseId: currentCourseId,
+            preguntaId: currentQuestionId,
+            respuestaUsuario: "USER_EXIT"
         });
 
         // 2. Redirigir directamente a Detalles de Asignatura (HU-08)
@@ -222,9 +222,9 @@ optionCards.forEach(card => {
 
 confirmButton.addEventListener('click', handleConfirm);
 
-exitButton.addEventListener('click', (e) => { 
-    e.preventDefault(); 
-    
+exitButton.addEventListener('click', (e) => {
+    e.preventDefault();
+
     // Requerimiento: NO detener el timer.
     // Solo mostramos el modal de confirmación.
     modalOverlay.classList.add('show');
@@ -245,7 +245,7 @@ exitConfirmBtn.addEventListener('click', () => {
     modalOverlay.classList.remove('show');
     exitConfirmModal.classList.remove('show');
     isExitModalOpen = false; // Quitamos la bandera
-    
+
     // Ahora sí llamamos a la función que detiene el timer,
     // marca como incorrecto y redirige.
     handleExit();
@@ -255,9 +255,9 @@ exitConfirmBtn.addEventListener('click', () => {
 modalContinueBtn.addEventListener('click', () => {
     modalOverlay.classList.remove('show');
     feedbackModal.classList.remove('show');
-    
+
     if (isExiting) {
-        isExiting = false; 
+        isExiting = false;
         window.location.href = `course-details.html?id=${currentCourseId}`;
     } else {
         // 🔑 ¡AQUÍ ESTÁ EL CAMBIO!
@@ -265,8 +265,9 @@ modalContinueBtn.addEventListener('click', () => {
         const correctParam = lastEvaluationResult.esCorrecta ? 'true' : 'false';
         const answerParam = selectedOption; // Pasamos la letra que el usuario eligió
         const correctLetterParam = lastEvaluationResult.respuestaCorrecta; // Pasamos la letra correcta
-        
-        window.location.href = `retroalimentacion.html?cid=${currentCourseId}&q=${currentQuestionId}&correct=${correctParam}&ans=${answerParam}&correctans=${correctLetterParam}`;
+
+        const puntosGanadosParam = lastEvaluationResult.puntosGanados || 0;
+        window.location.href = `retroalimentacion.html?cid=${currentCourseId}&q=${currentQuestionId}&correct=${correctParam}&ans=${answerParam}&correctans=${correctLetterParam}&pts=${puntosGanadosParam}`;
     }
 });
 
@@ -276,22 +277,22 @@ onAuthStateChanged(auth, (user) => {
     if (user) {
         loadHeaderStreak(user.uid);
         const urlParams = new URLSearchParams(window.location.search);
-        currentCourseId = urlParams.get('id'); 
+        currentCourseId = urlParams.get('id');
 
         if (!currentCourseId) {
             // Esta lógica es para cuando se entra a quiz.html directamente
             // Si venimos de retroalimentacion.html, usamos el 'cid'
             const retroUrlParams = new URLSearchParams(window.location.search);
             currentCourseId = retroUrlParams.get('cid');
-            
+
             if (!currentCourseId) {
                 alert("Error: No se ha especificado un curso.");
                 window.location.href = 'dashboard.html';
                 return;
             }
         }
-        
-        loadQuestionFromBackend(); 
+
+        loadQuestionFromBackend();
 
     } else {
         window.location.href = 'login.html';
@@ -301,16 +302,16 @@ onAuthStateChanged(auth, (user) => {
 // --- Funciones de utilidad (sin cambios) ---
 function setDifficulty(dificultad) {
     let width = '33%';
-    let color = '#29b3c3'; 
+    let color = '#29b3c3';
     if (dificultad === 'Media') {
         width = '66%';
-        color = '#e8cb49'; 
+        color = '#e8cb49';
     } else if (dificultad === 'Difícil') {
         width = '100%';
-        color = '#ff6347'; 
+        color = '#ff6347';
     }
     difficultyEl.textContent = dificultad;
-    if(difficultyBar) {
+    if (difficultyBar) {
         difficultyBar.style.width = width;
         difficultyBar.style.backgroundColor = color;
     }
@@ -351,7 +352,7 @@ async function loadHeaderStreak(userId) {
             console.warn("No se encontraron datos de racha para el header.");
             return;
         }
-        
+
         const userData = userSnap.data();
         const currentStreak = userData.racha || 0;
         const lastStreakTimestamp = userData.fecha_ultima_racha;
@@ -361,7 +362,7 @@ async function loadHeaderStreak(userId) {
         const wasYesterday = isYesterdayClient(lastStreakTimestamp);
 
         // 4. LÓGICA DE UI ACTUALIZADA
-        
+
         if (wasToday && currentStreak > 0) {
             // --- CASO 1: Racha SEGURA (Ya jugó hoy) ---
             headerStreakCount.textContent = currentStreak;
@@ -371,14 +372,14 @@ async function loadHeaderStreak(userId) {
             // --- CASO 2: Racha EN RIESGO (Jugó ayer) ---
             headerStreakCount.textContent = currentStreak;
             headerStreakImg.src = 'assets/icons/flame-off.svg'; // Flama gris
-            
+
         } else {
             // --- CASO 3: Racha ROTA o NUEVA (currentStreak es 0) ---
             // (O si no fue hoy ni ayer)
             headerStreakCount.textContent = '0';
             headerStreakImg.src = 'assets/icons/flame-off.svg';
         }
-        
+
     } catch (error) {
         console.error("Error al cargar la racha del header:", error);
     }
