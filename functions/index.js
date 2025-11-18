@@ -209,3 +209,63 @@ exports.evaluarRespuesta = onCall(
       }
     },
 );
+
+// 🔑 --- INICIO DE NUEVA FUNCIÓN (HU-19) --- 🔑
+
+// Importamos el 'onSchedule'
+const {onSchedule} = require("firebase-functions/v2/scheduler");
+
+/**
+ * ===============================================================
+ * cron 🚀 FUNCIÓN HU-19: ACTUALIZAR RANKING GLOBAL
+ * Se ejecuta automáticamente cada 60 minutos.
+ * ===============================================================
+ */
+exports.actualizarRankingGlobal = onSchedule("every 60 minutes", async (event) => {
+  console.log("Ejecutando actualización de ranking global...");
+
+  try {
+    // 1. Obtener el Top 100 de usuarios por puntos
+    const usersRef = db.collection("users");
+    const snapshot = await usersRef
+        .orderBy("puntosTotales", "desc") // Ordenar de mayor a menor
+        .limit(100) // Solo nos interesan los primeros 100
+        .get();
+
+    if (snapshot.empty) {
+      console.log("No se encontraron usuarios.");
+      return;
+    }
+
+    // 2. Usar un "Batch" para escribir todos los cambios en una sola operación
+    const batch = db.batch();
+    const rankingRef = db.collection("ranking_global"); // Colección de destino
+
+    // (Opcional: Borrar el ranking antiguo antes de escribir el nuevo)
+    // (Por ahora, simplemente sobrescribiremos)
+
+    // 3. Crear los documentos en la colección 'ranking_global'
+    snapshot.docs.forEach((userDoc, index) => {
+      const userData = userDoc.data();
+
+      // Usamos el UID del usuario como ID del documento en el ranking
+      const docRef = rankingRef.doc(userDoc.id);
+
+      batch.set(docRef, {
+        posicion: index + 1, // Asignar posición
+        nombre: userData.nombre,
+        puntosTotales: userData.puntosTotales,
+        // (Añade aquí el campo de la foto de perfil si lo tienes, ej. userData.avatarUrl)
+        // avatarUrl: userData.avatarUrl || "assets/images/user-avatar-placeholder.png",
+        userId: userDoc.id, // Guardamos el ID para la HU-20
+      });
+    });
+
+    // 4. Ejecutar el batch
+    await batch.commit();
+    console.log("Ranking Global (Top 100) actualizado exitosamente.");
+  } catch (error) {
+    console.error("Error al actualizar el ranking global:", error);
+  }
+});
+// 🔑 --- FIN DE NUEVA FUNCIÓN (HU-19) --- 🔑
