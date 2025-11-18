@@ -66,31 +66,47 @@ async function loadDashboardData(userId) {
 }
 
 /**
-* 🔑 LÓGICA DE CURSOS (Tu función anterior, ahora renombrada)
- * Carga las asignaturas del semestre del usuario.
+ * 🔑 FUNCIÓN ACTUALIZADA (HU-18)
+ * Carga TODOS los cursos del semestre del usuario,
+ * luego los filtra y los dibuja en "Mis Asignaturas" O "Recomendado".
  * @param {object} userData - Los datos del usuario.
  */
 async function loadDashboardCourses(userData) {
-    // 1. Obtener semestre del usuario (ya no necesitamos leer de Firestore)
+    
+    // 1. Obtener datos clave del usuario
     const semesterNumber = parseInt(userData.semestre, 10);
+    
+    // 🔑 ¡AQUÍ ESTÁ TU LÓGICA "A PRUEBA DE INDEFINIDOS"!
+    // Si 'asignaturas_inscritas' no existe, usa un array vacío [].
+    const asignaturasInscritas = userData.asignaturas_inscritas || [];
+
     if (isNaN(semesterNumber)) {
         console.error("Formato de semestre no reconocido:", userData.semestre);
         return;
     }
 
-    // 2. Consultar asignaturas (sin cambios)
+    // 2. Obtener referencias a los contenedores HTML
+    const misAsignaturasGrid = document.getElementById('mis-asignaturas-grid');
+    const recomendadoGrid = document.getElementById('recomendado-grid');
+    const recomendadoSection = document.getElementById('recomendado-section');
+
+    // 3. Limpiar cualquier contenido previo (en caso de recarga)
+    misAsignaturasGrid.innerHTML = '';
+    recomendadoGrid.innerHTML = '';
+
+    // 4. Consultar TODOS los cursos del semestre del usuario
     const coursesRef = collection(db, "cursos");
     const q = query(coursesRef, where("semestre", "==", semesterNumber));
     const querySnapshot = await getDocs(q);
 
-    // 3. Renderizar los cursos (sin cambios)
-    const myCoursesGrid = document.querySelector('.course-section .course-grid');
-    myCoursesGrid.innerHTML = ''; 
-    
+    let recomendadoIsEmpty = true; // Bandera para ocultar la sección si está vacía
+
+    // 5. Filtrar y dibujar en la grilla correcta
     querySnapshot.forEach(doc => {
+        const courseId = doc.id;
         const course = doc.data();
-        const courseId = doc.id; // ID del documento para la redirección
         
+        // Generamos el HTML de la tarjeta (tu código original)
         const cardHTML = `
             <div class="course-card" data-course-id="${courseId}">
                 <h3>${course.nombre}</h3>
@@ -100,10 +116,24 @@ async function loadDashboardCourses(userData) {
                 </div>
             </div>
         `;
-        myCoursesGrid.innerHTML += cardHTML;
+
+        // 🔑 LA LÓGICA DE FILTRADO
+        if (asignaturasInscritas.includes(courseId)) {
+            // Criterio 1: "Mis Asignaturas"
+            misAsignaturasGrid.innerHTML += cardHTML;
+        } else {
+            // Criterio 2: "Recomendado"
+            recomendadoGrid.innerHTML += cardHTML;
+            recomendadoIsEmpty = false; // Marcamos que SÍ hay cursos recomendados
+        }
     });
 
-    // 4. Re-aplicar los oyentes (sin cambios)
+    // 6. Ocultar sección si no hay recomendados
+    if (recomendadoIsEmpty) {
+        recomendadoSection.style.display = 'none';
+    }
+
+    // 7. Re-aplicar los listeners (esta función ya la tienes)
     applyAllCardListeners(); 
 }
 
