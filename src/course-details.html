@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cargando... - Academia Adrian Kong</title>
     <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
-    
+
     <link rel="stylesheet" href="styles/dashboard.css">
-    <link rel="stylesheet" href="styles/course-details.css"> 
-    
+    <link rel="stylesheet" href="styles/course-details.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <div class="dashboard-layout">
-        
+
         <header class="main-header">
             <div class="header-left">
                 <button class="menu-button" id="menu-toggle">
@@ -33,9 +33,9 @@
                 <button>🔍</button>
             </div>
             <div class="user-actions">
-                <a href="#" class="action-icon streak">
-                    <img src="assets/icons/flame.svg" alt="Racha">
-                    <span>33</span>
+                <a href="#" class="action-icon streak" id="header-streak-icon">
+                    <img src="assets/icons/flame.svg" alt="Racha" id="header-streak-img">
+                    <span id="header-streak-count">...</span>
                 </a>
                 <a href="#" class="action-icon">
                     <img src="assets/icons/cart.svg" alt="Tienda">
@@ -72,14 +72,14 @@
 
         <main class="main-content">
             <div class="course-details-container">
-                
+
                 <div class="course-logo-container">
                     <img id="course-logo" src="" alt="Logo del curso">
                 </div>
 
                 <div class="course-info-container">
                     <h1 id="course-name">Cargando...</h1>
-                    
+
                     <h3>Propósito:</h3>
                     <p id="course-proposito">Cargando...</p>
                 </div>
@@ -87,18 +87,18 @@
             </div>
 
             <div class="temario-container">
-                </div>
-            
+            </div>
+
             <div class="action-button-container">
                 <button class="btn-action-primary" id="action-btn">Cargando...</button>
             </div>
-            
+
         </main>
     </div>
 
     <script type="module" src="scripts/firebase-config.js"></script>
     <script type="module" src="scripts/course-details.js"></script>
-    
-    </body>
+
+</body>
 
 </html>

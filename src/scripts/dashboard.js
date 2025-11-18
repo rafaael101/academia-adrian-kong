@@ -1,9 +1,27 @@
-import { doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+import { doc, getDoc, collection, query, where, getDocs, updateDoc} from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 // Eliminamos la importación de Firestore (doc, getDoc, etc.) para evitar errores de inicialización.
 import app, { db } from './firebase-config.js';
 
 const auth = getAuth(app);
+
+// --- 🔑 FUNCIONES HELPER PARA FECHAS (EN EL CLIENTE) ---
+/** Comprueba si un Timestamp de Firestore es de hoy */
+function isTodayClient(timestamp) {
+  if (!timestamp) return false;
+  const today = new Date();
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === today.toDateString();
+}
+
+/** Comprueba si un Timestamp de Firestore es de ayer */
+function isYesterdayClient(timestamp) {
+  if (!timestamp) return false;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === yesterday.toDateString();
+}
 
 // --- LÓGICA DE AUTENTICACIÓN (Guardian) ---
 // onAuthStateChanged se ejecuta cada vez que el estado de sesión cambia.
@@ -13,7 +31,6 @@ onAuthStateChanged(auth, (user) => {
     console.log("Acceso permitido para:", user.email);
     // 🔑 Llamamos a la lógica principal que asigna los clics DESPUÉS de asegurar la autenticación.
     loadDashboardData(user.uid);
-    applyAllCardListeners(); 
   } else {
     // Redirigir a la página de login.
     console.log("Acceso denegado. Redirigiendo a login...");
@@ -37,16 +54,38 @@ async function loadDashboardData(userId) {
 
     // 🔑 USAMOS EL VALOR EXACTO DEL CAMPO 'semestre'
     const userData = userSnap.data();
+    // 1. Ejecutar la lógica de la racha
+    // Pasa la ref para poder actualizar si la racha se rompió
+    await checkAndDisplayStreak(userRef, userData);
+    // 2. 🔑 AÑADE ESTAS DOS LÍNEAS
+    const userPuntos = userData.puntosTotales || 0;
+    await loadUserRank(userPuntos);
+
+    // 3. Cargar los cursos 
+    await loadDashboardCourses(userData);
+}
+
+/**
+* 🔑 LÓGICA DE CURSOS (Tu función anterior, ahora renombrada)
+ * Carga las asignaturas del semestre del usuario.
+ * @param {object} userData - Los datos del usuario.
+ */
+async function loadDashboardCourses(userData) {
+    // 1. Obtener semestre del usuario (ya no necesitamos leer de Firestore)
     const semesterNumber = parseInt(userData.semestre, 10);
-    // 2. Consultar asignaturas de ESE semestre
+    if (isNaN(semesterNumber)) {
+        console.error("Formato de semestre no reconocido:", userData.semestre);
+        return;
+    }
+
+    // 2. Consultar asignaturas (sin cambios)
     const coursesRef = collection(db, "cursos");
-    // 🔑 Filtramos la colección 'cursos' donde el campo 'semestre' coincida
     const q = query(coursesRef, where("semestre", "==", semesterNumber));
     const querySnapshot = await getDocs(q);
 
-    // 3. Renderizar los cursos
+    // 3. Renderizar los cursos (sin cambios)
     const myCoursesGrid = document.querySelector('.course-section .course-grid');
-    myCoursesGrid.innerHTML = ''; // Limpiamos el contenido estático del HTML
+    myCoursesGrid.innerHTML = ''; 
     
     querySnapshot.forEach(doc => {
         const course = doc.data();
@@ -64,10 +103,68 @@ async function loadDashboardData(userId) {
         myCoursesGrid.innerHTML += cardHTML;
     });
 
-    // 4. Re-aplicar los oyentes de eventos a las nuevas tarjetas (crucial)
+    // 4. Re-aplicar los oyentes (sin cambios)
     applyAllCardListeners(); 
 }
 
+/**
+ * 🔑 NUEVA FUNCIÓN MEJORADA: Revisa la racha y actualiza la UI.
+ * Maneja el reseteo Y el estado de "Racha en Riesgo" (flama gris).
+ * @param {DocumentReference} userRef - Referencia al doc del usuario.
+ * @param {object} userData - Los datos del usuario.
+ */
+async function checkAndDisplayStreak(userRef, userData) {
+    // 1. Obtener elementos de la UI (sin cambios)
+    const headerStreakImg = document.getElementById('header-streak-img');
+    const headerStreakCount = document.getElementById('header-streak-count');
+    const widgetStreakImg = document.getElementById('widget-streak-img');
+    const widgetStreakText = document.getElementById('widget-streak-text');
+    
+    // 2. Leer datos de la racha (sin cambios)
+    let currentStreak = userData.racha || 0;
+    const lastStreakTimestamp = userData.fecha_ultima_racha;
+
+    // 3. Revisar estado de las fechas
+    const wasToday = isTodayClient(lastStreakTimestamp);
+    const wasYesterday = isYesterdayClient(lastStreakTimestamp);
+
+    // 4. Lógica de Reseteo (sin cambios)
+    // Si la última racha NO fue hoy Y NO fue ayer, está rota.
+    if (lastStreakTimestamp && !wasToday && !wasYesterday) {
+        if (currentStreak > 0) {
+            console.log("Racha rota. Reseteando a 0.");
+            currentStreak = 0;
+            await updateDoc(userRef, { racha: 0 });
+        }
+    }
+
+    // 5. 🔑 LÓGICA DE UI ACTUALIZADA (El cambio está aquí)
+    
+    if (wasToday) {
+        // --- CASO 1: Racha SEGURA (Ya jugó hoy) ---
+        // Flama encendida, muestra el número
+        widgetStreakText.innerHTML = `Tu racha actual es de <strong>${currentStreak}</strong> días`;
+        headerStreakCount.textContent = currentStreak;
+        headerStreakImg.src = 'assets/icons/flame.svg';
+        widgetStreakImg.src = 'assets/icons/flame.svg';
+
+    } else if (wasYesterday && currentStreak > 0) {
+        // --- CASO 2: Racha EN RIESGO (Jugó ayer, debe jugar hoy) ---
+        // Flama APAGADA, pero MUESTRA el número (Tu nueva solicitud)
+        widgetStreakText.innerHTML = `¡Mantén tu racha de <strong>${currentStreak}</strong> días!`;
+        headerStreakCount.textContent = currentStreak; // Muestra el número
+        headerStreakImg.src = 'assets/icons/flame-off.svg'; // Pero la flama está gris
+        widgetStreakImg.src = 'assets/icons/flame-off.svg';
+        
+    } else {
+        // --- CASO 3: Racha ROTA o NUEVA (currentStreak es 0) ---
+        // Flama apagada, muestra 0 y el mensaje de inicio
+        widgetStreakText.innerHTML = '¡Responde una pregunta correcta para iniciar tu racha!';
+        headerStreakCount.textContent = '0';
+        headerStreakImg.src = 'assets/icons/flame-off.svg';
+        widgetStreakImg.src = 'assets/icons/flame-off.svg';
+    }
+}
 // --- LÓGICA COMPARTIDA DE UI (Menú, Sidebar, Logout) ---
 
 const userProfileButton = document.getElementById('user-profile-button');
@@ -148,4 +245,41 @@ function applyAllCardListeners() {
         });
     });
 
+}
+
+/**
+ * 🔑 NUEVA FUNCIÓN: Calcula y muestra el ranking global del usuario.
+ * @param {number} currentUserPuntos - Los puntos del usuario actual.
+ */
+async function loadUserRank(currentUserPuntos) {
+    const rankTextEl = document.getElementById('widget-rank-text');
+    if (!rankTextEl) return; // Si el widget no existe, no hace nada
+
+    try {
+        // 1. Referencia a la colección 'users'
+        const usersRef = collection(db, "users");
+
+        // 2. Crear la consulta: Contar cuántos usuarios tienen MÁS puntos que yo
+        // Nota: Firestore requiere un índice para esta consulta. 
+        // Si falla, la consola te dará un link para crearlo con un clic.
+        const q = query(usersRef, where("puntosTotales", ">", currentUserPuntos));
+        
+        // 3. Ejecutar la consulta
+        const querySnapshot = await getDocs(q);
+
+        // 4. El ranking es (Nro de usuarios con más puntos) + 1
+        const rank = querySnapshot.size + 1;
+
+        // 5. Actualizar el widget
+        rankTextEl.innerHTML = `Tu posición actual en el ranking global es <strong>${rank}</strong>`;
+
+    } catch (error) {
+        console.error("Error al calcular el ranking:", error);
+        rankTextEl.textContent = "Ranking no disponible";
+        
+        // --- IMPORTANTE: MANEJO DE ÍNDICE ---
+        // Si el error dice "index required", la consola mostrará un link largo.
+        // Cópialo, pégalo en tu navegador, y Firebase creará el índice
+        // que necesita para ordenar por 'puntos_totales'.
+    }
 }

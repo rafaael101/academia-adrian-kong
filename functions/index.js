@@ -2,11 +2,36 @@
 
 const {onCall, HttpsError} = require("firebase-functions/v2/https");
 const {initializeApp} = require("firebase-admin/app");
-const {getFirestore} = require("firebase-admin/firestore");
+const {getFirestore, FieldValue} = require("firebase-admin/firestore");
 
 // Inicializar Firebase Admin
 initializeApp();
 const db = getFirestore();
+// --- 🔑 FUNCIONES HELPER PARA FECHAS (EN EL SERVIDOR) ---
+/**
+ * Comprueba si un Timestamp de Firestore es de hoy.
+ * @param {FirebaseFirestore.Timestamp} timestamp - El timestamp a comprobar.
+ * @return {boolean} - True si es hoy.
+ */
+function isToday(timestamp) {
+  if (!timestamp) return false;
+  const today = new Date();
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === today.toDateString();
+}
+
+/**
+ * Comprueba si un Timestamp de Firestore es de ayer.
+ * @param {FirebaseFirestore.Timestamp} timestamp - El timestamp a comprobar.
+ * @return {boolean} - True si es ayer.
+ */
+function isYesterday(timestamp) {
+  if (!timestamp) return false;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === yesterday.toDateString();
+}
 
 /**
  * ===============================================================
@@ -114,7 +139,11 @@ exports.evaluarRespuesta = onCall(
           esCorrecta = (respuestaUsuario === respuestaCorrecta);
         }
 
-        // --- 3. Actualizar el progreso del usuario ---
+        // --- 3. Actualizar el progreso Y LA RACHA ---
+
+        // 3.1. Referencia al documento del usuario
+        const userRef = db.collection("users").doc(userId);
+
         const progresoRef = db.collection("users").doc(userId).collection("progreso_asignaturas").doc(courseId);
         const progresoData = {
           unidadActual: data.unidad,
@@ -122,6 +151,31 @@ exports.evaluarRespuesta = onCall(
         };
         await progresoRef.set(progresoData, {merge: true});
 
+        // 3.3. 🔑 LÓGICA DE RACHA (SOLO SI ES CORRECTA)
+        if (esCorrecta) {
+          const userSnap = await userRef.get();
+          const userData = userSnap.data();
+          const lastStreakTimestamp = userData.fecha_ultima_racha; // (será undefined si no existe)
+
+          const updates = {};
+
+          if (lastStreakTimestamp && isToday(lastStreakTimestamp)) {
+            // El usuario ya contestó una bien hoy. No hacer nada.
+          } else if (lastStreakTimestamp && isYesterday(lastStreakTimestamp)) {
+            // Racha continúa: Incrementar y actualizar fecha
+            updates.racha = FieldValue.increment(1);
+            updates.fecha_ultima_racha = FieldValue.serverTimestamp();
+          } else {
+            // Racha rota o nueva: Empezar/Resetear en 1
+            updates.racha = 1;
+            updates.fecha_ultima_racha = FieldValue.serverTimestamp();
+          }
+
+          // Aplicar la actualización si hay cambios
+          if (Object.keys(updates).length > 0) {
+            await userRef.update(updates);
+          }
+        }
 
         // --- 4. Devolver la retroalimentación al Frontend ---
         return {

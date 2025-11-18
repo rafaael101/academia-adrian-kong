@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale-1.0">
     <title>Retroalimentación - Academia Adrian Kong</title>
     <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
-    
-    <link rel="stylesheet" href="styles/instructions.css"> 
-    <link rel="stylesheet" href="styles/retroalimentacion.css"> 
-    
+
+    <link rel="stylesheet" href="styles/instructions.css">
+    <link rel="stylesheet" href="styles/retroalimentacion.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
@@ -28,9 +28,9 @@
             </div>
         </div>
         <div class="user-actions">
-            <a href="#" class="action-icon streak">
-                <img src="assets/icons/flame.svg" alt="Racha">
-                <span id="user-streak">...</span> 
+            <a href="#" class="action-icon streak" id="header-streak-icon">
+                <img src="assets/icons/flame.svg" alt="Racha" id="header-streak-img">
+                <span id="header-streak-count">...</span>
             </a>
             <div class="user-profile" id="user-profile-button">
                 <img id="user-avatar" src="assets/images/user-avatar-placeholder.png" alt="Avatar">
@@ -44,7 +44,7 @@
 
     <!-- 2. Contenido Principal (basado en los mockups) -->
     <main class="retro-main">
-        
+
         <h2 id="quiz-title">Cargando...</h2>
 
         <div class="question-container">
@@ -53,7 +53,7 @@
 
         <!-- Contenedor para las dos tarjetas de respuesta -->
         <div class="answers-container">
-            
+
             <div class="answer-card" id="chosen-answer-card">
                 <h4>Respuesta Elegida:</h4>
                 <div class="option-display">
@@ -61,7 +61,7 @@
                     <p id="chosen-option-text">...</p>
                 </div>
             </div>
-            
+
             <div class="answer-card" id="correct-answer-card">
                 <h4>Respuesta Correcta:</h4>
                 <div class="option-display">
@@ -83,12 +83,12 @@
         <div class="footer-actions">
             <!-- Mensaje de Ánimo (ahora a la izquierda) -->
             <h3 class="result-message" id="result-message"></h3>
-            
+
             <!-- Botón para seguir (ahora a la derecha) -->
             <button class="btn-continue" id="continue-btn">Continuar</button>
         </div>
         <!-- 🔑 --- FIN DEL CAMBIO --- 🔑 -->
-        
+
     </main>
 
     <script type="module" src="scripts/firebase-config.js"></script>
@@ -96,4 +96,3 @@
 </body>
 
 </html>
-

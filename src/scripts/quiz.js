@@ -1,11 +1,12 @@
-// --- 1. IMPORTACIONES ---
+// --- 1. IMPORTACIONES (CORREGIDAS PARA PRODUCCIÓN) ---
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-functions.js";
-import app, { db } from './firebase-config.js';
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
+import app, { db } from './firebase-config.js'; // <-- Solo importamos 'app' y 'db'
 
 // --- 2. INICIALIZACIÓN DE SERVICIOS ---
-const auth = getAuth(app);
-const functions = getFunctions(app); 
+const auth = getAuth(app); // <-- Aquí creamos 'auth' (una sola vez)
+const functions = getFunctions(app); // <-- Aquí creamos 'functions'
 
 // --- 3. REFERENCIAS A CLOUD FUNCTIONS ---
 const obtenerSiguientePregunta = httpsCallable(functions, 'obtenerSiguientePregunta'); 
@@ -46,6 +47,23 @@ let lastEvaluationResult = null;
 let isExiting = false; 
 let isExitModalOpen = false;
 
+// 🔑 PÉGALAS CERCA DEL INICIO DE CADA ARCHIVO JS
+/** Comprueba si un Timestamp de Firestore es de hoy */
+function isTodayClient(timestamp) {
+  if (!timestamp) return false;
+  const today = new Date();
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === today.toDateString();
+}
+
+/** Comprueba si un Timestamp de Firestore es de ayer */
+function isYesterdayClient(timestamp) {
+  if (!timestamp) return false;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === yesterday.toDateString();
+}
 // --- 6. LÓGICA DEL QUIZ ---
 
 async function loadQuestionFromBackend() {
@@ -249,6 +267,7 @@ modalContinueBtn.addEventListener('click', () => {
 // --- 8. GUARDIÁN DE AUTENTICACIÓN Y CARGA INICIAL ---
 onAuthStateChanged(auth, (user) => {
     if (user) {
+        loadHeaderStreak(user.uid);
         const urlParams = new URLSearchParams(window.location.search);
         currentCourseId = urlParams.get('id'); 
 
@@ -302,3 +321,58 @@ function setLoadingState(isLoading) {
     }
 }
 
+/**
+ * 🔑 REEMPLAZA la vieja 'loadHeaderStreak' CON ESTA
+ * Carga la racha actual del usuario y actualiza el header.
+ * Muestra la flama gris si la racha está "en riesgo".
+ */
+async function loadHeaderStreak(userId) {
+    try {
+        // 1. IDs de los elementos del header
+        const headerStreakImg = document.getElementById('header-streak-img');
+        const headerStreakCount = document.getElementById('header-streak-count');
+
+        if (!headerStreakImg || !headerStreakCount) {
+            return; // La página no tiene header de racha
+        }
+
+        // 2. Referencia al usuario
+        const userRef = doc(db, "users", userId);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+            console.warn("No se encontraron datos de racha para el header.");
+            return;
+        }
+        
+        const userData = userSnap.data();
+        const currentStreak = userData.racha || 0;
+        const lastStreakTimestamp = userData.fecha_ultima_racha;
+
+        // 3. Revisar estado de las fechas
+        const wasToday = isTodayClient(lastStreakTimestamp);
+        const wasYesterday = isYesterdayClient(lastStreakTimestamp);
+
+        // 4. LÓGICA DE UI ACTUALIZADA
+        
+        if (wasToday && currentStreak > 0) {
+            // --- CASO 1: Racha SEGURA (Ya jugó hoy) ---
+            headerStreakCount.textContent = currentStreak;
+            headerStreakImg.src = 'assets/icons/flame.svg';
+
+        } else if (wasYesterday && currentStreak > 0) {
+            // --- CASO 2: Racha EN RIESGO (Jugó ayer) ---
+            headerStreakCount.textContent = currentStreak;
+            headerStreakImg.src = 'assets/icons/flame-off.svg'; // Flama gris
+            
+        } else {
+            // --- CASO 3: Racha ROTA o NUEVA (currentStreak es 0) ---
+            // (O si no fue hoy ni ayer)
+            headerStreakCount.textContent = '0';
+            headerStreakImg.src = 'assets/icons/flame-off.svg';
+        }
+        
+    } catch (error) {
+        console.error("Error al cargar la racha del header:", error);
+    }
+}

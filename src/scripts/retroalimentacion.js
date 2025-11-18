@@ -20,9 +20,28 @@ const resultMessageEl = document.getElementById('result-message');
 const continueBtn = document.getElementById('continue-btn');
 const exitButton = document.getElementById('exit-quiz-btn');
 
+// 🔑 PÉGALAS CERCA DEL INICIO DE CADA ARCHIVO JS
+/** Comprueba si un Timestamp de Firestore es de hoy */
+function isTodayClient(timestamp) {
+  if (!timestamp) return false;
+  const today = new Date();
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === today.toDateString();
+}
+
+/** Comprueba si un Timestamp de Firestore es de ayer */
+function isYesterdayClient(timestamp) {
+  if (!timestamp) return false;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const checkDate = timestamp.toDate();
+  return checkDate.toDateString() === yesterday.toDateString();
+}
+
 // --- 4. GUARDIÁN DE AUTENTICACIÓN Y LÓGICA PRINCIPAL ---
 onAuthStateChanged(auth, (user) => {
     if (user) {
+        loadHeaderStreak(user.uid);
         // Leer los datos de la URL
         const urlParams = new URLSearchParams(window.location.search);
         const courseId = urlParams.get('cid');
@@ -111,5 +130,61 @@ async function loadFeedbackData(courseId, questionId, wasCorrect, userAnswerLett
     } catch (error) {
         console.error("Error al cargar datos de retroalimentación:", error);
         questionTextEl.textContent = "Error al cargar la retroalimentación. Intenta recargar.";
+    }
+}
+
+/**
+ * 🔑 REEMPLAZA la vieja 'loadHeaderStreak' CON ESTA
+ * Carga la racha actual del usuario y actualiza el header.
+ * Muestra la flama gris si la racha está "en riesgo".
+ */
+async function loadHeaderStreak(userId) {
+    try {
+        // 1. IDs de los elementos del header
+        const headerStreakImg = document.getElementById('header-streak-img');
+        const headerStreakCount = document.getElementById('header-streak-count');
+
+        if (!headerStreakImg || !headerStreakCount) {
+            return; // La página no tiene header de racha
+        }
+
+        // 2. Referencia al usuario
+        const userRef = doc(db, "users", userId);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+            console.warn("No se encontraron datos de racha para el header.");
+            return;
+        }
+        
+        const userData = userSnap.data();
+        const currentStreak = userData.racha || 0;
+        const lastStreakTimestamp = userData.fecha_ultima_racha;
+
+        // 3. Revisar estado de las fechas
+        const wasToday = isTodayClient(lastStreakTimestamp);
+        const wasYesterday = isYesterdayClient(lastStreakTimestamp);
+
+        // 4. LÓGICA DE UI ACTUALIZADA
+        
+        if (wasToday && currentStreak > 0) {
+            // --- CASO 1: Racha SEGURA (Ya jugó hoy) ---
+            headerStreakCount.textContent = currentStreak;
+            headerStreakImg.src = 'assets/icons/flame.svg';
+
+        } else if (wasYesterday && currentStreak > 0) {
+            // --- CASO 2: Racha EN RIESGO (Jugó ayer) ---
+            headerStreakCount.textContent = currentStreak;
+            headerStreakImg.src = 'assets/icons/flame-off.svg'; // Flama gris
+            
+        } else {
+            // --- CASO 3: Racha ROTA o NUEVA (currentStreak es 0) ---
+            // (O si no fue hoy ni ayer)
+            headerStreakCount.textContent = '0';
+            headerStreakImg.src = 'assets/icons/flame-off.svg';
+        }
+        
+    } catch (error) {
+        console.error("Error al cargar la racha del header:", error);
     }
 }

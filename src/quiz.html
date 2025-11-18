@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuestionario - Academia Adrian Kong</title>
     <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
-    
-    <link rel="stylesheet" href="styles/instructions.css"> 
-    <link rel="stylesheet" href="styles/quiz.css"> 
-    
+
+    <link rel="stylesheet" href="styles/instructions.css">
+    <link rel="stylesheet" href="styles/quiz.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
@@ -27,9 +27,9 @@
             </div>
         </div>
         <div class="user-actions">
-            <a href="#" class="action-icon streak">
-                <img src="assets/icons/flame.svg" alt="Racha">
-                <span>33</span>
+            <a href="#" class="action-icon streak" id="header-streak-icon">
+                <img src="assets/icons/flame.svg" alt="Racha" id="header-streak-img">
+                <span id="header-streak-count">...</span>
             </a>
             <div class="user-profile" id="user-profile-button">
                 <img src="assets/images/user-avatar-placeholder.png" alt="Avatar">
@@ -44,14 +44,15 @@
     </header>
 
     <main class="quiz-main">
-        
+
         <div class="quiz-header">
             <h2 id="quiz-title">Cargando...</h2>
-            
+
             <div class="quiz-status">
                 <div class="difficulty-container">
                     <div class="difficulty-bar">
-                        <div class="bar-fill" style="width: 10%;"></div> </div>
+                        <div class="bar-fill" style="width: 10%;"></div>
+                    </div>
                     <span id="quiz-difficulty">Cargando...</span>
                 </div>
                 <div class="timer-circle" id="quiz-timer">30</div>
@@ -93,16 +94,16 @@
             </div>
         </div>
         <!-- =========== INICIO DE HU-11: MODAL DE FEEDBACK =========== -->
-        
+
         <!-- Fondo oscuro -->
         <div class="modal-overlay" id="modal-overlay"></div>
-        
+
         <!-- Modal (basado en el mockup) -->
         <div class="feedback-modal" id="feedback-modal">
             <h2 id="modal-title">Respuesta Correcta</h2>
             <button class="btn-modal-continue" id="modal-continue-btn">Continuar</button>
         </div>
-        
+
         <!-- =========== FIN DE HU-11 =========== -->
     </main>
 

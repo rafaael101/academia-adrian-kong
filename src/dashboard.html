@@ -29,9 +29,9 @@
                 <button>🔍</button>
             </div>
             <div class="user-actions">
-                <a href="#" class="action-icon streak">
-                    <img src="assets/icons/flame.svg" alt="Racha">
-                    <span>33</span>
+                <a href="#" class="action-icon streak" id="header-streak-icon">
+                    <img src="assets/icons/flame.svg" alt="Racha" id="header-streak-img">
+                    <span id="header-streak-count">...</span>
                 </a>
                 <a href="#" class="action-icon">
                     <img src="assets/icons/cart.svg" alt="Tienda">
@@ -74,13 +74,13 @@
                     <div class="card-icon">
                         <img src="assets/icons/ranking-icon.svg" alt="Ranking">
                     </div>
-                    <p>Tu posición actual en el ranking global es <strong>13</strong></p>
+                    <p id="widget-rank-text">Calculando ranking...</p>
                 </div>
-                <div class="stat-card streak-card">
+                <div class="stat-card streak-card" id="widget-streak-card">
                     <div class="card-icon">
-                        <img src="assets/icons/flame.svg" alt="Racha">
+                        <img src="assets/icons/flame.svg" alt="Racha" id="widget-streak-img">
                     </div>
-                    <p>Tu racha actual es de <strong>33</strong> días</p>
+                    <p id="widget-streak-text">Cargando racha...</p>
                 </div>
             </div>
             <section class="course-section">
