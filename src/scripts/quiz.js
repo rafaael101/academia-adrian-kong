@@ -302,13 +302,13 @@ onAuthStateChanged(auth, (user) => {
 // --- Funciones de utilidad (sin cambios) ---
 function setDifficulty(dificultad) {
     let width = '33%';
-    let color = '#29b3c3';
+    let color = '#e8cb49';
     if (dificultad === 'Media') {
         width = '66%';
         color = '#e8cb49';
     } else if (dificultad === 'Difícil') {
         width = '100%';
-        color = '#ff6347';
+        color = '#e8cb49';
     }
     difficultyEl.textContent = dificultad;
     if (difficultyBar) {
