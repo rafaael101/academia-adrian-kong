@@ -1,13 +1,19 @@
 /* eslint-disable max-len */
+const {GoogleGenerativeAI} = require("@google/generative-ai");
+
+const GEN_AI_KEY = "AIzaSyAZaAULQMZ9fJ6dAjJdLH0TWIYpw-0gvmk";
+
+const genAI = new GoogleGenerativeAI(GEN_AI_KEY);
+const model = genAI.getGenerativeModel({model: "gemini-2.0-flash"});
 
 const {onCall, HttpsError} = require("firebase-functions/v2/https");
 const {initializeApp} = require("firebase-admin/app");
 const {getFirestore, FieldValue} = require("firebase-admin/firestore");
 
-// Inicializar Firebase Admin
+// Firebase Admin
 initializeApp();
 const db = getFirestore();
-// --- 🔑 FUNCIONES HELPER PARA FECHAS (EN EL SERVIDOR) ---
+// --- FUNCIONES HELPER PARA FECHAS (EN EL SERVIDOR) ---
 /**
  * Convierte cualquier cosa (Timestamp o Date) a un objeto Date de JS.
  * @param {object} timestamp - El timestamp o fecha a convertir.
@@ -15,11 +21,10 @@ const db = getFirestore();
  */
 function toJsDate(timestamp) {
   if (!timestamp) return null;
-  // Si tiene el método toDate (es un Timestamp de Firestore), úsalo.
   if (typeof timestamp.toDate === "function") {
     return timestamp.toDate();
   }
-  // Si ya es una fecha de JS, úsala directamente.
+
   if (timestamp instanceof Date) {
     return timestamp;
   }
@@ -36,7 +41,7 @@ function isToday(timestamp) {
   if (!date) return false;
 
   const today = new Date();
-  // Comparamos solo la fecha (día/mes/año)
+
   return date.toDateString() === today.toDateString();
 }
 
@@ -51,79 +56,117 @@ function isYesterday(timestamp) {
 
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
-  // Comparamos solo la fecha
+
   return date.toDateString() === yesterday.toDateString();
 }
 
 /**
  * ===============================================================
- * 🚀 FUNCIÓN HU-10: OBTENER PREGUNTA
- * (Esta función ya estaba bien)
+ * FUNCIÓN HU-10: OBTENER PREGUNTA
  * ===============================================================
  */
-exports.obtenerSiguientePregunta = onCall(
-    async (request) => {
-      const courseId = request.data.courseId;
-      const userId = request.auth.uid;
+exports.obtenerSiguientePregunta = onCall(async (request) => {
+  const {courseId} = request.data;
+  const userId = request.auth.uid;
 
-      if (!courseId || !userId) {
-        throw new HttpsError("unauthenticated", "Autenticación o courseId faltantes.");
-      }
+  if (!courseId || !userId) throw new HttpsError("unauthenticated", "Faltan datos.");
 
-      // --- 1. Determinar qué pregunta sigue (Estado de Progreso) ---
-      const progresoRef = db.collection("users").doc(userId).collection("progreso_asignaturas").doc(courseId);
-      const progresoSnap = await progresoRef.get();
+  try {
+    // Obtener progreso del usuario
+    const userRef = db.collection("users").doc(userId);
+    const progresoRef = userRef.collection("progreso_asignaturas").doc(courseId);
+    const progresoSnap = await progresoRef.get();
 
-      let targetUnidad = 1;
-      let targetOrden = 1;
+    let unidadActual = 1;
+    let preguntasVistasIds = [];
 
-      // 🔑 AQUÍ SÍ VA .exists (SIN paréntesis) porque es el Admin SDK
-      if (progresoSnap.exists) {
-        const progreso = progresoSnap.data();
-        targetUnidad = progreso.unidadActual || 1;
-        targetOrden = (progreso.ordenActual || 0) + 1;
-      }
+    if (progresoSnap.exists) {
+      const data = progresoSnap.data();
+      unidadActual = data.unidadActual || 1;
+      // Leemos el historial de preguntas respondidas (para no repetir)
+      preguntasVistasIds = data.preguntasVistas || [];
+    }
 
-      // --- 2. Buscar la siguiente pregunta en la unidad actual ---
-      const preguntasRef = db.collection("cursos").doc(courseId).collection("preguntas");
-      let querySnapshot = await preguntasRef
-          .where("unidad", "==", targetUnidad)
-          .where("orden", "==", targetOrden)
-          .limit(1)
-          .get();
+    // Obtener TODAS las preguntas de la unidad actual
+    const preguntasRef = db.collection("cursos").doc(courseId).collection("preguntas");
+    const snapshot = await preguntasRef
+        .where("unidad", "==", unidadActual)
+        .select("dificultad", "subtema", "tituloUnidad") // Solo info para la IA
+        .get();
 
-      // --- 3. Si no existe, buscar la primera de la siguiente unidad ---
-      if (querySnapshot.empty) {
-        querySnapshot = await preguntasRef
-            .where("unidad", ">", targetUnidad)
-            .orderBy("unidad", "asc")
-            .orderBy("orden", "asc")
-            .limit(1)
-            .get();
+    if (snapshot.empty) {
+      return {quizCompleto: true, message: "No hay contenido en esta unidad."};
+    }
 
-        if (querySnapshot.empty) {
-          return {quizCompleto: true, message: "¡Felicidades, has terminado todas las preguntas!"};
-        }
-      }
+    // Filtrar preguntas de la DB no vistas por el usuario
+    const preguntasDisponibles = snapshot.docs
+        .map((doc) => ({id: doc.id, ...doc.data()}))
+        .filter((p) => !preguntasVistasIds.includes(p.id));
 
-      // --- 4. Devolver la pregunta encontrada ---
-      const preguntaDoc = querySnapshot.docs[0];
-      const questionData = preguntaDoc.data();
+    // CASO: FIN DE UNIDAD (No quedan preguntas disponibles)
+    if (preguntasDisponibles.length === 0) {
+      const nuevaUnidad = unidadActual + 1;
 
-      // eslint-disable-next-line camelcase, no-unused-vars
-      const {respuesta_correcta, explicacion, ...quizDataToClient} = questionData;
+      // Guardamos el avance de unidad en la DB
+      await progresoRef.set({
+        unidadActual: nuevaUnidad,
+      }, {merge: true});
 
+      // Avisamos al frontend para que recargue y pida preguntas de la nueva unidad
       return {
-        ...quizDataToClient,
-        preguntaId: preguntaDoc.id,
-        titulo: `${questionData.nombreCurso || "Curso"} / Unidad ${questionData.unidad}: ${questionData.tituloUnidad}`,
+        cambioDeUnidad: true,
+        message: `¡Unidad ${unidadActual} completada! Avanzando a la Unidad ${nuevaUnidad}...`,
       };
-    },
-);
+    }
+
+    // CASO: SELECCIÓN CON IA (Gemini)
+    const esNuevo = preguntasVistasIds.length === 0;
+
+    const prompt = `
+      Actúa como un profesor experto.
+      CONTEXTO: Estudiante en Unidad ${unidadActual}.
+      ESTADO: ${esNuevo ? "Nuevo en el tema (iniciar con BÁSICO)." : "Ya ha avanzado."}
+      
+      TAREA: De la siguiente lista JSON, elige el ID de la mejor pregunta para continuar.
+      LISTA: ${JSON.stringify(preguntasDisponibles)}
+      
+      REGLA: Responde SOLO con el ID (string). Nada más.
+    `;
+
+    const result = await model.generateContent(prompt);
+    let selectedId = result.response.text().trim().replace(/['"`]/g, ""); // Limpiar respuesta
+
+    console.log(`🤖 Gemini eligió: ${selectedId}`);
+
+    // Obtener la pregunta elegida de la DB
+    let preguntaFinalDoc = await preguntasRef.doc(selectedId).get();
+
+    // Fallback de seguridad (por si la IA alucina un ID que no existe)
+    if (!preguntaFinalDoc.exists) {
+      console.warn("Gemini falló ID. Usando fallback.");
+      selectedId = preguntasDisponibles[0].id;
+      preguntaFinalDoc = await preguntasRef.doc(selectedId).get();
+    }
+
+    // Retornar al Frontend
+    const qData = preguntaFinalDoc.data();
+    // eslint-disable-next-line no-unused-vars
+    const {respuesta_correcta: respuestaCorrecta, explicacion, ...safeData} = qData;
+
+    return {
+      ...safeData,
+      preguntaId: selectedId,
+      titulo: `${qData.nombreCurso || "Curso"} / Unidad ${unidadActual}: ${qData.tituloUnidad || "General"}`,
+    };
+  } catch (error) {
+    console.error("Error IA:", error);
+    throw new HttpsError("internal", "Error obteniendo pregunta.");
+  }
+});
 
 /**
  * ===============================================================
- * 🛡️ FUNCIÓN HU-11: EVALUAR RESPUESTA (CORREGIDA)
+ * FUNCIÓN HU-11: EVALUAR RESPUESTA (CORREGIDA)
  * ===============================================================
  */
 exports.evaluarRespuesta = onCall(
@@ -132,7 +175,7 @@ exports.evaluarRespuesta = onCall(
       const userId = request.auth.uid;
 
       if (!userId || !courseId || !preguntaId) {
-        throw new HttpsError("unauthenticated", "Faltan parámetros de autenticación o del quiz.");
+        throw new HttpsError("unauthenticated", "Faltan datos.");
       }
 
       const isExitOrTimeout = (respuestaUsuario === "USER_EXIT" || respuestaUsuario === "TIME_OUT");
@@ -140,118 +183,100 @@ exports.evaluarRespuesta = onCall(
       let puntosGanados = 0;
 
       try {
-      // --- 1. Obtener la respuesta correcta de Firestore ---
+      //Obtener respuesta correcta
         const preguntaRef = db.collection("cursos").doc(courseId).collection("preguntas").doc(preguntaId);
-        const preguntaSnap = await preguntaRef.get(); // <--- .get() en Admin SDK
+        const preguntaSnap = await preguntaRef.get();
+        if (!preguntaSnap.exists) throw new HttpsError("not-found", "Pregunta no encontrada.");
 
-        // 🔑 LA LÍNEA CORREGIDA (sin paréntesis en .exists)
-        if (!preguntaSnap.exists) {
-          throw new HttpsError("not-found", "La pregunta no existe en la base de datos.");
-        }
         const data = preguntaSnap.data();
-
-        // eslint-disable-next-line camelcase
         const respuestaCorrecta = data.respuesta_correcta;
-        // eslint-disable-next-line camelcase
-        const explicacion = data.explicacion; // Para HU-12
+        const explicacion = data.explicacion;
         const dificultad = data.dificultad || "Fácil";
 
-        // --- 2. Evaluar la respuesta ---
+        // Evaluar
         if (isExitOrTimeout) {
           esCorrecta = false;
         } else {
           esCorrecta = (respuestaUsuario === respuestaCorrecta);
         }
 
-        // --- 3. Actualizar el progreso Y LA RACHA ---
-
-        // 3.1. Referencia al documento del usuario
-        const userRef = db.collection("users").doc(userId);
-
+        // Actualizar Progreso (Unidad/Orden) y PREGUNTAS VISTAS
+        // CORRECCIÓN: Esto va al documento de progreso, no al usuario
         const progresoRef = db.collection("users").doc(userId).collection("progreso_asignaturas").doc(courseId);
-        const progresoData = {
+
+        const progresoUpdates = {
           unidadActual: data.unidad,
           ordenActual: data.orden,
+          // Guardamos el historial para que la IA lo lea
+          preguntasVistas: FieldValue.arrayUnion(preguntaId),
         };
-        await progresoRef.set(progresoData, {merge: true});
+        await progresoRef.set(progresoUpdates, {merge: true});
 
-        // 4.2. 🔑 LÓGICA DE PUNTOS Y RACHA
-        const userSnap = await userRef.get();
-        const userData = userSnap.data();
-        const updates = {}; // Objeto para todas las actualizaciones del usuario
 
-        // 3.3. 🔑 LÓGICA DE RACHA (SOLO SI ES CORRECTA)
+        // Actualizar Usuario (Puntos y Racha) - Solo si es correcta
         if (esCorrecta) {
-        // --- CÁLCULO DE PUNTOS (NUEVO) ---
-          let puntosBase = 0;
-          switch (dificultad) {
-            case "Fácil": puntosBase = 10; break;
-            case "Media": puntosBase = 20; break;
-            case "Difícil": puntosBase = 30; break;
-            default: puntosBase = 10;
-          }
-          // Bonus de tiempo (asegurándonos de que sea un número)
-          const bonusTiempo = Number.isInteger(timeLeft) && timeLeft > 0 ? timeLeft : 0;
-          puntosGanados = puntosBase + bonusTiempo; // Fórmula Final
+          const userRef = db.collection("users").doc(userId);
+          const userSnap = await userRef.get();
+          const userData = userSnap.data();
+          const userUpdates = {};
 
-          // Añadimos los puntos al objeto de actualización
-          updates.puntosTotales = FieldValue.increment(puntosGanados);
+          // Puntos
+          let puntosBase = 10;
+          if (dificultad === "Media") puntosBase = 20;
+          if (dificultad === "Difícil") puntosBase = 30;
 
-          const lastStreakTimestamp = userData.fecha_ultima_racha; // (será undefined si no existe)
+          const bonusTiempo = (Number.isInteger(timeLeft) && timeLeft > 0) ? timeLeft : 0;
+          puntosGanados = puntosBase + bonusTiempo;
+          userUpdates.puntosTotales = FieldValue.increment(puntosGanados);
 
-          if (lastStreakTimestamp && isToday(lastStreakTimestamp)) {
-          // El usuario ya contestó una bien hoy. No hacer nada.
-          } else if (lastStreakTimestamp && isYesterday(lastStreakTimestamp)) {
-          // Racha continúa: Incrementar y actualizar fecha
-            updates.racha = FieldValue.increment(1);
-            updates.fecha_ultima_racha = FieldValue.serverTimestamp();
+          // Racha
+          const lastStreak = userData.fecha_ultima_racha;
+          if (lastStreak && isToday(lastStreak)) {
+          // Ya jugó hoy
+          } else if (lastStreak && isYesterday(lastStreak)) {
+            userUpdates.racha = FieldValue.increment(1);
+            userUpdates.fecha_ultima_racha = FieldValue.serverTimestamp();
           } else {
-          // Racha rota o nueva: Empezar/Resetear en 1
-            updates.racha = 1;
-            updates.fecha_ultima_racha = FieldValue.serverTimestamp();
+            userUpdates.racha = 1;
+            userUpdates.fecha_ultima_racha = FieldValue.serverTimestamp();
+          }
+
+          if (Object.keys(userUpdates).length > 0) {
+            await userRef.update(userUpdates);
           }
         }
-        // (Si no es correcta, puntosGanados se queda en 0 y no se actualiza la racha)
 
-        // 4.3. Aplicar actualizaciones al usuario (si hay algo que actualizar)
-        if (Object.keys(updates).length > 0) {
-          await userRef.update(updates);
-        }
-
-        // --- 4. Devolver la retroalimentación al Frontend ---
         return {
-          esCorrecta: esCorrecta,
-          respuestaCorrecta: respuestaCorrecta,
-          explicacion: explicacion,
-          puntosGanados: puntosGanados, // 🔑 Devolvemos los puntos
+          esCorrecta,
+          respuestaCorrecta,
+          explicacion,
+          puntosGanados,
         };
       } catch (error) {
-        console.error("Error al evaluar la respuesta:", error);
-        throw new HttpsError("internal", "Error al procesar la respuesta: " + error.message);
+        console.error("Error evaluarRespuesta:", error);
+        throw new HttpsError("internal", error.message);
       }
     },
 );
-
-// 🔑 --- INICIO DE NUEVA FUNCIÓN (HU-19) --- 🔑
 
 // Importamos el 'onSchedule'
 const {onSchedule} = require("firebase-functions/v2/scheduler");
 
 /**
  * ===============================================================
- * cron 🚀 FUNCIÓN HU-19: ACTUALIZAR RANKING GLOBAL
- * Se ejecuta automáticamente cada 60 minutos.
+ * FUNCIÓN HU-19: ACTUALIZAR RANKING GLOBAL
+ * Se ejecuta automáticamente cada 5 minutos.
  * ===============================================================
  */
-exports.actualizarRankingGlobal = onSchedule("every 60 minutes", async (event) => {
+exports.actualizarRankingGlobal = onSchedule("every 30 minutes", async (event) => {
   console.log("Ejecutando actualización de ranking global...");
 
   try {
-    // 1. Obtener el Top 100 de usuarios por puntos
+    // Obtener el Top 100 de usuarios por puntos
     const usersRef = db.collection("users");
     const snapshot = await usersRef
         .orderBy("puntosTotales", "desc") // Ordenar de mayor a menor
-        .limit(100) // Solo nos interesan los primeros 100
+        .limit(100) // Solo los primeros 100
         .get();
 
     if (snapshot.empty) {
@@ -259,14 +284,11 @@ exports.actualizarRankingGlobal = onSchedule("every 60 minutes", async (event) =
       return;
     }
 
-    // 2. Usar un "Batch" para escribir todos los cambios en una sola operación
+    // Usar un "Batch" para escribir todos los cambios en una sola operación
     const batch = db.batch();
     const rankingRef = db.collection("ranking_global"); // Colección de destino
 
-    // (Opcional: Borrar el ranking antiguo antes de escribir el nuevo)
-    // (Por ahora, simplemente sobrescribiremos)
-
-    // 3. Crear los documentos en la colección 'ranking_global'
+    // Crear los documentos en la colección 'ranking_global'
     snapshot.docs.forEach((userDoc, index) => {
       const userData = userDoc.data();
 
@@ -277,17 +299,14 @@ exports.actualizarRankingGlobal = onSchedule("every 60 minutes", async (event) =
         posicion: index + 1, // Asignar posición
         nombre: userData.nombre,
         puntosTotales: userData.puntosTotales,
-        // (Añade aquí el campo de la foto de perfil si lo tienes, ej. userData.avatarUrl)
-        // avatarUrl: userData.avatarUrl || "assets/images/user-avatar-placeholder.png",
         userId: userDoc.id, // Guardamos el ID para la HU-20
       });
     });
 
-    // 4. Ejecutar el batch
+    // Ejecutar el batch
     await batch.commit();
     console.log("Ranking Global (Top 100) actualizado exitosamente.");
   } catch (error) {
     console.error("Error al actualizar el ranking global:", error);
   }
 });
-// 🔑 --- FIN DE NUEVA FUNCIÓN (HU-19) --- 🔑

@@ -51,12 +51,16 @@ async function loadDashboardData(userId) {
     const semesterNumber = parseInt(userData.semestre, 10);
 
     // --- EJECUTAR TODAS LAS CARGAS ---
-    
+    // Puntos totales del alumno
+    const pointsWidget = document.getElementById('widget-points-text');
+    if (pointsWidget) {
+        pointsWidget.textContent = userPuntos;
+    }
+
     // Carga Racha y Ranking (sin cambios)
     await checkAndDisplayStreak(userRef, userData);
     await loadUserRank(userPuntos);
     
-    // 🔑 AQUÍ ESTÁ EL CAMBIO:
     // Llamamos a las dos nuevas funciones de carga, una para cada sección
     await loadMyAsignaturas(asignaturasInscritas);
     await loadRecomendado(semesterNumber, asignaturasInscritas);
@@ -286,3 +290,14 @@ function highlightActiveLink() {
         }
     });
 }
+
+// --- FIX: LIMPIAR TARJETAS AL REGRESAR ---
+window.addEventListener('pageshow', (event) => {
+    // Buscamos cualquier overlay que se haya quedado con la clase 'show'
+    const stuckOverlays = document.querySelectorAll('.loading-overlay.show');
+    
+    // Se la quitamos a todos
+    stuckOverlays.forEach(overlay => {
+        overlay.classList.remove('show');
+    });
+});
