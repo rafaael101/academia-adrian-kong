@@ -27,6 +27,7 @@ onAuthStateChanged(auth, (user) => {
         // Usuario está autenticado
         loadHeaderStreak(user.uid);
         loadGlobalRanking(user.uid);
+        startRankingTimer();
         setupUI(user);
         setupSidebar();
     } else {
@@ -171,4 +172,64 @@ function setupSidebar() {
             dashboardLayout.classList.toggle('sidebar-expanded');
         });
     }
+}
+
+/**
+ * FUNCIÓN DEL CONTADOR
+ */
+function startRankingTimer() {
+    const countdownEl = document.getElementById('ranking-countdown');
+    if (!countdownEl) return;
+
+    function updateTimer() {
+        const now = new Date();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+
+        // Metas basadas en cloud: Minuto 16 y Minuto 46
+        let targetMinute = 0;
+        let nextHour = false;
+
+        if (minutes < 16) {
+            // Si son las 4:05, la meta es 4:16
+            targetMinute = 16;
+        } else if (minutes < 46) {
+            // Si son las 4:20, la meta es 4:46
+            targetMinute = 46;
+        } else {
+            // Si son las 4:50, la meta es 5:16 (siguiente hora)
+            targetMinute = 16; 
+            nextHour = true;   
+        }
+
+        // Calcular diferencia de minutos
+        let diffMinutes = 0;
+        if (nextHour) {
+            // (Minutos que faltan para acabar la hora) + 16
+            diffMinutes = (60 - minutes) + 16 - 1;
+        } else {
+            diffMinutes = targetMinute - minutes - 1;
+        }
+
+        let diffSeconds = 60 - seconds;
+
+        // Ajuste si los segundos son 60 (exactamente el minuto)
+        if (diffSeconds === 60) {
+            diffSeconds = 0;
+            diffMinutes += 1;
+        }
+
+        // Protección visual
+        if (diffMinutes < 0) diffMinutes = 0;
+
+        // Formatear a 2 dígitos (ej. 05:09)
+        const mStr = diffMinutes.toString().padStart(2, '0');
+        const sStr = diffSeconds.toString().padStart(2, '0');
+
+        countdownEl.textContent = `${mStr}:${sStr}`;
+    }
+
+    // Ejecutar inmediatamente y luego cada segundo
+    updateTimer();
+    setInterval(updateTimer, 1000);
 }
