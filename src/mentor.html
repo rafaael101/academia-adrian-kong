@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis del Mentor - Academia Adrian Kong</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
+
+    <link rel="stylesheet" href="styles/instructions.css"> <link rel="stylesheet" href="styles/mentor.css"> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="concentration-header">
+        <div class="header-left">
+            <a href="dashboard.html" class="back-button">
+                <img src="assets/icons/arrow-left.svg" alt="Salir">
+            </a>
+            <div class="logo">
+                <a href="#">
+                    <img src="assets/images/logo-banana.png" alt="Logo">
+                    <h1>Academia <span>Adrian Kong</span></h1>
+                </a>
+            </div>
+        </div>
+        <div class="user-actions">
+            <a href="#" class="action-icon streak">
+                <img src="assets/icons/flame.svg" alt="Racha">
+                <span id="header-streak-count">--</span>
+            </a>
+            <div class="user-profile">
+                <img src="assets/images/user-avatar-placeholder.png" alt="Avatar">
+            </div>
+        </div>
+    </header>
+
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loader-content">
+            <img src="assets/images/logo-banana.png" class="pulsing-logo" alt="Cargando">
+            <h3>El Mentor Adrian Kong está analizando tu desempeño...</h3>
+            <p>Generando estrategias personalizadas</p>
+        </div>
+    </div>
+
+    <main class="mentor-main" id="content-container" style="display: none;">
+
+        <div class="mentor-intro">
+            <h2 id="mentor-title">Reporte de Desempeño</h2>
+            <p class="subtitle">Análisis de Inteligencia Artificial</p>
+        </div>
+
+        <div class="ai-feedback-container">
+            <div class="ai-header">
+                <img src="assets/images/AdrianKong_feliz.jpg" alt="Mentor" class="ai-avatar" id="mentor-avatar-img">
+                <h4>DIAGNÓSTICO DEL MENTOR</h4>
+            </div>
+            <div class="ai-body">
+                <p id="mentor-analysis" class="ai-text">...</p>
+                
+                <div class="ai-advice-box">
+                    <span class="icon">💡</span>
+                    <p id="mentor-advice">...</p>
+                </div>
+                
+                <p id="mentor-motivation" class="ai-quote">...</p>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h4>SESIÓN RECIENTE</h4>
+                <div class="big-stat">
+                    <span id="recent-score" class="highlight-green">0%</span>
+                    <span class="stat-label">Precisión</span>
+                </div>
+                <div class="progress-item">
+                    <div class="bar-bg"><div id="bar-recent-acc" class="bar-fill green"></div></div>
+                </div>
+                <div class="mini-stat-row">
+                    <span>Velocidad media:</span>
+                    <strong id="recent-speed">0s</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h4>HISTÓRICO GLOBAL</h4>
+                <div class="big-stat">
+                    <span id="global-score" class="highlight-blue">0%</span>
+                    <span class="stat-label">Precisión Total</span>
+                </div>
+                <div class="progress-item">
+                    <div class="bar-bg"><div id="bar-global-acc" class="bar-fill blue"></div></div>
+                </div>
+                <div class="mini-stat-row">
+                    <span>Tema más débil:</span>
+                    <strong id="weak-topic" class="text-warning">...</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-actions">
+            <h3 class="result-message" id="footer-message">¡Sigue así!</h3>
+            <button class="btn-continue" id="continue-btn">Continuar Curso</button>
+        </div>
+
+    </main>
+
+    <script type="module" src="scripts/mentor.js"></script>
+</body>
+</html>

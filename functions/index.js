@@ -85,6 +85,18 @@ exports.obtenerSiguientePregunta = onCall(async (request) => {
       unidadActual = data.unidadActual || 1;
       // Leemos el historial de preguntas respondidas (para no repetir)
       preguntasVistasIds = data.preguntasVistas || [];
+
+      // ➕ NUEVO: REVISAR SI TOCA MENTORÍA (Checkpoints)
+      // Si lleva 5 o más preguntas respondidas desde la última vez...
+      const preguntasParaMentoria = 5; // <--- PUEDES CAMBIAR ESTE NÚMERO
+      const contador = data.contadorMentoria || 0;
+
+      if (contador >= preguntasParaMentoria) {
+        return {
+          cambioDeUnidad: true, // Reusamos tu bandera de redirección
+          message: "¡Buen avance! Hagamos una pausa para analizar tu rendimiento con el Mentor.",
+        };
+      }
     }
 
     // Obtener TODAS las preguntas de la unidad actual
@@ -183,7 +195,7 @@ exports.evaluarRespuesta = onCall(
       let puntosGanados = 0;
 
       try {
-      //Obtener respuesta correcta
+      // Obtener respuesta correcta
         const preguntaRef = db.collection("cursos").doc(courseId).collection("preguntas").doc(preguntaId);
         const preguntaSnap = await preguntaRef.get();
         if (!preguntaSnap.exists) throw new HttpsError("not-found", "Pregunta no encontrada.");
@@ -209,6 +221,9 @@ exports.evaluarRespuesta = onCall(
           ordenActual: data.orden,
           // Guardamos el historial para que la IA lo lea
           preguntasVistas: FieldValue.arrayUnion(preguntaId),
+          ultimaInteraccion: FieldValue.serverTimestamp(),
+          // ➕ NUEVO: Incrementamos el contador para saber cuándo llamar al mentor
+          contadorMentoria: FieldValue.increment(1),
         };
         await progresoRef.set(progresoUpdates, {merge: true});
 
@@ -258,6 +273,178 @@ exports.evaluarRespuesta = onCall(
       }
     },
 );
+
+/**
+ * ===============================================================
+ * FUNCIÓN HU-XX: GENERAR RETROALIMENTACIÓN DEL MENTOR
+ * Analiza el historial reciente y global para dar consejos.
+ * ===============================================================
+ */
+exports.generarRetroalimentacionMentor = onCall(async (request) => {
+  const {courseId} = request.data;
+  const userId = request.auth.uid;
+
+  if (!userId || !courseId) throw new HttpsError("unauthenticated", "Faltan datos.");
+
+  try {
+    const userDocRef = db.collection("users").doc(userId);
+    const progresoRef = userDocRef.collection("progreso_asignaturas").doc(courseId);
+
+    const progresoSnap = await progresoRef.get();
+    const progresoData = progresoSnap.data() || {};
+    const ultimaMentoria = toJsDate(progresoData.fecha_ultima_mentoria) || new Date(0);
+
+    // Obtenemos historial
+    const historialSnap = await progresoRef.collection("historial_respuestas")
+        .orderBy("fecha", "asc")
+        .get();
+
+    if (historialSnap.empty) {
+      console.log("⚠️ No se encontró historial para analizar.");
+      return {
+        mentor: {
+          analisis: "Aún estoy recolectando datos sobre tu desempeño. Necesito que respondas más preguntas para generar tu perfil.",
+          consejo: "Continúa respondiendo para activar mi análisis detallado.",
+          motivacion: "¡Estás en el inicio de algo grande!",
+        },
+        statsGlobal: {precision: 100, velocidad: 0, temaDebil: "Recopilando..."},
+        statsReciente: {precision: 100, velocidad: 0},
+      };
+    }
+
+    // 3. Procesar Estadísticas (Global vs Reciente)
+    const statsGlobal = {correctas: 0, incorrectas: 0, totalTiempo: 0, totalPreguntas: 0, temasFuertes: {}, temasDebiles: {}};
+    const statsReciente = {correctas: 0, incorrectas: 0, totalTiempo: 0, totalPreguntas: 0, temas: []};
+
+    historialSnap.docs.forEach((doc) => {
+      const data = doc.data();
+      const fechaPregunta = toJsDate(data.fecha);
+      // Validación de seguridad por si la fecha viene nula
+      const esReciente = fechaPregunta ? (fechaPregunta > ultimaMentoria) : true;
+      const tema = data.subtema || "General";
+
+      statsGlobal.totalPreguntas++;
+      statsGlobal.totalTiempo += (data.tiempoTomado || 0);
+      if (data.esCorrecta) {
+        statsGlobal.correctas++;
+        statsGlobal.temasFuertes[tema] = (statsGlobal.temasFuertes[tema] || 0) + 1;
+      } else {
+        statsGlobal.incorrectas++;
+        statsGlobal.temasDebiles[tema] = (statsGlobal.temasDebiles[tema] || 0) + 1;
+      }
+
+      if (esReciente) {
+        statsReciente.totalPreguntas++;
+        statsReciente.totalTiempo += (data.tiempoTomado || 0);
+        if (data.esCorrecta) statsReciente.correctas++;
+        else statsReciente.incorrectas++;
+        statsReciente.temas.push(tema);
+      }
+    });
+
+    // Si no hay preguntas NUEVAS, pero sí viejas
+    if (statsReciente.totalPreguntas === 0) {
+      // Reusamos la lógica de "Recientes" con las últimas 5 globales para que no de error
+      // O simplemente devolvemos un mensaje genérico pero con estructura válida
+      return {
+        mentor: {
+          analisis: "No has respondido preguntas nuevas desde la última vez.",
+          consejo: "Intenta completar una nueva unidad.",
+          motivacion: "¡Vuelve a intentarlo!",
+        },
+        statsGlobal: {
+          precision: ((statsGlobal.correctas / statsGlobal.totalPreguntas) * 100).toFixed(1),
+          velocidad: (statsGlobal.totalTiempo / statsGlobal.totalPreguntas).toFixed(1),
+          temaDebil: "Sin cambios",
+        },
+        statsReciente: {precision: 0, velocidad: 0},
+      };
+    }
+
+    // 4. Preparar el Prompt para Gemini
+    const promedioTiempoGlobal = (statsGlobal.totalTiempo / statsGlobal.totalPreguntas).toFixed(1);
+    const promedioTiempoReciente = (statsReciente.totalTiempo / statsReciente.totalPreguntas).toFixed(1);
+    const precisionGlobal = ((statsGlobal.correctas / statsGlobal.totalPreguntas) * 100).toFixed(1);
+    const precisionReciente = ((statsReciente.correctas / statsReciente.totalPreguntas) * 100).toFixed(1);
+
+    // Evitamos error si temasDebiles está vacío
+    let temaMasDebil = "Ninguno";
+    if (Object.keys(statsGlobal.temasDebiles).length > 0) {
+      temaMasDebil = Object.keys(statsGlobal.temasDebiles).reduce((a, b) => statsGlobal.temasDebiles[a] > statsGlobal.temasDebiles[b] ? a : b);
+    }
+
+    const prompt = `
+            Actúa como un Mentor Senior de Ingeniería de Software (Estilo: Profesional, motivador, analítico pero cercano).
+            Analiza al estudiante "Adrian" en el curso.
+            
+            DATOS DE LA SESIÓN RECIENTE (Últimas ${statsReciente.totalPreguntas} preguntas):
+            - Precisión: ${precisionReciente}%
+            - Velocidad promedio: ${promedioTiempoReciente} segundos/pregunta.
+            - Temas tocados: ${statsReciente.temas.join(", ")}.
+
+            CONTEXTO HISTÓRICO (GLOBAL):
+            - Precisión acumulada: ${precisionGlobal}%
+            - Velocidad histórica: ${promedioTiempoGlobal} segundos/pregunta.
+            - Tema con más errores históricos: ${temaMasDebil}.
+
+            TAREA:
+            Escribe un feedback de 3 párrafos cortos (formato JSON):
+            1. "analisis": Compara su rendimiento reciente con su histórico. ¿Mejoró o empeoró? ¿Está respondiendo muy rápido (impulsivo) o muy lento (dudoso)?
+            2. "consejo_tecnico": Un consejo específico sobre el tema "${temaMasDebil}" o sobre sus hábitos de estudio.
+            3. "motivacion": Una frase de cierre retadora para que suba su ranking.
+
+            Responde SOLO un JSON válido: { "analisis": "...", "consejo": "...", "motivacion": "..." }
+        `;
+
+    const result = await model.generateContent(prompt);
+    const text = result.response.text(); // Obtenemos el texto crudo
+
+    // console.log("🤖 Respuesta Cruda Gemini:", text); // Esto te ayudará a ver qué respondió en los logs
+
+    let jsonResponse;
+    try {
+      let cleanText = text.replace(/```json/g, "").replace(/```/g, "");
+      const firstOpen = cleanText.indexOf("{");
+      const lastClose = cleanText.lastIndexOf("}");
+      if (firstOpen !== -1 && lastClose !== -1) {
+        cleanText = cleanText.substring(firstOpen, lastClose + 1);
+      }
+      jsonResponse = JSON.parse(cleanText);
+    } catch (e) {
+      console.error("JSON Error, enviando fallback");
+      jsonResponse = {
+        analisis: text.substring(0, 150) + "...", // Si no es JSON, mandamos el texto plano cortado
+        consejo: "Revisa tus conceptos básicos.",
+        motivacion: "Sigue practicando.",
+      };
+    }
+
+    // 5. Actualizar fecha de última mentoría
+    await progresoRef.update({
+      fecha_ultima_mentoria: FieldValue.serverTimestamp(),
+      contadorMentoria: 0, // ➕ REINICIO CLAVE
+    });
+
+    // 6. Retornar todo al Frontend
+    return {
+      mentor: jsonResponse,
+      statsGlobal: {
+        precision: precisionGlobal,
+        velocidad: promedioTiempoGlobal,
+        total: statsGlobal.totalPreguntas,
+        temaDebil: temaMasDebil,
+      },
+      statsReciente: {
+        precision: precisionReciente,
+        velocidad: promedioTiempoReciente,
+        total: statsReciente.totalPreguntas,
+      },
+    };
+  } catch (error) {
+    console.error("Error en Mentor IA:", error);
+    throw new HttpsError("internal", error.message);
+  }
+});
 
 // Importamos el 'onSchedule'
 const {onSchedule} = require("firebase-functions/v2/scheduler");
