@@ -1,0 +1,278 @@
+/* Heredamos variables y estilos base si existen, aquí definimos los específicos */
+
+body {
+    background-color: #121212; /* Fondo oscuro base */
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding-bottom: 40px;
+}
+
+/* Ajuste del Main para centrar contenido */
+.mentor-main {
+    max-width: 800px;
+    margin: 100px auto 0; /* Margen superior para librar el header */
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.mentor-intro {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.mentor-intro h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    color: #fff;
+}
+
+.subtitle {
+    color: #888;
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+}
+
+/* --- CAJA DEL MENSAJE IA --- */
+.ai-feedback-container {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Borde izquierdo brillante para destacar que es IA */
+.ai-feedback-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #00d4ff, #005bea);
+}
+
+.ai-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+.ai-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #00d4ff;
+}
+
+.ai-header h4 {
+    margin: 0;
+    color: #00d4ff;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.ai-text {
+    line-height: 1.6;
+    color: #e0e0e0;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.ai-advice-box {
+    background: rgba(255, 215, 0, 0.1); /* Fondo amarillo muy sutil */
+    border-left: 3px solid #ffd700;
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.ai-advice-box p {
+    margin: 0;
+    color: #ffd700;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.ai-quote {
+    font-style: italic;
+    color: #888;
+    text-align: right;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* --- GRID DE ESTADÍSTICAS --- */
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-card h4 {
+    color: #aaa;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin: 0 0 15px 0;
+    letter-spacing: 0.5px;
+}
+
+.big-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.big-stat span:first-child {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Colores de texto */
+.highlight-green { color: #00ff88; }
+.highlight-blue { color: #00d4ff; }
+.text-warning { color: #ff6b6b; font-weight: normal;}
+
+/* Barras de Progreso */
+.progress-item {
+    margin-bottom: 15px;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%; /* Se anima con JS */
+    transition: width 1.5s ease-out;
+    border-radius: 4px;
+}
+
+.bar-fill.green { background: #00ff88; }
+.bar-fill.blue { background: #00d4ff; }
+
+.mini-stat-row {
+    font-size: 0.85rem;
+    color: #aaa;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+
+.mini-stat-row strong {
+    color: #fff;
+}
+
+/* --- FOOTER ACTIONS (COPIADO DE RETROALIMENTACIÓN) --- */
+.footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.result-message {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+/* Estilo del botón consistente con tu proyecto */
+.btn-continue {
+    background-color: #ffd700; /* Amarillo Banana */
+    color: #000;
+    font-weight: 700;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-continue:hover {
+    background-color: #eec200;
+    transform: scale(1.05);
+}
+
+/* --- LOADING OVERLAY --- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0d0d0d;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-content h3 {
+    margin-top: 20px;
+    color: #00d4ff;
+    font-weight: 600;
+}
+
+.loader-content p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.pulsing-logo {
+    width: 80px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}

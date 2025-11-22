@@ -85,7 +85,8 @@ async function loadQuestionFromBackend() {
             alert(questionData.message);
             // Volvemos a llamar a la función recursivamente para pedir
             // la primera pregunta de la NUEVA unidad.
-            loadQuestionFromBackend();
+            window.location.href = `mentor.html?cid=${currentCourseId}`;
+            //loadQuestionFromBackend();
             return;
         }
 
