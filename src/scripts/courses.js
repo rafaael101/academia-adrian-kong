@@ -211,3 +211,14 @@ function setupSidebar() {
         });
     }
 }
+
+// --- FIX: LIMPIAR TARJETAS AL REGRESAR ---
+window.addEventListener('pageshow', (event) => {
+    // Buscamos cualquier overlay que se haya quedado con la clase 'show'
+    const stuckOverlays = document.querySelectorAll('.loading-overlay.show');
+    
+    // Se la quitamos a todos
+    stuckOverlays.forEach(overlay => {
+        overlay.classList.remove('show');
+    });
+});

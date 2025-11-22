@@ -194,3 +194,15 @@ body {
     color: var(--dark-blue);
     font-weight: 700;
 }
+
+.points-card {
+    background-color: var(--cyan); /* Fondo oscuro */
+    color: var(--light-slate);
+    border: 2px solid var(--cyan); /* Borde brillante para destacar */
+}
+
+/* Ajuste para que el texto fuerte resalte en el fondo oscuro */
+.points-card p strong {
+    color: var(--dark-blue);
+    font-size: 18px;
+}

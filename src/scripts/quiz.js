@@ -79,6 +79,17 @@ async function loadQuestionFromBackend() {
         const result = await obtenerSiguientePregunta({ courseId: currentCourseId });
         const questionData = result.data;
 
+        // 🔑 LÓGICA NUEVA: CAMBIO DE UNIDAD AUTOMÁTICO
+        // Si el backend dice que cambiamos de unidad, avisamos y recargamos.
+        if (questionData.cambioDeUnidad) {
+            alert(questionData.message);
+            // Volvemos a llamar a la función recursivamente para pedir
+            // la primera pregunta de la NUEVA unidad.
+            loadQuestionFromBackend();
+            return;
+        }
+
+        // Lógica de fin de curso (ya la tenías)
         if (questionData.quizCompleto) {
             alert(questionData.message);
             window.location.href = `course-details.html?id=${currentCourseId}`;
@@ -90,7 +101,7 @@ async function loadQuestionFromBackend() {
 
     } catch (error) {
         console.error("Error al cargar la pregunta:", error);
-        questionTextEl.textContent = "Error: No se pudo cargar la pregunta.";
+        questionTextEl.textContent = "Error: No se pudo cargar la pregunta o la IA no está disponible.";
         setLoadingState(false);
     }
 }
