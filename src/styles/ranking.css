@@ -100,3 +100,48 @@
     border-radius: 8px;
     font-weight: 700;
 }
+
+/* --- CABECERA: Título Centrado + Timer a la Derecha --- */
+
+.ranking-header-container {
+    position: relative; /* Permite posicionar elementos dentro de él */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centra el título */
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--card-blue);
+    height: 50px; /* Altura fija para alinear bien */
+}
+
+.ranking-page-title {
+    font-size: 28px;
+    color: var(--light-slate);
+    margin: 0;
+    text-align: center;
+    /* El título se queda en el flujo normal, centrado por el flex del padre */
+}
+
+.ranking-timer-container {
+    position: absolute; /* Lo sacamos del flujo */
+    right: 0;           /* Lo pegamos a la derecha */
+    top: 50%;           /* Lo bajamos a la mitad */
+    transform: translateY(-50%); /* Lo centramos verticalmente exacto */
+}
+
+.ranking-timer-container p {
+    font-size: 14px;
+    color: var(--slate);
+    background-color: var(--card-blue);
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin: 0;
+    border: 1px solid var(--cyan);
+}
+
+.ranking-timer-container span {
+    color: var(--gold);
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 16px;
+}
