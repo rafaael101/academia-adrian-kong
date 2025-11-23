@@ -460,6 +460,26 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
   }
 });
 
+exports.terminarMentoria = onCall(async (request) => {
+  const {courseId} = request.data;
+  const userId = request.auth.uid;
+
+  if (!userId || !courseId) throw new HttpsError("unauthenticated", "Faltan datos.");
+
+  const progresoRef = db.collection("users").doc(userId).collection("progreso_asignaturas").doc(courseId);
+
+  try {
+    await progresoRef.update({
+      fecha_ultima_mentoria: FieldValue.serverTimestamp(), // Marca el "ahora" como el nuevo punto de partida
+      contadorMentoria: 0, // Resetea el contador para las siguientes 5 preguntas
+    });
+    return {success: true};
+  } catch (error) {
+    console.error("Error terminando mentoría:", error);
+    throw new HttpsError("internal", "No se pudo actualizar el progreso.");
+  }
+});
+
 // Importamos el 'onSchedule'
 const {onSchedule} = require("firebase-functions/v2/scheduler");
 

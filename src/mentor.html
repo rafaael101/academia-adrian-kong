@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análisis del Mentor - Academia Adrian Kong</title>
+    <title>Reporte de Mentoría - Academia Adrian Kong</title>
     <link rel="icon" type="image/png" href="assets/images/logo-banana.png">
 
-    <link rel="stylesheet" href="styles/instructions.css"> <link rel="stylesheet" href="styles/mentor.css"> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/instructions.css"> <link rel="stylesheet" href="styles/mentor.css"> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -37,69 +37,57 @@
     <div id="loading-overlay" class="loading-overlay">
         <div class="loader-content">
             <img src="assets/images/logo-banana.png" class="pulsing-logo" alt="Cargando">
-            <h3>El Mentor Adrian Kong está analizando tu desempeño...</h3>
-            <p>Generando estrategias personalizadas</p>
+            <h3>Contactando al Mentor...</h3>
+            <p>Analizando tus jugadas recientes</p>
         </div>
     </div>
 
     <main class="mentor-main" id="content-container" style="display: none;">
+        
+        <h2 class="page-title">Reporte de Desempeño</h2>
 
-        <div class="mentor-intro">
-            <h2 id="mentor-title">Reporte de Desempeño</h2>
-            <p class="subtitle">Análisis de Inteligencia Artificial</p>
-        </div>
+        <div class="mentor-grid">
+            
+            <div class="col-left">
+                <div class="avatar-container">
+                    <img src="assets/images/AdrianKong_feliz.png" alt="Mentor" id="mentor-avatar-img" class="character-img">
+                </div>
 
-        <div class="ai-feedback-container">
-            <div class="ai-header">
-                <img src="assets/images/AdrianKong_feliz.jpg" alt="Mentor" class="ai-avatar" id="mentor-avatar-img">
-                <h4>DIAGNÓSTICO DEL MENTOR</h4>
+                <h3 class="section-subtitle">Estadísticas de la revisión</h3>
+
+                <div class="stat-box cyan-box">
+                    <span class="stat-label">Sesión Reciente</span>
+                    <span class="stat-value" id="recent-score">0%</span>
+                </div>
+
+                <div class="stat-box cyan-box">
+                    <span class="stat-label">Histórico</span>
+                    <span class="stat-value" id="global-score">0%</span>
+                </div>
             </div>
-            <div class="ai-body">
-                <p id="mentor-analysis" class="ai-text">...</p>
+
+            <div class="col-right">
                 
-                <div class="ai-advice-box">
-                    <span class="icon">💡</span>
+                <h3 class="section-subtitle align-left">Diagnóstico del mentor</h3>
+
+                <div class="dialog-card cyan-card">
+                    <p id="mentor-analysis">...</p>
+                </div>
+
+                <div class="dialog-card gold-card">
+                    <span class="icon-tip">Consejo:</span>
                     <p id="mentor-advice">...</p>
                 </div>
-                
-                <p id="mentor-motivation" class="ai-quote">...</p>
-            </div>
-        </div>
 
-        <div class="stats-container">
-            <div class="stat-card">
-                <h4>SESIÓN RECIENTE</h4>
-                <div class="big-stat">
-                    <span id="recent-score" class="highlight-green">0%</span>
-                    <span class="stat-label">Precisión</span>
+                <div class="dialog-card cyan-card">
+                    <p id="mentor-motivation">...</p>
                 </div>
-                <div class="progress-item">
-                    <div class="bar-bg"><div id="bar-recent-acc" class="bar-fill green"></div></div>
-                </div>
-                <div class="mini-stat-row">
-                    <span>Velocidad media:</span>
-                    <strong id="recent-speed">0s</strong>
-                </div>
-            </div>
 
-            <div class="stat-card">
-                <h4>HISTÓRICO GLOBAL</h4>
-                <div class="big-stat">
-                    <span id="global-score" class="highlight-blue">0%</span>
-                    <span class="stat-label">Precisión Total</span>
-                </div>
-                <div class="progress-item">
-                    <div class="bar-bg"><div id="bar-global-acc" class="bar-fill blue"></div></div>
-                </div>
-                <div class="mini-stat-row">
-                    <span>Tema más débil:</span>
-                    <strong id="weak-topic" class="text-warning">...</strong>
-                </div>
             </div>
         </div>
 
         <div class="footer-actions">
-            <h3 class="result-message" id="footer-message">¡Sigue así!</h3>
+            <h3 class="result-message" id="footer-message">¡Vas por buen camino!</h3>
             <button class="btn-continue" id="continue-btn">Continuar Curso</button>
         </div>
 
