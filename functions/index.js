@@ -260,6 +260,17 @@ exports.evaluarRespuesta = onCall(
             await userRef.update(userUpdates);
           }
         }
+        const historialRef = progresoRef.collection("historial_respuestas").doc(); // ID automático
+
+        await historialRef.set({
+          preguntaId: preguntaId,
+          esCorrecta: esCorrecta,
+          respuestaUsuario: respuestaUsuario,
+          tiempoTomado: 30 - (timeLeft || 0), // Calculamos cuánto tardó (30 - lo que sobró)
+          fecha: FieldValue.serverTimestamp(),
+          subtema: data.subtema || "General", // Importante para detectar debilidades
+          dificultad: dificultad,
+        });
 
         return {
           esCorrecta,
@@ -290,6 +301,12 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
     const userDocRef = db.collection("users").doc(userId);
     const progresoRef = userDocRef.collection("progreso_asignaturas").doc(courseId);
 
+    // 🔑 PASO 1: OBTENER DATOS DEL USUARIO (NOMBRE)
+    const userSnap = await userDocRef.get();
+    const userData = userSnap.data() || {};
+    // Si no tiene nombre, usamos "Estudiante" por defecto
+    const nombreEstudiante = userData.nombre || "Estudiante";
+
     const progresoSnap = await progresoRef.get();
     const progresoData = progresoSnap.data() || {};
     const ultimaMentoria = toJsDate(progresoData.fecha_ultima_mentoria) || new Date(0);
@@ -303,7 +320,7 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
       console.log("⚠️ No se encontró historial para analizar.");
       return {
         mentor: {
-          analisis: "Aún estoy recolectando datos sobre tu desempeño. Necesito que respondas más preguntas para generar tu perfil.",
+          analisis: `Hola ${nombreEstudiante}, aún estoy recolectando datos sobre tu desempeño. Necesito que respondas más preguntas para generar tu perfil.`,
           consejo: "Continúa respondiendo para activar mi análisis detallado.",
           motivacion: "¡Estás en el inicio de algo grande!",
         },
@@ -319,7 +336,6 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
     historialSnap.docs.forEach((doc) => {
       const data = doc.data();
       const fechaPregunta = toJsDate(data.fecha);
-      // Validación de seguridad por si la fecha viene nula
       const esReciente = fechaPregunta ? (fechaPregunta > ultimaMentoria) : true;
       const tema = data.subtema || "General";
 
@@ -342,13 +358,10 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
       }
     });
 
-    // Si no hay preguntas NUEVAS, pero sí viejas
     if (statsReciente.totalPreguntas === 0) {
-      // Reusamos la lógica de "Recientes" con las últimas 5 globales para que no de error
-      // O simplemente devolvemos un mensaje genérico pero con estructura válida
       return {
         mentor: {
-          analisis: "No has respondido preguntas nuevas desde la última vez.",
+          analisis: `Hola ${nombreEstudiante}, no has respondido preguntas nuevas desde la última vez.`,
           consejo: "Intenta completar una nueva unidad.",
           motivacion: "¡Vuelve a intentarlo!",
         },
@@ -367,15 +380,25 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
     const precisionGlobal = ((statsGlobal.correctas / statsGlobal.totalPreguntas) * 100).toFixed(1);
     const precisionReciente = ((statsReciente.correctas / statsReciente.totalPreguntas) * 100).toFixed(1);
 
-    // Evitamos error si temasDebiles está vacío
     let temaMasDebil = "Ninguno";
     if (Object.keys(statsGlobal.temasDebiles).length > 0) {
       temaMasDebil = Object.keys(statsGlobal.temasDebiles).reduce((a, b) => statsGlobal.temasDebiles[a] > statsGlobal.temasDebiles[b] ? a : b);
     }
 
+    // 🔑 PASO 2: REINICIAMOS EL CONTADOR AQUÍ (Antes de llamar a la IA)
+    try {
+      await progresoRef.update({
+        fecha_ultima_mentoria: FieldValue.serverTimestamp(),
+        contadorMentoria: 0,
+      });
+    } catch (e) {
+      console.error("Error reseteando contador:", e);
+    }
+
+    // 🔑 PASO 3: INYECTAR EL NOMBRE EN EL PROMPT
     const prompt = `
             Actúa como un Mentor Senior de Ingeniería de Software (Estilo: Profesional, motivador, analítico pero cercano).
-            Analiza al estudiante "Adrian" en el curso.
+            Analiza al estudiante "${nombreEstudiante}" en el curso.
             
             DATOS DE LA SESIÓN RECIENTE (Últimas ${statsReciente.totalPreguntas} preguntas):
             - Precisión: ${precisionReciente}%
@@ -389,7 +412,7 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
 
             TAREA:
             Escribe un feedback de 3 párrafos cortos (formato JSON):
-            1. "analisis": Compara su rendimiento reciente con su histórico. ¿Mejoró o empeoró? ¿Está respondiendo muy rápido (impulsivo) o muy lento (dudoso)?
+            1. "analisis": Saluda a ${nombreEstudiante} y compara su rendimiento reciente con su histórico. ¿Mejoró o empeoró?
             2. "consejo_tecnico": Un consejo específico sobre el tema "${temaMasDebil}" o sobre sus hábitos de estudio.
             3. "motivacion": Una frase de cierre retadora para que suba su ranking.
 
@@ -397,9 +420,7 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
         `;
 
     const result = await model.generateContent(prompt);
-    const text = result.response.text(); // Obtenemos el texto crudo
-
-    // console.log("🤖 Respuesta Cruda Gemini:", text); // Esto te ayudará a ver qué respondió en los logs
+    const text = result.response.text();
 
     let jsonResponse;
     try {
@@ -413,19 +434,12 @@ exports.generarRetroalimentacionMentor = onCall(async (request) => {
     } catch (e) {
       console.error("JSON Error, enviando fallback");
       jsonResponse = {
-        analisis: text.substring(0, 150) + "...", // Si no es JSON, mandamos el texto plano cortado
+        analisis: `Hola ${nombreEstudiante}, ${text.substring(0, 100)}...`,
         consejo: "Revisa tus conceptos básicos.",
         motivacion: "Sigue practicando.",
       };
     }
 
-    // 5. Actualizar fecha de última mentoría
-    await progresoRef.update({
-      fecha_ultima_mentoria: FieldValue.serverTimestamp(),
-      contadorMentoria: 0, // ➕ REINICIO CLAVE
-    });
-
-    // 6. Retornar todo al Frontend
     return {
       mentor: jsonResponse,
       statsGlobal: {
