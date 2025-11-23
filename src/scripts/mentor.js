@@ -23,8 +23,8 @@ const elMotivation = document.getElementById('mentor-motivation');
 // Estadísticas
 const elRecentScore = document.getElementById('recent-score');
 const elGlobalScore = document.getElementById('global-score');
-const elRecentSpeed = document.getElementById('recent-speed');
-const elWeakTopic = document.getElementById('weak-topic');
+//const elRecentSpeed = document.getElementById('recent-speed');
+//const elWeakTopic = document.getElementById('weak-topic');
 const elFooterMessage = document.getElementById('footer-message');
 
 // Barras
@@ -51,6 +51,7 @@ onAuthStateChanged(auth, async (user) => {
 
         // Configurar botón continuar
         continueBtn.addEventListener('click', () => {
+            // Simplemente redirige, ya que el contador se reseteó al cargar la página
             window.location.href = `quiz.html?id=${courseId}`;
         });
 
@@ -71,33 +72,31 @@ async function cargarReporteMentor(courseId) {
             throw new Error("Datos incompletos recibidos del servidor.");
         }
 
-        // 1. Renderizar Textos IA
-        elAnalysis.innerHTML = data.mentor.analisis; // El texto ya viene formateado o limpio
+        // 1. Llenar Tarjetas de Texto
+        elAnalysis.textContent = data.mentor.analisis;
         elAdvice.textContent = data.mentor.consejo_tecnico || data.mentor.consejo;
         elMotivation.textContent = `"${data.mentor.motivacion}"`;
 
-        // 2. Renderizar Estadísticas
-        updateStats(data.statsReciente, data.statsGlobal);
-
-        // 3. 🔑 Lógica de Imagen: Adrian Feliz vs Triste
-        // Umbral: Si la precisión reciente es >= 60%, está feliz. Si no, triste.
-        const precisionReciente = parseFloat(data.statsReciente.precision) || 0;
+        // 2. Llenar Stats (Solo porcentajes ahora)
+        const recScore = Math.round(data.statsReciente.precision) || 0;
+        const globScore = Math.round(data.statsGlobal.precision) || 0;
         
-        if (precisionReciente >= 60) {
-            // Caso FELIZ
-            mentorAvatarImg.src = 'assets/images/AdrianKong_feliz.jpg'; // Asegúrate que sea .png o .jpg
+        elRecentScore.textContent = `${recScore}%`;
+        elGlobalScore.textContent = `${globScore}%`;
+        
+        // 3. Lógica Feliz/Triste
+        if (recScore >= 60) {
+            mentorAvatarImg.src = 'assets/images/AdrianKong_feliz.png';
             elFooterMessage.textContent = "¡Vas por buen camino!";
-            elFooterMessage.style.color = "#00ff88"; // Verde
+            elFooterMessage.style.color = "#ffd700"; 
         } else {
-            // Caso TRISTE / PREOCUPADO
-            mentorAvatarImg.src = 'assets/images/AdrianKong_triste.jpg';
-            elFooterMessage.textContent = "Podemos mejorar esto.";
-            elFooterMessage.style.color = "#ff6b6b"; // Rojo suave
+            mentorAvatarImg.src = 'assets/images/AdrianKong_triste.png';
+            elFooterMessage.textContent = "¡No te rindas, vamos a mejorar!";
+            elFooterMessage.style.color = "#ffd700"; 
         }
 
-        // 4. Mostrar contenido
         loadingOverlay.style.display = 'none';
-        contentContainer.style.display = 'flex'; // Usamos flex porque en CSS definimos display flex para column
+        contentContainer.style.display = 'block';
 
     } catch (error) {
         console.error("Error cargando mentor:", error);
@@ -108,7 +107,7 @@ async function cargarReporteMentor(courseId) {
         }, 3000);
     }
 }
-
+/*
 function updateStats(reciente, global) {
     // --- Sección Reciente ---
     elRecentScore.textContent = `${Math.round(reciente.precision)}%`;
@@ -123,7 +122,15 @@ function updateStats(reciente, global) {
     
     barGlobalAcc.style.width = `${global.precision}%`;
 }
-
+*/
+async function loadHeaderStreak(userId) {
+    try {
+        if (!headerStreakCount) return;
+        const snap = await getDoc(doc(db, "users", userId));
+        if (snap.exists()) headerStreakCount.textContent = snap.data().racha || 0;
+    } catch (e) { console.error(e); }
+}
+/*
 // Función auxiliar para el header (copiada de tu quiz.js para mantener consistencia)
 async function loadHeaderStreak(userId) {
     try {
@@ -137,4 +144,4 @@ async function loadHeaderStreak(userId) {
     } catch (error) {
         console.error("Error racha header:", error);
     }
-}
+}*/
