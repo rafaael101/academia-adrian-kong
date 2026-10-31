@@ -1,0 +1,25 @@
+{
+	"name": "reglas",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"engines": {
+		"node": "24"
+	},
+	"scripts": {
+		"build": "tsc --noEmit",
+		"lint": "eslint . && prettier --check \"*.ts\" eslint.config.mjs",
+		"formato": "prettier --write \"*.ts\" eslint.config.mjs",
+		"test": "firebase emulators:exec --only firestore \"vitest run --passWithNoTests\""
+	},
+	"devDependencies": {
+		"@firebase/rules-unit-testing": "6.0.0",
+		"eslint": "9.39.5",
+		"firebase": "13.2.0",
+		"firebase-tools": "15.34.2",
+		"prettier": "3.9.10",
+		"typescript": "6.0.3",
+		"typescript-eslint": "8.72.1",
+		"vitest": "5.1.0"
+	}
+}

@@ -1,0 +1,13 @@
+// @file firestore.rules
+// @description Niega todo acceso desde el navegador hasta que se escriban las reglas de cada colección.
+// @requerimientos RC-01, RC-02 | T-01
+rules_version = '2';
+
+service cloud.firestore {
+	match /databases/{database}/documents {
+		// RNF-02: Nadie lee ni escribe por defecto, para que ningún dato quede abierto antes de T-04.
+		match /{documento=**} {
+			allow read, write: if false;
+		}
+	}
+}
