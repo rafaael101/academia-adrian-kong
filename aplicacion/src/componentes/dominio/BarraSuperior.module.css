@@ -1,0 +1,67 @@
+.barra {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	height: calc(var(--alto-barra-superior) + var(--borde-grueso));
+	padding: 0 calc(var(--espacio-5) + var(--espacio-4));
+	border-bottom: var(--borde-grueso) solid var(--color-superficie-elevada);
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+	justify-self: start;
+}
+
+.platano {
+	height: 54px;
+}
+
+.marca {
+	display: flex;
+	flex-direction: column;
+	font-family: var(--fuente-titulos);
+	font-weight: 700;
+}
+
+.academia {
+	font-size: var(--texto-chico);
+}
+
+.nombre {
+	color: var(--color-acento);
+	font-size: calc(var(--texto-base) * 1.25);
+}
+
+/* El margen negativo deja la línea de la pestaña activa sobre el borde de la barra. */
+.pestanias {
+	display: flex;
+	align-self: stretch;
+	gap: var(--espacio-2);
+	margin-bottom: calc(var(--borde-grueso) * -1);
+}
+
+.pestania,
+.pestaniaActiva {
+	display: flex;
+	align-items: center;
+	padding: 0 calc(var(--espacio-4) + var(--espacio-1));
+	border-bottom: var(--alto-indicador-pestania) solid transparent;
+	font-size: var(--texto-grande);
+}
+
+.pestania {
+	color: var(--color-texto-terciario);
+}
+
+.pestaniaActiva {
+	border-bottom-color: var(--color-acento);
+	color: var(--color-texto);
+}
+
+.derecha {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}

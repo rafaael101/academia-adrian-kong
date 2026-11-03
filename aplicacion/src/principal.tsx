@@ -8,6 +8,9 @@ import { createRoot } from 'react-dom/client';
 
 import { Aplicacion } from './Aplicacion';
 
+import './estilos/variables.css';
+import './estilos/base.css';
+
 const contenedor = document.getElementById('raiz');
 if (contenedor === null) {
 	throw new Error('index.html no tiene el elemento raiz');

@@ -1,0 +1,4 @@
+.indicador {
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-chico);
+}

@@ -3,7 +3,8 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
-const PREFIJOS_BOOLEANOS = ['es', 'esta', 'tiene', 'puede', 'debe'];
+// 'esta' va antes de 'es': ESLint recorta el primer prefijo que coincide.
+const PREFIJOS_BOOLEANOS = ['esta', 'es', 'tiene', 'puede', 'debe'];
 
 const NOMBRES = [
 	{ selector: 'default', format: ['camelCase'] },
@@ -18,10 +19,11 @@ const NOMBRES = [
 ];
 
 // Los componentes y el contexto de React son los únicos nombres de función y variable en PascalCase.
+// Van antes de NOMBRES porque, entre dos reglas iguales, ESLint aplica la primera.
 const NOMBRES_COMPONENTES = [
-	...NOMBRES,
 	{ selector: 'function', format: ['camelCase', 'PascalCase'] },
 	{ selector: 'variable', modifiers: ['const'], format: ['camelCase', 'UPPER_CASE', 'PascalCase'] },
+	...NOMBRES,
 ];
 
 const SOLO_SERVICIOS_USA_FIREBASE = {

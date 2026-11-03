@@ -1,14 +1,59 @@
 /**
  * @file Aplicacion.tsx
- * @description Enrutador de la aplicación; todavía no tiene pantallas.
- * @requerimientos RC-01, RC-02 | T-01
+ * @description Enrutador de la aplicación: decide qué pantalla ve cada estado de la cuenta.
+ * @requerimientos RF-01, RF-02, RI-06 | HU-01
  */
-import { BrowserRouter, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+
+import { RUTAS } from './constantes/rutas';
+import { ProveedorSesion } from './contextos/ContextoSesion';
+import { useSesion } from './hooks/useSesion';
+import { PaginaCreaTuPerfil } from './paginas/crea-tu-perfil/PaginaCreaTuPerfil';
+import { PaginaInicio } from './paginas/inicio/PaginaInicio';
+import { PaginaIniciarSesion } from './paginas/iniciar-sesion/PaginaIniciarSesion';
 
 export function Aplicacion() {
 	return (
 		<BrowserRouter>
-			<Routes></Routes>
+			<ProveedorSesion>
+				<RutasPorEstado />
+			</ProveedorSesion>
 		</BrowserRouter>
+	);
+}
+
+// Una ruta que no existe o no corresponde al estado lleva a la pantalla de llegada, sin pantalla 404.
+// Navigate usa replace para que "Atrás" no regrese a la ruta rechazada.
+function RutasPorEstado() {
+	const { estado } = useSesion();
+
+	// Estos dos estados no cambian la dirección, para poder respetarla al terminar la verificación.
+	if (estado === 'verificando' || estado === 'no_verificada') {
+		return <PaginaIniciarSesion />;
+	}
+
+	if (estado === 'estudiante_sin_perfil') {
+		return (
+			<Routes>
+				<Route path={RUTAS.creaTuPerfil} element={<PaginaCreaTuPerfil />} />
+				<Route path="*" element={<Navigate to={RUTAS.creaTuPerfil} replace />} />
+			</Routes>
+		);
+	}
+
+	if (estado === 'estudiante_con_perfil') {
+		return (
+			<Routes>
+				<Route path={RUTAS.inicio} element={<PaginaInicio />} />
+				<Route path="*" element={<Navigate to={RUTAS.inicio} replace />} />
+			</Routes>
+		);
+	}
+
+	return (
+		<Routes>
+			<Route path={RUTAS.iniciarSesion} element={<PaginaIniciarSesion />} />
+			<Route path="*" element={<Navigate to={RUTAS.iniciarSesion} replace />} />
+		</Routes>
 	);
 }

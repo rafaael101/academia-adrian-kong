@@ -1,1 +1,1 @@
-export {};
+export { verificarCuenta } from './cuenta/verificarCuenta';
