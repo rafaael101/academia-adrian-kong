@@ -1,7 +1,7 @@
 /**
  * @file cuenta.ts
  * @description Inicia y cierra la sesión con Google y llama a la verificación de la cuenta en el Servidor.
- * @requerimientos RF-01, RF-02, RF-03 | HU-01
+ * @requerimientos RF-01, RF-02, RF-03, RF-48 | HU-01, HU-02
  */
 import { FirebaseError } from 'firebase/app';
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';

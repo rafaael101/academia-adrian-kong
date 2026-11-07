@@ -1,7 +1,7 @@
 /**
  * @file verificarCuenta.ts
  * @description Verifica el dominio y la sesión, asigna el rol y responde a dónde debe llegar la cuenta.
- * @requerimientos RF-01, RF-02, RNF-10 | HU-01
+ * @requerimientos RF-01, RF-02, RF-48, RNF-10 | HU-01, HU-02
  */
 import { getAuth } from 'firebase-admin/auth';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
@@ -11,6 +11,7 @@ import { HttpsError, onCall } from 'firebase-functions/https';
 import { baseDatos } from '../comun/firestore';
 import { MENSAJES } from '../constantes/mensajes';
 import { REGION_FUNCIONES } from '../constantes/region';
+import { calcularRol } from '../reglas-negocio/calcularRol';
 import { esCorreoInstitucional } from '../reglas-negocio/esCorreoInstitucional';
 import { estaSesionExpirada } from '../reglas-negocio/estaSesionExpirada';
 
@@ -52,8 +53,9 @@ async function revisarCuenta(uid: string, token: DecodedIdToken, correo: string)
 		return { sesionExpirada: true, rol: null, tienePerfil: false };
 	}
 
-	// TODO(AAK-47): Consultar la lista de docentes autorizados para decidir el rol.
-	const rol: Rol = 'estudiante';
+	// RF-48: la lista se consulta en cada verificación, para que un cambio en ella se aplique al abrir la app.
+	const docenteAutorizado = await baseDatos.doc(`docentesAutorizados/${correo}`).get();
+	const rol = calcularRol(docenteAutorizado.exists);
 
 	// El custom claim es lo que leen las reglas de seguridad; solo el Servidor lo puede escribir.
 	if (token.rol !== rol) {
@@ -61,6 +63,11 @@ async function revisarCuenta(uid: string, token: DecodedIdToken, correo: string)
 	}
 
 	await guardarUsuario(uid, token, correo, rol);
+
+	// El perfil es solo del estudiante: el docente no lo crea ni se le pide.
+	if (rol === 'docente') {
+		return { sesionExpirada: false, rol, tienePerfil: false };
+	}
 
 	const perfil = await baseDatos.doc(`perfiles/${uid}`).get();
 	return { sesionExpirada: false, rol, tienePerfil: perfil.exists };
