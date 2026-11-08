@@ -1,0 +1,29 @@
+.burbuja {
+	position: relative;
+	padding: calc(var(--espacio-4) + var(--espacio-1));
+	background-color: var(--color-texto);
+	color: var(--color-sobre-acento);
+}
+
+.titulo {
+	margin-bottom: var(--espacio-2);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-grande);
+	font-weight: 700;
+}
+
+.texto {
+	font-size: var(--texto-chico);
+	line-height: 1.4;
+}
+
+/* Triángulo que sale de la burbuja hacia la mascota. Posición y tamaño medidos en el diseño. */
+.punta {
+	position: absolute;
+	top: 100%;
+	left: 235px;
+	width: 57px;
+	height: 37px;
+	background-color: var(--color-texto);
+	clip-path: polygon(0 0, 100% 0, 36% 100%);
+}

@@ -1,5 +1,6 @@
-import { assertFails, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { afterAll, beforeAll, describe, it } from 'vitest';
+import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import { serverTimestamp } from 'firebase/firestore';
+import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 import type { RulesTestContext, RulesTestEnvironment } from '@firebase/rules-unit-testing';
 
@@ -43,5 +44,139 @@ describe('condición base de acceso', () => {
 	it('rechaza un correo sin arroba aunque traiga el claim rol', async () => {
 		const contexto = entorno.authenticatedContext('cuenta-prueba', { email: 'uabc.edu.mx', rol: 'estudiante' });
 		await comprobarRechazo(contexto);
+	});
+});
+
+const UID_ESTUDIANTE = 'estudiante-prueba';
+const TOKEN_ESTUDIANTE = { email: 'ana.perez@uabc.edu.mx', rol: 'estudiante' };
+
+function crearPerfilValido(): Record<string, unknown> {
+	return { semestre: 5, areasInteres: ['calidad-pruebas'], creadoEn: serverTimestamp() };
+}
+
+// Intenta crear el perfil del estudiante de prueba, con su propia sesión.
+async function guardarPerfil(perfil: Record<string, unknown>): Promise<void> {
+	const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+	await contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(perfil);
+}
+
+describe('creación del perfil', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+	});
+
+	it('permite al estudiante crear su propio perfil válido', async () => {
+		await assertSucceeds(guardarPerfil(crearPerfilValido()));
+	});
+
+	it('permite un perfil sin áreas', async () => {
+		await assertSucceeds(guardarPerfil({ ...crearPerfilValido(), areasInteres: [] }));
+	});
+
+	it('permite un perfil con 3 áreas', async () => {
+		const areasInteres = ['calidad-pruebas', 'diseno-interfaces-ux', 'algoritmos-datos-ia'];
+		await assertSucceeds(guardarPerfil({ ...crearPerfilValido(), areasInteres }));
+	});
+
+	it('rechaza crear el perfil de otro uid', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc('perfiles/otro-estudiante').set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil como docente', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			email: 'docente.uno@uabc.edu.mx',
+			rol: 'docente',
+		});
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil sin sesión', async () => {
+		const contexto = entorno.unauthenticatedContext();
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil con un correo de otro dominio', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			email: 'ana.perez@gmail.com',
+			rol: 'estudiante',
+		});
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil sin el claim rol', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, { email: 'ana.perez@uabc.edu.mx' });
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza el semestre 2', async () => {
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), semestre: 2 }));
+	});
+
+	it('rechaza el semestre 9', async () => {
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), semestre: 9 }));
+	});
+
+	it('rechaza el semestre escrito como texto', async () => {
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), semestre: '5' }));
+	});
+
+	it('rechaza 4 áreas', async () => {
+		const areasInteres = [
+			'calidad-pruebas',
+			'diseno-interfaces-ux',
+			'algoritmos-datos-ia',
+			'fundamentos-programacion',
+		];
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), areasInteres }));
+	});
+
+	it('rechaza un área que no está en la lista', async () => {
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), areasInteres: ['videojuegos'] }));
+	});
+
+	it('rechaza un área repetida', async () => {
+		const areasInteres = ['calidad-pruebas', 'calidad-pruebas'];
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), areasInteres }));
+	});
+
+	it('rechaza un campo de más', async () => {
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), alias: 'Estudiante 1234' }));
+	});
+
+	it('rechaza un campo de menos', async () => {
+		await assertFails(guardarPerfil({ semestre: 5, creadoEn: serverTimestamp() }));
+	});
+
+	it('rechaza creadoEn con una hora que no es la del servidor', async () => {
+		const horaInventada = new Date('2026-01-01T00:00:00Z');
+		await assertFails(guardarPerfil({ ...crearPerfilValido(), creadoEn: horaInventada }));
+	});
+
+	it('rechaza volver a escribir un perfil que ya existe', async () => {
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set({ semestre: 5 });
+		});
+		await assertFails(guardarPerfil(crearPerfilValido()));
+	});
+
+	it('rechaza borrar el perfil', async () => {
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set({ semestre: 5 });
+		});
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).delete());
+	});
+
+	it('rechaza leer el perfil propio', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza leer y escribir los alias', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const alias = contexto.firestore().doc('aliases/1234');
+		await assertFails(alias.get());
+		await assertFails(alias.set({ uid: UID_ESTUDIANTE }));
 	});
 });

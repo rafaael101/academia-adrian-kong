@@ -1,7 +1,7 @@
 /**
  * @file ContextoSesion.tsx
  * @description Guarda el estado de la cuenta y lo comparte con todas las pantallas.
- * @requerimientos RF-01, RF-02, RF-03, RF-48, RNF-10 | HU-01, HU-02
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-48, RNF-10 | HU-01, HU-02, HU-03
  */
 import { createContext, useEffect, useState } from 'react';
 
@@ -23,6 +23,7 @@ export interface ValorSesion {
 	usuario: UsuarioSesion | null;
 	entrarConGoogle: () => Promise<void>;
 	reintentar: () => Promise<void>;
+	confirmarPerfil: () => Promise<void>;
 	cerrarSesion: () => Promise<void>;
 }
 
@@ -73,7 +74,13 @@ export function ProveedorSesion({ children }: PropsProveedorSesion) {
 		setEstado(await obtenerEstadoVerificado());
 	}
 
-	const valor = { estado, usuario, entrarConGoogle, reintentar, cerrarSesion };
+	// Después de guardar el perfil se verifica otra vez, sin pasar por el estado 'verificando': ese estado
+	// mostraría la pantalla de inicio de sesión por un momento.
+	async function confirmarPerfil() {
+		setEstado(await obtenerEstadoVerificado());
+	}
+
+	const valor = { estado, usuario, entrarConGoogle, reintentar, confirmarPerfil, cerrarSesion };
 	return <ContextoSesion.Provider value={valor}>{children}</ContextoSesion.Provider>;
 }
 
