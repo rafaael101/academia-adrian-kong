@@ -1,0 +1,7 @@
+.error {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--espacio-4);
+	padding: var(--espacio-6) var(--margen-pagina);
+}

@@ -1,0 +1,23 @@
+.pagina {
+	padding: var(--espacio-5) var(--margen-pagina) var(--espacio-6);
+}
+
+.titulo {
+	margin-top: var(--espacio-3);
+	margin-bottom: var(--espacio-1);
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-titulo-pagina) * 1.2);
+	font-weight: 700;
+}
+
+.subtitulo {
+	margin-bottom: var(--espacio-5);
+	color: var(--color-texto-secundario);
+}
+
+.filas {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+	margin-top: var(--espacio-4);
+}

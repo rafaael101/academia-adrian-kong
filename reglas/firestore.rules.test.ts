@@ -49,6 +49,7 @@ describe('condición base de acceso', () => {
 
 const UID_ESTUDIANTE = 'estudiante-prueba';
 const TOKEN_ESTUDIANTE = { email: 'ana.perez@uabc.edu.mx', rol: 'estudiante' };
+const TOKEN_DOCENTE = { email: 'docente.uno@uabc.edu.mx', rol: 'docente' };
 
 function crearPerfilValido(): Record<string, unknown> {
 	return { semestre: 5, areasInteres: ['calidad-pruebas'], creadoEn: serverTimestamp() };
@@ -168,15 +169,113 @@ describe('creación del perfil', () => {
 		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).delete());
 	});
 
-	it('rechaza leer el perfil propio', async () => {
-		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
-		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).get());
-	});
-
 	it('rechaza leer y escribir los alias', async () => {
 		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
 		const alias = contexto.firestore().doc('aliases/1234');
 		await assertFails(alias.get());
 		await assertFails(alias.set({ uid: UID_ESTUDIANTE }));
+	});
+});
+
+describe('lectura del perfil', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set({ semestre: 5 });
+		});
+	});
+
+	it('permite al estudiante leer su propio perfil', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza leer el perfil de otro estudiante', async () => {
+		const contexto = entorno.authenticatedContext('otro-estudiante', TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza leer todos los perfiles', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().collection('perfiles').get());
+	});
+
+	it('rechaza que un docente lea un perfil', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_DOCENTE);
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).get());
+	});
+});
+
+async function comprobarLecturaCatalogo(contexto: RulesTestContext): Promise<void> {
+	await assertSucceeds(contexto.firestore().doc('materias/bases-datos').get());
+	await assertSucceeds(contexto.firestore().collection('materias').get());
+	await assertSucceeds(contexto.firestore().doc('temas/bases-datos-u1-t1').get());
+	await assertSucceeds(contexto.firestore().collection('temas').where('materiaId', '==', 'bases-datos').get());
+}
+
+async function comprobarRechazoCatalogo(contexto: RulesTestContext): Promise<void> {
+	await assertFails(contexto.firestore().doc('materias/bases-datos').get());
+	await assertFails(contexto.firestore().collection('materias').get());
+	await assertFails(contexto.firestore().doc('temas/bases-datos-u1-t1').get());
+	await assertFails(contexto.firestore().collection('temas').get());
+}
+
+async function comprobarRechazoEscritura(contexto: RulesTestContext): Promise<void> {
+	for (const ruta of ['materias/bases-datos', 'temas/bases-datos-u1-t1']) {
+		await assertFails(contexto.firestore().doc(ruta).update({ nombre: 'Otro nombre' }));
+		await assertFails(contexto.firestore().doc(ruta).delete());
+	}
+	await assertFails(contexto.firestore().doc('materias/nueva').set({ nombre: 'Nueva' }));
+	await assertFails(contexto.firestore().doc('temas/nuevo').set({ nombre: 'Nuevo' }));
+}
+
+describe('catálogo', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc('materias/bases-datos').set({ nombre: 'Bases de Datos' });
+			await contexto.firestore().doc('temas/bases-datos-u1-t1').set({ materiaId: 'bases-datos' });
+			await contexto.firestore().doc('temasPua/bases-datos-u1-t1').set({ textoPua: '1.1 Conceptos' });
+		});
+	});
+
+	it('permite leer materias y temas a un estudiante', async () => {
+		await comprobarLecturaCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE));
+	});
+
+	it('permite leer materias y temas a un docente', async () => {
+		await comprobarLecturaCatalogo(entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE));
+	});
+
+	it('rechaza leer el catálogo sin sesión', async () => {
+		await comprobarRechazoCatalogo(entorno.unauthenticatedContext());
+	});
+
+	it('rechaza leer el catálogo con un correo de otro dominio', async () => {
+		const token = { email: 'ana.perez@gmail.com', rol: 'estudiante' };
+		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza leer el catálogo sin el claim rol', async () => {
+		const token = { email: 'ana.perez@uabc.edu.mx' };
+		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza que un estudiante escriba en materias o temas', async () => {
+		await comprobarRechazoEscritura(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE));
+	});
+
+	it('rechaza que un docente escriba en materias o temas', async () => {
+		await comprobarRechazoEscritura(entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE));
+	});
+
+	it('rechaza leer el texto de la PUA a un estudiante', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc('temasPua/bases-datos-u1-t1').get());
+	});
+
+	it('rechaza leer el texto de la PUA a un docente', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+		await assertFails(contexto.firestore().doc('temasPua/bases-datos-u1-t1').get());
 	});
 });

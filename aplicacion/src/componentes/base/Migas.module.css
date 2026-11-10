@@ -1,0 +1,11 @@
+.migas {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--espacio-2);
+	color: var(--color-texto-secundario);
+}
+
+.flecha {
+	width: 20px;
+	height: 20px;
+}

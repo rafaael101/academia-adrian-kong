@@ -28,6 +28,17 @@
 	--color-error: #ff8a3d;
 	--color-error-claro: #ffb37a;
 
+	/* Áreas: un solo color por área en todo el sistema. */
+	--color-area-fundamentos-programacion: #ffd02e;
+	--color-area-desarrollo-aplicaciones-backend: #ff8a3d;
+	--color-area-diseno-interfaces-ux: #f472b6;
+	--color-area-algoritmos-datos-ia: #a78bfa;
+	--color-area-nube-tecnologias-emergentes: #3d8bff;
+	--color-area-infraestructura-redes-seguridad: #94a3b8;
+	--color-area-analisis-diseno-software: #2fa65a;
+	--color-area-calidad-pruebas: #c5e86c;
+	--color-area-gestion-innovacion-investigacion: #d9a87a;
+
 	/* Tipografía: cada familia tiene un solo peso. */
 	--fuente-titulos: 'Chakra Petch', sans-serif;
 	--fuente-texto: 'Barlow', sans-serif;
