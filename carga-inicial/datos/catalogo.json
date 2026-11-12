@@ -1727,27 +1727,27 @@
 					"temas": [
 						{
 							"id": "administracion-sistemas-operativos-u2-t1",
-							"nombre": ". Conceptos y estados de un proceso",
+							"nombre": "Conceptos y estados de un proceso",
 							"orden": 1,
-							"textoPua": "2.1 . Conceptos y estados de un proceso"
+							"textoPua": "2.1 Conceptos y estados de un proceso"
 						},
 						{
 							"id": "administracion-sistemas-operativos-u2-t2",
-							"nombre": ". Procesos e hilos",
+							"nombre": "Procesos e hilos",
 							"orden": 2,
-							"textoPua": "2.2 . Procesos e hilos"
+							"textoPua": "2.2 Procesos e hilos"
 						},
 						{
 							"id": "administracion-sistemas-operativos-u2-t3",
-							"nombre": ". Concurrencia",
+							"nombre": "Concurrencia",
 							"orden": 3,
-							"textoPua": "2.3 . Concurrencia"
+							"textoPua": "2.3 Concurrencia"
 						},
 						{
 							"id": "administracion-sistemas-operativos-u2-t4",
-							"nombre": ". Planificación de procesos e hilos",
+							"nombre": "Planificación de procesos e hilos",
 							"orden": 4,
-							"textoPua": "2.4 . Planificación de procesos e hilos"
+							"textoPua": "2.4 Planificación de procesos e hilos"
 						}
 					]
 				},

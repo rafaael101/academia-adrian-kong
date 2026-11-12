@@ -1,0 +1,43 @@
+/* Columnas medidas en el diseño, a 1440 × 900. */
+.contenido {
+	display: grid;
+	grid-template-columns: minmax(0, 800px) minmax(0, 1fr);
+	gap: calc(var(--espacio-6) + var(--espacio-4));
+	min-height: calc(100vh - var(--alto-barra-superior) - var(--borde-grueso));
+	padding: var(--espacio-6) calc(var(--espacio-5) + var(--espacio-4));
+}
+
+.pregunta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-5);
+}
+
+.enunciado {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: pre-wrap;
+}
+
+.instruccion {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.lateral {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--espacio-5);
+	padding-top: var(--margen-pagina);
+}
+
+.enviar {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: var(--espacio-4);
+	padding-bottom: var(--margen-pagina);
+}

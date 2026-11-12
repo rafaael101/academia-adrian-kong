@@ -1,9 +1,9 @@
 /**
  * @file Aplicacion.tsx
  * @description Enrutador de la aplicación: decide qué pantalla ve cada estado de la cuenta.
- * @requerimientos RF-01, RF-02, RF-05, RF-06, RI-06 | HU-01, HU-02, HU-05, HU-06
+ * @requerimientos RF-01, RF-02, RF-05, RF-06, RI-06 | HU-01, HU-02, HU-05, HU-06, HU-08
  */
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { createBrowserRouter, Navigate, Route, RouterProvider, Routes } from 'react-router';
 
 import { RUTAS } from './constantes/rutas';
 import { ProveedorSesion } from './contextos/ContextoSesion';
@@ -16,14 +16,21 @@ import { PaginaMaterias } from './paginas/materias/PaginaMaterias';
 import { PaginaMisMaterias } from './paginas/mis-materias/PaginaMisMaterias';
 import { PaginaPractica } from './paginas/practica/PaginaPractica';
 
-export function Aplicacion() {
-	return (
-		<BrowserRouter>
+// Este tipo de enrutador permite detener "Atrás" en la pantalla del reto. Su única ruta cubre todas las direcciones;
+// RutasPorEstado decide la pantalla.
+const ENRUTADOR = createBrowserRouter([
+	{
+		path: '*',
+		element: (
 			<ProveedorSesion>
 				<RutasPorEstado />
 			</ProveedorSesion>
-		</BrowserRouter>
-	);
+		),
+	},
+]);
+
+export function Aplicacion() {
+	return <RouterProvider router={ENRUTADOR} />;
 }
 
 // Una ruta que no existe o no corresponde al estado lleva a la pantalla de llegada, sin pantalla 404.

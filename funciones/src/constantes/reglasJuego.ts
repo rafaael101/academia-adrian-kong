@@ -1,8 +1,9 @@
 /**
  * @file reglasJuego.ts
  * @description Constantes de las reglas del sistema que usa el Servidor.
- * @requerimientos RF-01, RF-15, RF-31 | HU-01, HU-03
+ * @requerimientos RF-01, RF-07, RF-13, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-15
  */
+import type { Dificultad } from '../tipos/reto';
 
 // Debe coincidir con aplicacion/src/constantes/reglasJuego.ts.
 export const DOMINIO_INSTITUCIONAL = '@uabc.edu.mx';
@@ -15,3 +16,14 @@ export const MAXIMO_SORTEOS_ALIAS = 10;
 
 // RF-15: Todo estudiante empieza en el nivel 1.
 export const NIVEL_INICIAL = 1;
+
+// RF-07: La dificultad de un tema se ajusta al completar cada bloque.
+export const RETOS_POR_BLOQUE = 5;
+export const DIFICULTAD_INICIAL: Dificultad = 'media';
+export const ACIERTOS_PARA_SUBIR = 4;
+export const ACIERTOS_PARA_BAJAR = 2;
+
+// RF-13, RF-22: Límites de un reto publicado.
+export const TIEMPO_MAXIMO_RETO_SEG = 300;
+export const MAX_PALABRAS_ARGUMENTACION = 120;
+export const OPCIONES_POR_RETO = 4;

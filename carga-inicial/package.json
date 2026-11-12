@@ -8,6 +8,7 @@
 	"scripts": {
 		"build": "tsc --noEmit",
 		"cargar": "tsx src/cargarDatos.ts",
+		"cargar:ejemplos": "tsx src/cargarEjemplos.ts",
 		"lint": "eslint . && prettier --check src eslint.config.mjs",
 		"formato": "prettier --write src eslint.config.mjs"
 	},
