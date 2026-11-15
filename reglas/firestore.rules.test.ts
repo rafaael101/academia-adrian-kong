@@ -279,3 +279,132 @@ describe('catálogo', () => {
 		await assertFails(contexto.firestore().doc('temasPua/bases-datos-u1-t1').get());
 	});
 });
+
+function crearPracticaValida(): Record<string, unknown> {
+	return {
+		materiaId: 'bases-datos',
+		temaIds: ['bases-datos-u1-t1', 'bases-datos-u1-t2'],
+		modalidad: 'practica',
+		modo: 'normal',
+		actualizadoEn: serverTimestamp(),
+	};
+}
+
+// Intenta guardar la última práctica del estudiante de prueba, con su propia sesión.
+async function guardarPractica(practica: Record<string, unknown>): Promise<void> {
+	const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+	await contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`).set(practica);
+}
+
+async function comprobarRechazoPractica(contexto: RulesTestContext): Promise<void> {
+	const documento = contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`);
+	await assertFails(documento.get());
+	await assertFails(documento.set(crearPracticaValida()));
+	await assertFails(documento.delete());
+}
+
+describe('última práctica', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc('materias/bases-datos').set({ nombre: 'Bases de Datos' });
+		});
+	});
+
+	it('permite al estudiante crear su última práctica válida', async () => {
+		await assertSucceeds(guardarPractica(crearPracticaValida()));
+	});
+
+	it('permite al estudiante sobrescribir su última práctica', async () => {
+		await assertSucceeds(guardarPractica(crearPracticaValida()));
+		await assertSucceeds(guardarPractica({ ...crearPracticaValida(), modalidad: 'teoria', modo: 'entrenamiento' }));
+	});
+
+	it('permite al estudiante leer su última práctica', async () => {
+		await assertSucceeds(guardarPractica(crearPracticaValida()));
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('permite al estudiante leer su última práctica aunque todavía no exista', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza leer y escribir la de otro estudiante', async () => {
+		await comprobarRechazoPractica(entorno.authenticatedContext('otro-estudiante', TOKEN_ESTUDIANTE));
+	});
+
+	it('rechaza a un docente', async () => {
+		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_DOCENTE));
+	});
+
+	it('rechaza el acceso sin sesión', async () => {
+		await comprobarRechazoPractica(entorno.unauthenticatedContext());
+	});
+
+	it('rechaza un correo de otro dominio', async () => {
+		const token = { email: 'ana.perez@gmail.com', rol: 'estudiante' };
+		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza una sesión sin el claim rol', async () => {
+		const token = { email: 'ana.perez@uabc.edu.mx' };
+		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza leer todas las últimas prácticas', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().collection('ultimasPracticas').get());
+	});
+
+	it('rechaza una lista de temas vacía', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), temaIds: [] }));
+	});
+
+	it('rechaza los temas escritos como texto', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), temaIds: 'bases-datos-u1-t1' }));
+	});
+
+	it('rechaza una modalidad que no existe', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), modalidad: 'examen' }));
+	});
+
+	it('rechaza un modo que no existe', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), modo: 'competencia' }));
+	});
+
+	it('rechaza una materia que no existe', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), materiaId: 'no-existe' }));
+	});
+
+	it('rechaza una materia que no es texto', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), materiaId: 5 }));
+	});
+
+	it('rechaza un campo de más', async () => {
+		await assertFails(guardarPractica({ ...crearPracticaValida(), puntos: 100 }));
+	});
+
+	it('rechaza un campo de menos', async () => {
+		const practica = crearPracticaValida();
+		delete practica.modo;
+		await assertFails(guardarPractica(practica));
+	});
+
+	it('rechaza actualizadoEn con una hora que no es la de la petición', async () => {
+		const horaInventada = new Date('2026-01-01T00:00:00Z');
+		await assertFails(guardarPractica({ ...crearPracticaValida(), actualizadoEn: horaInventada }));
+	});
+
+	it('rechaza sobrescribirla con datos no válidos', async () => {
+		await assertSucceeds(guardarPractica(crearPracticaValida()));
+		await assertFails(guardarPractica({ ...crearPracticaValida(), temaIds: [] }));
+	});
+
+	it('rechaza borrarla', async () => {
+		await assertSucceeds(guardarPractica(crearPracticaValida()));
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`).delete());
+	});
+});

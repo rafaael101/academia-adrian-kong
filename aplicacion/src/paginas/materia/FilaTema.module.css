@@ -1,22 +1,27 @@
 /* Tamaños medidos en el diseño, a 1440 × 900. */
-.fila,
-.filaDeshabilitada {
+.fila {
 	height: 49px;
 	border-bottom: var(--borde-fino) solid var(--color-borde);
 	color: var(--color-texto-suave);
 }
 
-.filaDeshabilitada {
+.deshabilitada {
 	color: var(--color-texto-deshabilitado);
 }
 
-.fila td,
-.filaDeshabilitada td {
+.elegida {
+	background-color: var(--color-superficie-elevada);
+}
+
+.fila td {
 	padding: var(--espacio-2) 0;
 }
 
-.fila .nombre,
-.filaDeshabilitada .nombre {
+.fila .casilla {
+	padding-left: calc(var(--espacio-4) + var(--espacio-1));
+}
+
+.fila .nombre {
 	padding-right: var(--espacio-4);
 }
 
@@ -25,7 +30,6 @@
 	text-align: right;
 }
 
-.fila .retos,
-.filaDeshabilitada .retos {
+.fila .retos {
 	padding-right: calc(var(--espacio-4) + var(--espacio-1));
 }

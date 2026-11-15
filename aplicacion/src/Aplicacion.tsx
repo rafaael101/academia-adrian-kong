@@ -1,7 +1,7 @@
 /**
  * @file Aplicacion.tsx
  * @description Enrutador de la aplicación: decide qué pantalla ve cada estado de la cuenta.
- * @requerimientos RF-01, RF-02, RF-05, RI-06 | HU-01, HU-02, HU-05
+ * @requerimientos RF-01, RF-02, RF-05, RF-06, RI-06 | HU-01, HU-02, HU-05, HU-06
  */
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
@@ -14,6 +14,7 @@ import { PaginaIniciarSesion } from './paginas/iniciar-sesion/PaginaIniciarSesio
 import { PaginaMateria } from './paginas/materia/PaginaMateria';
 import { PaginaMaterias } from './paginas/materias/PaginaMaterias';
 import { PaginaMisMaterias } from './paginas/mis-materias/PaginaMisMaterias';
+import { PaginaPractica } from './paginas/practica/PaginaPractica';
 
 export function Aplicacion() {
 	return (
@@ -50,6 +51,7 @@ function RutasPorEstado() {
 				<Route path={RUTAS.inicio} element={<PaginaInicio />} />
 				<Route path={RUTAS.materias} element={<PaginaMaterias />} />
 				<Route path={RUTAS.materia} element={<PaginaMateria />} />
+				<Route path={RUTAS.practica} element={<PaginaPractica />} />
 				<Route path="*" element={<Navigate to={RUTAS.inicio} replace />} />
 			</Routes>
 		);
