@@ -37,7 +37,7 @@ export interface Reto extends RetoPublico {
 	concepto: string;
 }
 
-export interface Entrega {
+export interface DatosEntrega {
 	uid: string;
 	retoId: string;
 	temaId: string;
@@ -49,6 +49,10 @@ export interface Entrega {
 	horaEntrega: Timestamp;
 	venceEn: Timestamp | null;
 	intentoRegistrado: boolean;
+}
+
+export interface Entrega extends DatosEntrega {
+	id: string;
 }
 
 // El navegador no envía la configuración: el Servidor la lee de la última práctica.

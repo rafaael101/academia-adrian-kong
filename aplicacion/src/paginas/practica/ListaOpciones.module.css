@@ -7,8 +7,7 @@
 	list-style: none;
 }
 
-.opcion,
-.opcionElegida {
+.opcion {
 	display: flex;
 	align-items: center;
 	gap: var(--espacio-4);
@@ -22,9 +21,27 @@
 	cursor: pointer;
 }
 
-.opcionElegida {
+.opcion:disabled {
+	cursor: default;
+}
+
+.elegida {
 	background-color: var(--color-acento);
 	color: var(--color-sobre-acento);
+}
+
+.correcta {
+	background-color: var(--color-correcto);
+	color: var(--color-sobre-correcto);
+}
+
+.incorrecta {
+	background-color: var(--color-info);
+	color: var(--color-sobre-acento);
+}
+
+.atenuada {
+	color: var(--color-texto-deshabilitado);
 }
 
 .letra {
@@ -38,7 +55,9 @@
 	font-weight: 700;
 }
 
-.opcionElegida .letra {
+.elegida .letra,
+.correcta .letra,
+.incorrecta .letra {
 	background-color: var(--color-sobre-acento);
 	color: var(--color-texto);
 }
@@ -52,4 +71,13 @@
 	font-variant-ligatures: none;
 	font-size: var(--texto-chico);
 	white-space: pre-wrap;
+}
+
+.marca {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--espacio-1);
+	margin-left: auto;
+	font-size: var(--texto-chico);
 }

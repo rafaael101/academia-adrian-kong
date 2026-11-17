@@ -1,7 +1,7 @@
 /**
  * @file PaginaPractica.tsx
  * @description Pantalla del reto. Sin una práctica configurada, lleva a Inicio.
- * @requerimientos RF-06, RF-08 | HU-06, HU-08
+ * @requerimientos RF-06, RF-08, RF-10 | HU-06, HU-08, HU-09
  */
 import { Navigate, useNavigate } from 'react-router';
 
@@ -22,11 +22,12 @@ const TEXTOS = TEXTOS_INTERFAZ.reto;
 
 export function PaginaPractica() {
 	const navegar = useNavigate();
-	const { estado, entrega, materiaId, numeroPedido, pedirSiguiente } = useReto();
+	const { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar } = useReto();
 
-	const tieneReto = estado === 'pregunta' && entrega !== null && entrega.reto !== null;
-	// En entrenamiento se sale sin confirmar.
-	const debeConfirmar = tieneReto && entrega.modo === 'normal';
+	const esPantallaReto = ['pregunta', 'enviando', 'error_envio', 'resultado'].includes(estado);
+	const tieneReto = esPantallaReto && entrega !== null && entrega.reto !== null;
+	// En entrenamiento y con el resultado en pantalla se sale sin confirmar.
+	const debeConfirmar = tieneReto && entrega.modo === 'normal' && estado !== 'resultado';
 	const { debePreguntar, seguir, salir } = useSalidaReto(debeConfirmar);
 
 	// Con replace, "Atrás" no regresa a la pantalla del reto.
@@ -34,7 +35,7 @@ export function PaginaPractica() {
 		return <Navigate to={RUTAS.inicio} replace />;
 	}
 
-	function manejarElegirTemas() {
+	function irMateria() {
 		navegar(`${RUTAS.materias}/${materiaId}`);
 	}
 
@@ -50,8 +51,18 @@ export function PaginaPractica() {
 				{estado === 'error' && (
 					<ErrorCarga texto={TEXTOS_INTERFAZ.errorCarga.reto} alReintentar={pedirSiguiente} />
 				)}
-				{estado === 'vacio' && <AvisoSinRetos alElegirTemas={manejarElegirTemas} />}
-				{tieneReto && entrega.reto !== null && <ContenidoReto key={numeroPedido} reto={entrega.reto} />}
+				{estado === 'vacio' && <AvisoSinRetos alElegirTemas={irMateria} />}
+				{tieneReto && entrega.reto !== null && (
+					<ContenidoReto
+						key={numeroPedido}
+						reto={entrega.reto}
+						estado={estado}
+						respuesta={respuesta}
+						alEnviar={enviar}
+						alTerminar={irMateria}
+						alSiguiente={pedirSiguiente}
+					/>
+				)}
 			</main>
 			{debePreguntar && (
 				<Dialogo

@@ -446,6 +446,12 @@ describe('retos y entregas', () => {
 		await assertFails(contexto.firestore().doc(`${rutaUsuario}/intentos/intento`).set({ resultado: 'error' }));
 	});
 
+	it('rechaza que un estudiante registre un acierto inventado en sus intentos', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const intento = { retoId: 'reto-prueba', modo: 'normal', resultado: 'acierto', akPoints: 30 };
+		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/intentos/entrega-prueba`).set(intento));
+	});
+
 	it('rechaza que un estudiante escriba los retos disponibles de un tema', async () => {
 		await entorno.withSecurityRulesDisabled(async (contexto) => {
 			const tema = { nombre: 'Tema', retosDisponibles: { teoria: 0, practica: 0 } };

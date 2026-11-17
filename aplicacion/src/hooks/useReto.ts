@@ -1,29 +1,31 @@
 /**
  * @file useReto.ts
- * @description Pide los retos de la práctica, uno por uno, y guarda el estado de la pantalla del reto.
- * @requerimientos RF-08 | HU-08
+ * @description Pide los retos de la práctica, uno por uno, envía sus respuestas y guarda el estado de la pantalla.
+ * @requerimientos RF-08, RF-09, RF-10, RF-50 | HU-08, HU-09
  */
 import { useEffect, useState } from 'react';
 
 import { obtenerUltimaPractica } from '../servicios/practica';
-import { esErrorSinPractica, pedirSiguienteReto } from '../servicios/retos';
+import { enviarRespuesta, esErrorSinPractica, pedirSiguienteReto } from '../servicios/retos';
 
-import type { RespuestaPedirSiguienteReto } from '../tipos/retos';
-
-type EstadoPractica = 'cargando' | 'error' | 'vacio' | 'sin_practica' | 'pregunta';
+import type { EstadoPractica, RespuestaEnviarRespuesta, RespuestaPedirSiguienteReto } from '../tipos/retos';
 
 interface PracticaReto {
 	estado: EstadoPractica;
 	entrega: RespuestaPedirSiguienteReto | null;
+	// null mientras no hay resultado.
+	respuesta: RespuestaEnviarRespuesta | null;
 	materiaId: string;
 	// Cambia con cada petición: sirve para que la pantalla empiece de nuevo con cada reto.
 	numeroPedido: number;
 	pedirSiguiente: () => void;
+	enviar: (opcionElegida: number | null) => Promise<void>;
 }
 
 export function useReto(): PracticaReto {
 	const [estado, setEstado] = useState<EstadoPractica>('cargando');
 	const [entrega, setEntrega] = useState<RespuestaPedirSiguienteReto | null>(null);
+	const [respuesta, setRespuesta] = useState<RespuestaEnviarRespuesta | null>(null);
 	const [materiaId, setMateriaId] = useState('');
 	const [numeroPedido, setNumeroPedido] = useState(1);
 
@@ -33,6 +35,7 @@ export function useReto(): PracticaReto {
 
 		async function pedirReto() {
 			setEstado('cargando');
+			setRespuesta(null);
 			try {
 				const practica = await obtenerUltimaPractica();
 				// En desarrollo React ejecuta el efecto dos veces: sin esta revisión se entregarían dos retos.
@@ -45,10 +48,10 @@ export function useReto(): PracticaReto {
 				}
 				setMateriaId(practica.materiaId);
 
-				const respuesta = await pedirSiguienteReto();
+				const siguiente = await pedirSiguienteReto();
 				if (estaVigente) {
-					setEntrega(respuesta);
-					setEstado(respuesta.reto === null ? 'vacio' : 'pregunta');
+					setEntrega(siguiente);
+					setEstado(siguiente.reto === null ? 'vacio' : 'pregunta');
 				}
 			} catch (error) {
 				if (estaVigente) {
@@ -68,5 +71,16 @@ export function useReto(): PracticaReto {
 		setNumeroPedido(numeroPedido + 1);
 	}
 
-	return { estado, entrega, materiaId, numeroPedido, pedirSiguiente };
+	// También sirve para reintentar: el Servidor registra un solo intento aunque se envíe dos veces.
+	async function enviar(opcionElegida: number | null): Promise<void> {
+		setEstado('enviando');
+		try {
+			setRespuesta(await enviarRespuesta(opcionElegida));
+			setEstado('resultado');
+		} catch {
+			setEstado('error_envio');
+		}
+	}
+
+	return { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar };
 }

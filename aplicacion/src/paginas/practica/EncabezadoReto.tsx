@@ -1,7 +1,7 @@
 /**
  * @file EncabezadoReto.tsx
  * @description Encabezado de la pantalla del reto: salir, tema y etiquetas.
- * @requerimientos RF-11, RF-23 | HU-08, HU-15
+ * @requerimientos RF-11, RF-23, RF-25 | HU-08, HU-13, HU-15
  */
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 
@@ -32,6 +32,9 @@ export function EncabezadoReto({ entrega, alSalir }: PropsEncabezadoReto) {
 						<span className={estilos.modoEntrenamiento}>{TEXTOS.modoEntrenamiento}</span>
 					)}
 					<span className={estilos.etiqueta}>{obtenerTextoFormato(entrega.reto)}</span>
+					<span className={estilos.etiqueta}>
+						{entrega.reto.estado === 'revisado' ? TEXTOS.revisado : TEXTOS.sinRevisar}
+					</span>
 				</>
 			)}
 		</header>

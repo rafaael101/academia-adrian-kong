@@ -5,10 +5,10 @@
  */
 import { Timestamp } from 'firebase-admin/firestore';
 
-import type { Entrega, Reto } from '../tipos/reto';
+import type { DatosEntrega, Reto } from '../tipos/reto';
 import type { Practica } from './leerPractica';
 
-export function crearEntrega(uid: string, reto: Reto, practica: Practica, ahora: Timestamp): Entrega {
+export function crearEntrega(uid: string, reto: Reto, practica: Practica, ahora: Timestamp): DatosEntrega {
 	// RF-22: Solo el modo normal tiene tiempo límite.
 	const esNormal = practica.modo === 'normal';
 	const venceEn = Timestamp.fromMillis(ahora.toMillis() + reto.tiempoEstimadoSeg * 1000);
