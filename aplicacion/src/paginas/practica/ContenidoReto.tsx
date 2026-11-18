@@ -11,6 +11,7 @@ import { ListaOpciones } from './ListaOpciones';
 import { PanelEnvio } from './PanelEnvio';
 import { TarjetaResultado } from './TarjetaResultado';
 
+import type { Modo } from '../../tipos/practica';
 import type { EstadoPractica, RespuestaEnviarRespuesta, RetoPublico } from '../../tipos/retos';
 
 import estilos from './ContenidoReto.module.css';
@@ -19,6 +20,7 @@ const TEXTOS = TEXTOS_INTERFAZ.reto;
 
 interface PropsContenidoReto {
 	reto: RetoPublico;
+	modo: Modo;
 	estado: EstadoPractica;
 	respuesta: RespuestaEnviarRespuesta | null;
 	alEnviar: (opcionElegida: number | null) => void;
@@ -26,7 +28,15 @@ interface PropsContenidoReto {
 	alSiguiente: () => void;
 }
 
-export function ContenidoReto({ reto, estado, respuesta, alEnviar, alTerminar, alSiguiente }: PropsContenidoReto) {
+export function ContenidoReto({
+	reto,
+	modo,
+	estado,
+	respuesta,
+	alEnviar,
+	alTerminar,
+	alSiguiente,
+}: PropsContenidoReto) {
 	const [opcionElegida, setOpcionElegida] = useState<number | null>(null);
 
 	return (
@@ -45,13 +55,14 @@ export function ContenidoReto({ reto, estado, respuesta, alEnviar, alTerminar, a
 			</section>
 			{respuesta === null && (
 				<PanelEnvio
+					modo={modo}
 					estado={estado}
 					puedeEnviar={opcionElegida !== null}
 					alEnviar={() => alEnviar(opcionElegida)}
 				/>
 			)}
 			{respuesta !== null && (
-				<TarjetaResultado respuesta={respuesta} alTerminar={alTerminar} alSiguiente={alSiguiente} />
+				<TarjetaResultado modo={modo} respuesta={respuesta} alTerminar={alTerminar} alSiguiente={alSiguiente} />
 			)}
 		</div>
 	);

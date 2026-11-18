@@ -1,7 +1,7 @@
 /**
  * @file PaginaPractica.tsx
  * @description Pantalla del reto. Sin una práctica configurada, lleva a Inicio.
- * @requerimientos RF-06, RF-08, RF-10 | HU-06, HU-08, HU-09
+ * @requerimientos RF-06, RF-08, RF-10, RF-11 | HU-06, HU-08, HU-09, HU-10
  */
 import { Navigate, useNavigate } from 'react-router';
 
@@ -56,6 +56,7 @@ export function PaginaPractica() {
 					<ContenidoReto
 						key={numeroPedido}
 						reto={entrega.reto}
+						modo={entrega.modo}
 						estado={estado}
 						respuesta={respuesta}
 						alEnviar={enviar}

@@ -1,7 +1,7 @@
 /**
  * @file enviarRespuesta.ts
  * @description Evalúa la respuesta a la última entrega del estudiante y regresa la retroalimentación.
- * @requerimientos RF-09, RF-10, RF-50, RNF-03, RNF-07 | HU-09
+ * @requerimientos RF-09, RF-10, RF-11, RF-50, RNF-03, RNF-07 | HU-09, HU-10
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/https';
@@ -71,7 +71,10 @@ async function evaluar(
 	}
 
 	const tema = await leerTemaUsuario(transaccion, uid, entrega.temaId);
-	const resultado = evaluarRespuesta(opcionElegida, reto.indiceCorrecto);
+	const resultado = evaluarRespuesta(opcionElegida, reto.indiceCorrecto, entrega.modo);
+	if (resultado === null) {
+		throw new HttpsError('invalid-argument', MENSAJES.opcionNoValida);
+	}
 	const intento = registrarIntento(transaccion, { entrega, reto, tema, opcionElegida, resultado, ahora });
 	return armarRespuesta(intento, reto);
 }
