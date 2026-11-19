@@ -13,6 +13,11 @@ describe('calcularAkPoints', () => {
 		expect(calcularAkPoints('error', 'normal', 'dificil')).toBe(0);
 	});
 
+	it('un tiempo agotado da 0 y no resta', () => {
+		expect(calcularAkPoints('tiempo_agotado', 'normal', 'facil')).toBe(0);
+		expect(calcularAkPoints('tiempo_agotado', 'normal', 'dificil')).toBe(0);
+	});
+
 	it('en entrenamiento siempre da 0', () => {
 		expect(calcularAkPoints('acierto', 'entrenamiento', 'facil')).toBe(0);
 		expect(calcularAkPoints('acierto', 'entrenamiento', 'dificil')).toBe(0);

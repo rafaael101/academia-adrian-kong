@@ -53,6 +53,18 @@ describe('actualizarTemaUsuario', () => {
 		});
 	});
 
+	it('un tiempo agotado cuenta como no acertado y completa el bloque', () => {
+		expect(actualizarTemaUsuario(crearTema(4, 2), 'materia', 'tiempo_agotado', 0, 'normal')).toEqual({
+			materiaId: 'materia',
+			dificultadActual: 'facil',
+			bloqueRetos: 0,
+			bloqueAciertos: 0,
+			intentosNormal: 11,
+			aciertosNormal: 6,
+			akPoints: 120,
+		});
+	});
+
 	it('el quinto reto con 4 aciertos sube la dificultad y reinicia el bloque', () => {
 		const tema = actualizarTemaUsuario(crearTema(4, 4), 'materia', 'error', 0, 'normal');
 		expect(tema?.dificultadActual).toBe('dificil');

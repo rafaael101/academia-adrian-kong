@@ -6,7 +6,8 @@
 }
 
 .encabezadoAcierto,
-.encabezadoError {
+.encabezadoError,
+.encabezadoAgotado {
 	display: flex;
 	align-items: center;
 	gap: var(--espacio-4);
@@ -20,6 +21,11 @@
 
 .encabezadoError {
 	background-color: var(--color-info);
+	color: var(--color-sobre-acento);
+}
+
+.encabezadoAgotado {
+	background-color: var(--color-texto-secundario);
 	color: var(--color-sobre-acento);
 }
 

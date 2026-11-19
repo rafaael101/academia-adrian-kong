@@ -1,7 +1,7 @@
 /**
  * @file useReto.ts
  * @description Pide los retos de la práctica, uno por uno, envía sus respuestas y guarda el estado de la pantalla.
- * @requerimientos RF-08, RF-09, RF-10, RF-50 | HU-08, HU-09
+ * @requerimientos RF-08, RF-09, RF-10, RF-22, RF-50 | HU-08, HU-09, HU-11
  */
 import { useEffect, useState } from 'react';
 
@@ -20,12 +20,15 @@ interface PracticaReto {
 	numeroPedido: number;
 	pedirSiguiente: () => void;
 	enviar: (opcionElegida: number | null) => Promise<void>;
+	reintentarEnvio: () => Promise<void>;
 }
 
 export function useReto(): PracticaReto {
 	const [estado, setEstado] = useState<EstadoPractica>('cargando');
 	const [entrega, setEntrega] = useState<RespuestaPedirSiguienteReto | null>(null);
 	const [respuesta, setRespuesta] = useState<RespuestaEnviarRespuesta | null>(null);
+	// Lo que se envió, para reintentar lo mismo aunque sea sin opción.
+	const [opcionEnviada, setOpcionEnviada] = useState<number | null>(null);
 	const [materiaId, setMateriaId] = useState('');
 	const [numeroPedido, setNumeroPedido] = useState(1);
 
@@ -71,8 +74,9 @@ export function useReto(): PracticaReto {
 		setNumeroPedido(numeroPedido + 1);
 	}
 
-	// También sirve para reintentar: el Servidor registra un solo intento aunque se envíe dos veces.
+	// Sin opción avisa que se agotó el tiempo.
 	async function enviar(opcionElegida: number | null): Promise<void> {
+		setOpcionEnviada(opcionElegida);
 		setEstado('enviando');
 		try {
 			setRespuesta(await enviarRespuesta(opcionElegida));
@@ -82,5 +86,10 @@ export function useReto(): PracticaReto {
 		}
 	}
 
-	return { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar };
+	// El Servidor registra un solo intento aunque la respuesta se envíe dos veces.
+	async function reintentarEnvio(): Promise<void> {
+		await enviar(opcionEnviada);
+	}
+
+	return { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar, reintentarEnvio };
 }

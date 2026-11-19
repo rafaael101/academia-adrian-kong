@@ -39,6 +39,9 @@ export function ContenidoReto({
 }: PropsContenidoReto) {
 	const [opcionElegida, setOpcionElegida] = useState<number | null>(null);
 
+	// Al reintentar puede no haber opción, si lo que se envió fue que se agotó el tiempo.
+	const puedeEnviar = estado === 'error_envio' || (estado === 'pregunta' && opcionElegida !== null);
+
 	return (
 		<div className={respuesta === null ? estilos.contenido : estilos.contenidoResultado}>
 			<section className={estilos.pregunta}>
@@ -57,7 +60,7 @@ export function ContenidoReto({
 				<PanelEnvio
 					modo={modo}
 					estado={estado}
-					puedeEnviar={opcionElegida !== null}
+					puedeEnviar={puedeEnviar}
 					alEnviar={() => alEnviar(opcionElegida)}
 				/>
 			)}

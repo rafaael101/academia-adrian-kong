@@ -1,7 +1,7 @@
 /**
  * @file reglasJuego.ts
  * @description Constantes de las reglas del sistema que usa el Servidor.
- * @requerimientos RF-01, RF-07, RF-13, RF-14, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-09, HU-15
+ * @requerimientos RF-01, RF-07, RF-13, RF-14, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-09, HU-11, HU-15
  */
 import type { Dificultad } from '../tipos/reto';
 
@@ -30,3 +30,6 @@ export const AK_POINTS_POR_DIFICULTAD: Record<Dificultad, number> = { facil: 10,
 export const TIEMPO_MAXIMO_RETO_SEG = 300;
 export const MAX_PALABRAS_ARGUMENTACION = 120;
 export const OPCIONES_POR_RETO = 4;
+
+// RF-22: Segundos que se aceptan después del tiempo límite, por lo que tarda en llegar la respuesta.
+export const MARGEN_LATENCIA_SEG = 3;

@@ -1,7 +1,7 @@
 /**
  * @file pedirSiguienteReto.ts
  * @description Elige el siguiente reto del estudiante, guarda su entrega y responde solo la parte pública.
- * @requerimientos RF-07, RF-08, RF-23, RNF-03 | HU-08, HU-15
+ * @requerimientos RF-07, RF-08, RF-22, RF-23, RNF-03 | HU-08, HU-11, HU-15
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { onCall } from 'firebase-functions/https';
@@ -18,6 +18,7 @@ import { crearEntrega } from './crearEntrega';
 import { leerCandidatos } from './leerCandidatos';
 import { leerPractica } from './leerPractica';
 import { leerUltimaEntrega } from './leerUltimaEntrega';
+import { registrarPendientes } from './registrarPendientes';
 
 import type { Transaction } from 'firebase-admin/firestore';
 import type { RespuestaPedirSiguienteReto } from '../tipos/reto';
@@ -26,6 +27,8 @@ import type { Practica, TemaPractica } from './leerPractica';
 export const pedirSiguienteReto = onCall({ region: REGION_FUNCIONES }, async (solicitud) => {
 	const uid = validarEstudiante(solicitud);
 	try {
+		// Va primero para que la dificultad y los contadores estén al día al elegir el reto.
+		await registrarPendientes(uid);
 		const practica = await leerPractica(uid);
 		// La transacción evita que dos peticiones a la vez elijan el tema y el reto con los mismos datos.
 		return await baseDatos.runTransaction((transaccion) => entregarReto(transaccion, uid, practica));
