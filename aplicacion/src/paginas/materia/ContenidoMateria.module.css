@@ -1,0 +1,20 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.pagina {
+	display: grid;
+	grid-template-columns: 1fr 447px;
+	align-items: start;
+	column-gap: calc(var(--espacio-5) + var(--espacio-1));
+	padding: calc(var(--espacio-4) + var(--espacio-1)) calc(var(--margen-pagina) - var(--espacio-4)) var(--espacio-6)
+		var(--margen-pagina);
+}
+
+/* Sin esto, un nombre largo ensancharía la columna. */
+.principal {
+	min-width: 0;
+}
+
+.unidades {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+}

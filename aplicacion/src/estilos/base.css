@@ -1,0 +1,48 @@
+@font-face {
+	font-family: 'Chakra Petch';
+	src: url('/fuentes/ChakraPetch-Bold.ttf') format('truetype');
+	font-weight: 700;
+}
+
+@font-face {
+	font-family: 'Barlow';
+	src: url('/fuentes/Barlow-Regular.ttf') format('truetype');
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('/fuentes/JetBrainsMono-Regular.ttf') format('truetype');
+	font-weight: 400;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--color-fondo);
+	color: var(--color-texto);
+	font-family: var(--fuente-texto);
+	font-size: var(--texto-base);
+	font-weight: 400;
+}
+
+/* Solo existe un peso por familia: el navegador no debe simular otro. */
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+	font-weight: inherit;
+}
+
+button {
+	font: inherit;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}

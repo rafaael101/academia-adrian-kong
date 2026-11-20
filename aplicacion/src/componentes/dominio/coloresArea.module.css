@@ -1,0 +1,36 @@
+/* Cada clase guarda el color de su área en --color-area, para usarlo de fondo o de texto. */
+.fundamentosProgramacion {
+	--color-area: var(--color-area-fundamentos-programacion);
+}
+
+.desarrolloAplicacionesBackend {
+	--color-area: var(--color-area-desarrollo-aplicaciones-backend);
+}
+
+.disenoInterfacesUx {
+	--color-area: var(--color-area-diseno-interfaces-ux);
+}
+
+.algoritmosDatosIa {
+	--color-area: var(--color-area-algoritmos-datos-ia);
+}
+
+.nubeTecnologiasEmergentes {
+	--color-area: var(--color-area-nube-tecnologias-emergentes);
+}
+
+.infraestructuraRedesSeguridad {
+	--color-area: var(--color-area-infraestructura-redes-seguridad);
+}
+
+.analisisDisenoSoftware {
+	--color-area: var(--color-area-analisis-diseno-software);
+}
+
+.calidadPruebas {
+	--color-area: var(--color-area-calidad-pruebas);
+}
+
+.gestionInnovacionInvestigacion {
+	--color-area: var(--color-area-gestion-innovacion-investigacion);
+}

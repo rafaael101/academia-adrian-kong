@@ -1,0 +1,4 @@
+.nombre {
+	color: var(--color-area);
+	font-size: var(--texto-chico);
+}

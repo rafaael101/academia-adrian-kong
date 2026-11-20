@@ -1,0 +1,29 @@
+.fragmento {
+	padding: var(--espacio-4) var(--espacio-5);
+	overflow-x: auto;
+	background-color: var(--color-fondo-profundo);
+	font-family: var(--fuente-codigo);
+	font-variant-ligatures: none;
+	font-size: var(--texto-chico);
+	line-height: 1.6;
+}
+
+.linea {
+	display: flex;
+	gap: var(--espacio-5);
+}
+
+.numero {
+	flex-shrink: 0;
+	width: var(--espacio-5);
+	color: var(--color-texto-deshabilitado);
+	text-align: right;
+	user-select: none;
+}
+
+.texto {
+	min-height: 1.6em;
+	color: var(--color-texto-suave);
+	font-family: inherit;
+	white-space: pre;
+}

@@ -1,0 +1,35 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.fila {
+	height: 49px;
+	border-bottom: var(--borde-fino) solid var(--color-borde);
+	color: var(--color-texto-suave);
+}
+
+.deshabilitada {
+	color: var(--color-texto-deshabilitado);
+}
+
+.elegida {
+	background-color: var(--color-superficie-elevada);
+}
+
+.fila td {
+	padding: var(--espacio-2) 0;
+}
+
+.fila .casilla {
+	padding-left: calc(var(--espacio-4) + var(--espacio-1));
+}
+
+.fila .nombre {
+	padding-right: var(--espacio-4);
+}
+
+.aciertos,
+.retos {
+	text-align: right;
+}
+
+.fila .retos {
+	padding-right: calc(var(--espacio-4) + var(--espacio-1));
+}

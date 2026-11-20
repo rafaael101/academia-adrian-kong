@@ -1,0 +1,114 @@
+// @file firestore.rules
+// @description Define la condición base de acceso, abre la lectura del catálogo, deja al estudiante crear su perfil una
+// sola vez y leerlo, le deja guardar su última práctica, y niega todo lo demás.
+// @requerimientos RF-04, RF-06, RF-44, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, HU-05, HU-06, HU-07, T-04
+rules_version = '2';
+
+service cloud.firestore {
+	match /databases/{database}/documents {
+		// RNF-02: Si el correo no tiene exactamente una @, no se puede saber su dominio y se niega el acceso.
+		function esCorreoInstitucional(correo) {
+			let partes = correo.lower().split('@');
+			return partes.size() == 2 && partes[1] == 'uabc.edu.mx';
+		}
+
+		// RNF-02: Toda regla que abra una colección debe empezar con esta condición. Exige el correo
+		// institucional y el rol que solo escribe el Servidor; así una cuenta rechazada nunca lee ni escribe.
+		function tieneAccesoBase() {
+			return request.auth != null
+				&& esCorreoInstitucional(request.auth.token.email)
+				&& request.auth.token.rol in ['estudiante', 'docente'];
+		}
+
+		// RF-49: Las 9 áreas. Deben coincidir con aplicacion/src/constantes/areas.ts.
+		function idsAreas() {
+			return [
+				'fundamentos-programacion',
+				'desarrollo-aplicaciones-backend',
+				'diseno-interfaces-ux',
+				'algoritmos-datos-ia',
+				'nube-tecnologias-emergentes',
+				'infraestructura-redes-seguridad',
+				'analisis-diseno-software',
+				'calidad-pruebas',
+				'gestion-innovacion-investigacion'
+			];
+		}
+
+		// RNF-02: La interfaz ya valida el semestre y las áreas, pero esa validación se puede saltar.
+		// Esta función es la protección real: revisa cada campo del perfil que se quiere guardar.
+		// creadoEn debe ser la hora del servidor (request.time), para que el navegador no invente la fecha.
+		function esPerfilValido(perfil) {
+			return perfil.keys().hasOnly(['semestre', 'areasInteres', 'creadoEn'])
+				&& perfil.keys().hasAll(['semestre', 'areasInteres', 'creadoEn'])
+				&& perfil.semestre is int
+				&& perfil.semestre >= 3
+				&& perfil.semestre <= 8
+				&& perfil.areasInteres is list
+				&& perfil.areasInteres.size() <= 3
+				&& perfil.areasInteres.hasOnly(idsAreas())
+				&& noTieneRepetidos(perfil.areasInteres)
+				&& perfil.creadoEn == request.time;
+		}
+
+		// RF-49: Un conjunto no guarda repetidos. Si mide lo mismo que la lista, ningún elemento se repite.
+		function noTieneRepetidos(lista) {
+			return lista.toSet().size() == lista.size();
+		}
+
+		// RNF-02: Revisa cada campo de la última práctica que se quiere guardar. Que los temas sean de la materia
+		// lo revisa el Servidor al entregar los retos, porque aquí costaría una lectura por tema.
+		function esPracticaValida(practica) {
+			return practica.keys().hasOnly(['materiaId', 'temaIds', 'modalidad', 'modo', 'actualizadoEn'])
+				&& practica.keys().hasAll(['materiaId', 'temaIds', 'modalidad', 'modo', 'actualizadoEn'])
+				&& practica.temaIds is list
+				&& practica.temaIds.size() > 0
+				&& practica.modalidad in ['teoria', 'practica']
+				&& practica.modo in ['normal', 'entrenamiento']
+				&& practica.actualizadoEn == request.time
+				&& practica.materiaId is string
+				&& exists(/databases/$(database)/documents/materias/$(practica.materiaId));
+		}
+
+		// RNF-02: Nadie lee ni escribe por defecto, para que ningún dato quede abierto antes de T-04.
+		match /{documento=**} {
+			allow read, write: if false;
+		}
+
+		match /perfiles/{uid} {
+			// RI-03: El estudiante crea solo su propio perfil. Se usa create y no write porque escribir
+			// sobre un perfil que ya existe es una actualización, y así queda negada: el perfil no se edita.
+			allow create: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid
+				&& esPerfilValido(request.resource.data);
+
+			// RNF-02: Cada estudiante lee solo su perfil.
+			allow read: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid;
+		}
+
+		// RNF-02: El catálogo lo leen el estudiante y el docente. Nadie lo escribe desde el navegador: lo carga el
+		// script del equipo. temasPua no tiene regla, así que el texto de la PUA sigue negado para todos.
+		match /materias/{materiaId} {
+			allow read: if tieneAccesoBase();
+		}
+
+		match /temas/{temaId} {
+			allow read: if tieneAccesoBase();
+		}
+
+		// RI-03: El estudiante lee y guarda solo su última práctica. No hay regla para borrarla.
+		match /ultimasPracticas/{uid} {
+			allow read: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid;
+
+			allow create, update: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid
+				&& esPracticaValida(request.resource.data);
+		}
+	}
+}
