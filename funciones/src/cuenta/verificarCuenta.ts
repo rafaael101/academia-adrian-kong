@@ -1,6 +1,6 @@
 /**
  * @file verificarCuenta.ts
- * @description Verifica el dominio y la sesión, asigna el rol, da su alias al estudiante con perfil y responde a
+ * @description Verifica la cuenta y la sesión, asigna el rol, da su alias al estudiante con perfil y responde a
  * dónde debe llegar la cuenta.
  * @requerimientos RF-01, RF-02, RF-31, RF-48, RNF-10 | HU-01, HU-02, HU-03
  */
@@ -13,7 +13,7 @@ import { baseDatos } from '../comun/firestore';
 import { MENSAJES } from '../constantes/mensajes';
 import { REGION_FUNCIONES } from '../constantes/region';
 import { calcularRol } from '../reglas-negocio/calcularRol';
-import { esCorreoInstitucional } from '../reglas-negocio/esCorreoInstitucional';
+import { esCuentaPermitida } from '../reglas-negocio/esCuentaPermitida';
 import { estaSesionExpirada } from '../reglas-negocio/estaSesionExpirada';
 
 import { crearAlias } from './crearAlias';
@@ -28,8 +28,10 @@ export const verificarCuenta = onCall({ region: REGION_FUNCIONES }, async (solic
 
 	const { uid, token } = solicitud.auth;
 
-	// RNF-02: el dominio se vuelve a validar aquí porque la validación de la interfaz se puede saltar.
-	if (token.email === undefined || !esCorreoInstitucional(token.email)) {
+	// RNF-02: la cuenta se vuelve a validar aquí porque la validación de la interfaz se puede saltar.
+	const estaVerificado = token.email_verified === true;
+	const proveedor = token.firebase.sign_in_provider;
+	if (token.email === undefined || !esCuentaPermitida(token.email, estaVerificado, proveedor)) {
 		throw new HttpsError('permission-denied', MENSAJES.dominioRechazado);
 	}
 
