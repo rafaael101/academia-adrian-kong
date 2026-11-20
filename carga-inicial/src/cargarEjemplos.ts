@@ -7,7 +7,7 @@ import { initializeApp } from 'firebase-admin/app';
 
 import { cargarRetos } from './cargarRetos';
 
-const ID_PROYECTO = 'academia-adrian-kong-7d27c';
+const ID_PROYECTO = 'annular-strata-473818-m1';
 
 async function cargarEjemplos(): Promise<void> {
 	// Sin esta variable, Firebase Admin escribiría en el proyecto real.

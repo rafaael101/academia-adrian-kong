@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 import type { RulesTestContext, RulesTestEnvironment } from '@firebase/rules-unit-testing';
 
 // Sin la opción rules, las pruebas usan las reglas que el emulador carga desde firebase.json.
-const ID_PROYECTO = 'academia-adrian-kong-7d27c';
+const ID_PROYECTO = 'annular-strata-473818-m1';
 
 let entorno: RulesTestEnvironment;
 

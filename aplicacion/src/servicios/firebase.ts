@@ -13,10 +13,10 @@ const REGION_FUNCIONES = 'us-central1';
 
 // Estos valores identifican al proyecto y no son secretos: la seguridad la dan las reglas y el Servidor.
 const firebaseConfig = {
-	apiKey: 'AIzaSyCSD5lJi25uDfWlFY7ex7dPlVkGxA3N0UE',
-	authDomain: 'academia-adrian-kong-7d27c.firebaseapp.com',
-	projectId: 'academia-adrian-kong-7d27c',
-	appId: '1:2516605478:web:6cda6f106f91ef8023a4e7',
+	apiKey: 'AIzaSyBvCdHtjn1z1l-skfgyEJmOSn_X0NGm0J0',
+	authDomain: 'annular-strata-473818-m1.firebaseapp.com',
+	projectId: 'annular-strata-473818-m1',
+	appId: '1:105635802439:web:d44573e5d56d0819d23062',
 };
 
 const aplicacion = initializeApp(firebaseConfig);
