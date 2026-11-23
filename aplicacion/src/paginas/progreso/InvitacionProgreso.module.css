@@ -1,0 +1,16 @@
+.invitacion {
+	padding: var(--espacio-6);
+	background-color: var(--color-superficie);
+}
+
+.titulo {
+	margin-bottom: var(--espacio-3);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.texto {
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}

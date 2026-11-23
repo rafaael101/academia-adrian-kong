@@ -1,0 +1,39 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.indicadores {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-2);
+}
+
+.racha {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-2);
+	margin-right: var(--espacio-3);
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+	white-space: nowrap;
+}
+
+.dias {
+	color: var(--color-texto);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-grande);
+	font-weight: 700;
+}
+
+.avance {
+	width: 150px;
+}
+
+.barra {
+	height: 12px;
+	margin-bottom: var(--espacio-1);
+}
+
+.texto {
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-mini);
+	text-align: center;
+	white-space: nowrap;
+}

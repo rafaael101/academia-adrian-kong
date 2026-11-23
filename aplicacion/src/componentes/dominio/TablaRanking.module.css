@@ -1,0 +1,41 @@
+.tabla {
+	width: 100%;
+	border-spacing: 0 var(--espacio-1);
+	text-align: left;
+}
+
+.tabla th {
+	padding: 0 var(--espacio-2) var(--espacio-1);
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+	font-weight: 400;
+}
+
+.tabla td {
+	padding: var(--espacio-3) var(--espacio-2);
+}
+
+.fila {
+	background-color: var(--color-superficie);
+}
+
+.filaPropia {
+	background-color: var(--color-superficie-elevada);
+	color: var(--color-acento);
+}
+
+.tabla .lugar {
+	width: 40px;
+}
+
+.tabla .puntos {
+	text-align: right;
+}
+
+.anonimo {
+	margin-left: var(--espacio-2);
+	padding: 0 var(--espacio-2);
+	border: var(--borde-fino) solid var(--color-borde-fuerte);
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-mini);
+}

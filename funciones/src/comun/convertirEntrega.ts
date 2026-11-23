@@ -20,5 +20,7 @@ export function convertirEntrega(documento: DocumentSnapshot): Entrega {
 		horaEntrega: documento.get('horaEntrega'),
 		venceEn: documento.get('venceEn'),
 		intentoRegistrado: documento.get('intentoRegistrado'),
+		// Las entregas anteriores a este campo no lo traen y cuentan como no repetidas.
+		repetido: documento.get('repetido') === true,
 	};
 }

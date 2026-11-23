@@ -53,6 +53,12 @@ describe('validarReto', () => {
 		}
 	});
 
+	it('rechaza opciones repetidas, sin contar mayúsculas ni espacios de más', () => {
+		const motivo = ['opciones repetidas'];
+		expect(validarReto({ ...RETO_VALIDO, opciones: ['Uno', 'Uno', 'Dos', 'Tres'] })).toEqual(motivo);
+		expect(validarReto({ ...RETO_VALIDO, opciones: ['Un hilo', ' un  HILO ', 'Dos', 'Tres'] })).toEqual(motivo);
+	});
+
 	it('rechaza una opción correcta que no es un entero de 0 a 3', () => {
 		for (const indiceCorrecto of [-1, 4, 1.5, '1', null]) {
 			expect(validarReto({ ...RETO_VALIDO, indiceCorrecto })).toEqual(['opción correcta no válida']);

@@ -2,7 +2,7 @@
  * @file intento.ts
  * @description Tipos de los intentos, del progreso por tema y del contrato para enviar una respuesta. Los del contrato
  * deben coincidir con aplicacion/src/tipos/retos.ts.
- * @requerimientos RF-07, RF-09, RF-10 | HU-09
+ * @requerimientos RF-07, RF-09, RF-10, RF-14, RF-15, RF-29 | HU-09, HU-18, HU-19, HU-21
  */
 import type { Timestamp } from 'firebase-admin/firestore';
 import type { Dificultad, Modalidad, Modo } from './reto';
@@ -47,4 +47,9 @@ export interface RespuestaEnviarRespuesta {
 	concepto: string;
 	tiempoEmpleadoSeg: number;
 	akPoints: number;
+	akPointsTotal: number;
+	nivel: number;
+	subioNivel: boolean;
+	rachaAciertos: number;
+	repetido: boolean;
 }

@@ -5,18 +5,21 @@
  */
 import { Boton } from './Boton';
 
+import type { ReactNode } from 'react';
+
 import estilos from './Dialogo.module.css';
 
 interface PropsDialogo {
 	titulo: string;
 	texto: string;
 	textoSeguir: string;
-	textoSalir: string;
+	textoSalir?: string;
 	alSeguir: () => void;
-	alSalir: () => void;
+	alSalir?: () => void;
+	children?: ReactNode;
 }
 
-export function Dialogo({ titulo, texto, textoSeguir, textoSalir, alSeguir, alSalir }: PropsDialogo) {
+export function Dialogo({ titulo, texto, textoSeguir, textoSalir, alSeguir, alSalir, children }: PropsDialogo) {
 	return (
 		<div className={estilos.velo}>
 			<div className={estilos.dialogo} role="dialog" aria-modal="true" aria-label={titulo}>
@@ -26,11 +29,14 @@ export function Dialogo({ titulo, texto, textoSeguir, textoSalir, alSeguir, alSa
 						<img src="/iconos/cerrar.svg" alt="" />
 					</button>
 				</div>
+				{children}
 				<p className={estilos.texto}>{texto}</p>
 				<div className={estilos.botones}>
-					<Boton variante="secundario" alPulsar={alSalir}>
-						{textoSalir}
-					</Boton>
+					{alSalir !== undefined && (
+						<Boton variante="secundario" alPulsar={alSalir}>
+							{textoSalir}
+						</Boton>
+					)}
 					<Boton variante="primario" alPulsar={alSeguir}>
 						{textoSeguir}
 					</Boton>

@@ -1,0 +1,11 @@
+.columna {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-4);
+}
+
+.nota {
+	padding: var(--espacio-4);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}

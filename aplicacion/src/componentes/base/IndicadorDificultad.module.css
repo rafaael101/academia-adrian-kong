@@ -1,0 +1,20 @@
+.indicador {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--espacio-1);
+}
+
+.lleno,
+.vacio {
+	width: 10px;
+	height: 10px;
+	background-color: var(--color-acento);
+}
+
+.vacio {
+	background-color: var(--color-borde-fuerte);
+}
+
+.nombre {
+	margin-left: var(--espacio-1);
+}

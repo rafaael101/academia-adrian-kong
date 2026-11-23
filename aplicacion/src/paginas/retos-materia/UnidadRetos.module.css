@@ -1,0 +1,57 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.barra,
+.barraAbierta {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-4);
+	width: 100%;
+	min-height: 52px;
+	padding: var(--espacio-2) calc(var(--espacio-4) + var(--espacio-1));
+	border: none;
+	border-left: var(--alto-indicador-pestania) solid transparent;
+	background-color: var(--color-superficie);
+	color: var(--color-texto);
+	text-align: left;
+	cursor: pointer;
+}
+
+.barraAbierta {
+	border-left-color: var(--color-acento);
+}
+
+/* Triángulos del acordeón. */
+.flechaDerecha,
+.flechaAbajo {
+	flex-shrink: 0;
+	width: 10px;
+	height: 10px;
+	background-color: var(--color-acento);
+}
+
+.flechaDerecha {
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.flechaAbajo {
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.nombre {
+	flex: 1;
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-base) * 1.2);
+	font-weight: 700;
+}
+
+.temas {
+	flex-shrink: 0;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.contenido {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-1);
+	padding: var(--espacio-2) 0 var(--espacio-2) var(--espacio-5);
+}

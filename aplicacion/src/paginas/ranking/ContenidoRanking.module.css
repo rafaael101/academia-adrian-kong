@@ -1,0 +1,51 @@
+.pagina {
+	display: grid;
+	grid-template-columns: 1fr 440px;
+	align-items: start;
+	column-gap: calc(var(--espacio-6) + var(--espacio-2));
+	padding: var(--espacio-6) var(--margen-pagina);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-pagina);
+	font-weight: 700;
+}
+
+.rango {
+	margin: var(--espacio-2) 0 var(--espacio-5);
+	color: var(--color-texto-secundario);
+}
+
+.vacio {
+	padding: var(--espacio-5);
+	background-color: var(--color-superficie);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}
+
+.lateral {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-4);
+}
+
+.mascota {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-4);
+	padding: var(--espacio-4) var(--espacio-5);
+	background-color: var(--color-superficie);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}
+
+.mascota img {
+	width: 130px;
+}
+
+.nota {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+	line-height: 1.45;
+}

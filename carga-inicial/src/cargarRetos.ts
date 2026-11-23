@@ -12,8 +12,13 @@ import { validarReto } from '../../funciones/src/reglas-negocio/validarReto';
 
 import type { Firestore } from 'firebase-admin/firestore';
 
+interface ResultadoCarga {
+	cargados: number;
+	descartados: number;
+}
+
 /** Necesita que Firebase Admin ya esté inicializado. */
-export async function cargarRetos(rutaArchivo: string): Promise<void> {
+export async function cargarRetos(rutaArchivo: string): Promise<ResultadoCarga> {
 	const baseDatos = getFirestore();
 	const retos: Record<string, unknown>[] = JSON.parse(readFileSync(rutaArchivo, 'utf8'));
 
@@ -34,6 +39,7 @@ export async function cargarRetos(rutaArchivo: string): Promise<void> {
 	for (const [motivo, cantidad] of descartados) {
 		process.stdout.write(`Descartados por ${motivo}: ${cantidad}.\n`);
 	}
+	return { cargados, descartados: retos.length - cargados };
 }
 
 // Regresa los motivos por los que se descartó el reto; sin motivos, el reto se guardó.

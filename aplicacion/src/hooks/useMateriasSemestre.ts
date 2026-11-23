@@ -5,14 +5,17 @@
  */
 import { obtenerMateriasSemestre } from '../servicios/catalogo';
 import { obtenerSemestre } from '../servicios/perfil';
+import { obtenerTemasUsuario } from '../servicios/progreso';
 import { useCarga } from './useCarga';
 
 import type { Carga } from './useCarga';
 import type { Materia } from '../tipos/catalogo';
+import type { TemaUsuario } from '../tipos/progreso';
 
 interface MateriasSemestre {
 	semestre: number;
 	materias: Materia[];
+	temasUsuario: TemaUsuario[];
 }
 
 export function useMateriasSemestre(): Carga<MateriasSemestre> {
@@ -22,5 +25,6 @@ export function useMateriasSemestre(): Carga<MateriasSemestre> {
 async function cargarMateriasSemestre(): Promise<MateriasSemestre> {
 	const semestre = await obtenerSemestre();
 	const materias = await obtenerMateriasSemestre(semestre);
-	return { semestre, materias };
+	const temasUsuario = await obtenerTemasUsuario();
+	return { semestre, materias, temasUsuario };
 }

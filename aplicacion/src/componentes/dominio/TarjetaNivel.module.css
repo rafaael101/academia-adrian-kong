@@ -1,0 +1,34 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.tarjeta {
+	padding: var(--espacio-5);
+	background-color: var(--color-superficie);
+}
+
+.encabezado {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+	margin-bottom: var(--espacio-3);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.avance {
+	margin-left: auto;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.barra {
+	height: 16px;
+	margin-bottom: var(--espacio-4);
+}
+
+.faltan {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}

@@ -1,0 +1,16 @@
+.etiqueta,
+.verde {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--espacio-1);
+	padding: var(--espacio-1) var(--espacio-2);
+	background-color: var(--color-superficie-elevada);
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-chico);
+	white-space: nowrap;
+}
+
+.verde {
+	background-color: var(--color-correcto);
+	color: var(--color-sobre-correcto);
+}

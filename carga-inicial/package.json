@@ -8,7 +8,9 @@
 	"scripts": {
 		"build": "tsc --noEmit",
 		"cargar": "tsx src/cargarDatos.ts",
+		"cargar:banco-base": "tsx src/cargarBancoBase.ts",
 		"cargar:ejemplos": "tsx src/cargarEjemplos.ts",
+		"generar": "tsx src/generarBancoBase.ts",
 		"lint": "eslint . && prettier --check src eslint.config.mjs",
 		"formato": "prettier --write src eslint.config.mjs"
 	},
