@@ -18,7 +18,7 @@ function crearTema(bloqueRetos: number, bloqueAciertos: number): TemaUsuario {
 
 describe('actualizarTemaUsuario', () => {
 	it('el primer intento crea el tema en dificultad media', () => {
-		expect(actualizarTemaUsuario(null, 'materia', 'acierto', 20)).toEqual({
+		expect(actualizarTemaUsuario(null, 'materia', 'acierto', 20, 'normal')).toEqual({
 			materiaId: 'materia',
 			dificultadActual: 'media',
 			bloqueRetos: 1,
@@ -30,7 +30,7 @@ describe('actualizarTemaUsuario', () => {
 	});
 
 	it('un acierto suma al bloque, al total y a los AK Points', () => {
-		expect(actualizarTemaUsuario(crearTema(1, 1), 'materia', 'acierto', 20)).toEqual({
+		expect(actualizarTemaUsuario(crearTema(1, 1), 'materia', 'acierto', 20, 'normal')).toEqual({
 			materiaId: 'materia',
 			dificultadActual: 'media',
 			bloqueRetos: 2,
@@ -42,7 +42,7 @@ describe('actualizarTemaUsuario', () => {
 	});
 
 	it('un error cuenta el reto pero no el acierto', () => {
-		expect(actualizarTemaUsuario(crearTema(1, 1), 'materia', 'error', 0)).toEqual({
+		expect(actualizarTemaUsuario(crearTema(1, 1), 'materia', 'error', 0, 'normal')).toEqual({
 			materiaId: 'materia',
 			dificultadActual: 'media',
 			bloqueRetos: 2,
@@ -54,23 +54,32 @@ describe('actualizarTemaUsuario', () => {
 	});
 
 	it('el quinto reto con 4 aciertos sube la dificultad y reinicia el bloque', () => {
-		const tema = actualizarTemaUsuario(crearTema(4, 4), 'materia', 'error', 0);
-		expect(tema.dificultadActual).toBe('dificil');
-		expect(tema.bloqueRetos).toBe(0);
-		expect(tema.bloqueAciertos).toBe(0);
+		const tema = actualizarTemaUsuario(crearTema(4, 4), 'materia', 'error', 0, 'normal');
+		expect(tema?.dificultadActual).toBe('dificil');
+		expect(tema?.bloqueRetos).toBe(0);
+		expect(tema?.bloqueAciertos).toBe(0);
 	});
 
 	it('el quinto reto con 3 aciertos mantiene la dificultad', () => {
-		expect(actualizarTemaUsuario(crearTema(4, 2), 'materia', 'acierto', 20).dificultadActual).toBe('media');
+		expect(actualizarTemaUsuario(crearTema(4, 2), 'materia', 'acierto', 20, 'normal')?.dificultadActual).toBe(
+			'media',
+		);
 	});
 
 	it('el quinto reto con 2 aciertos baja la dificultad', () => {
-		expect(actualizarTemaUsuario(crearTema(4, 1), 'materia', 'acierto', 20).dificultadActual).toBe('facil');
+		expect(actualizarTemaUsuario(crearTema(4, 1), 'materia', 'acierto', 20, 'normal')?.dificultadActual).toBe(
+			'facil',
+		);
 	});
 
 	it('no cambia el tema que recibe', () => {
 		const tema = crearTema(1, 1);
-		actualizarTemaUsuario(tema, 'materia', 'acierto', 20);
+		actualizarTemaUsuario(tema, 'materia', 'acierto', 20, 'normal');
 		expect(tema).toEqual(crearTema(1, 1));
+	});
+
+	it('en entrenamiento regresa null, aunque sea un acierto o complete el bloque', () => {
+		expect(actualizarTemaUsuario(null, 'materia', 'acierto', 0, 'entrenamiento')).toBeNull();
+		expect(actualizarTemaUsuario(crearTema(4, 4), 'materia', 'acierto', 0, 'entrenamiento')).toBeNull();
 	});
 });

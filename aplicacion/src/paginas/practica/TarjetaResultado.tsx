@@ -1,12 +1,13 @@
 /**
  * @file TarjetaResultado.tsx
  * @description Retroalimentación de un reto: resultado, argumentación y concepto.
- * @requerimientos RF-10 | HU-09
+ * @requerimientos RF-10, RF-11 | HU-09, HU-10
  */
 import { Boton } from '../../componentes/base/Boton';
 import { LETRAS_OPCIONES } from '../../constantes/reglasJuego';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 
+import type { Modo } from '../../tipos/practica';
 import type { RespuestaEnviarRespuesta } from '../../tipos/retos';
 
 import estilos from './TarjetaResultado.module.css';
@@ -14,12 +15,13 @@ import estilos from './TarjetaResultado.module.css';
 const TEXTOS = TEXTOS_INTERFAZ.reto;
 
 interface PropsTarjetaResultado {
+	modo: Modo;
 	respuesta: RespuestaEnviarRespuesta;
 	alTerminar: () => void;
 	alSiguiente: () => void;
 }
 
-export function TarjetaResultado({ respuesta, alTerminar, alSiguiente }: PropsTarjetaResultado) {
+export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: PropsTarjetaResultado) {
 	const esAcierto = respuesta.resultado === 'acierto';
 
 	return (
@@ -39,6 +41,7 @@ export function TarjetaResultado({ respuesta, alTerminar, alSiguiente }: PropsTa
 				<p className={estilos.argumentacion}>{respuesta.argumentacion}</p>
 				<h3 className={estilos.seccion}>{esAcierto ? TEXTOS.concepto : TEXTOS.conceptoReforzar}</h3>
 				<p className={estilos.concepto}>{respuesta.concepto}</p>
+				{modo === 'entrenamiento' && <p className={estilos.nota}>{TEXTOS.notaEntrenamiento}</p>}
 			</div>
 
 			<div className={estilos.pie}>

@@ -1,7 +1,7 @@
 /**
  * @file registrarIntento.ts
  * @description Registra el intento de una entrega y actualiza el progreso del estudiante en el tema.
- * @requerimientos RF-07, RF-09, RF-14, RF-50, RNF-07 | HU-09
+ * @requerimientos RF-07, RF-09, RF-11, RF-14, RF-50, RNF-07 | HU-09, HU-10
  */
 import { baseDatos } from '../comun/firestore';
 import { actualizarTemaUsuario } from '../reglas-negocio/actualizarTemaUsuario';
@@ -44,8 +44,8 @@ export function registrarIntento(transaccion: Transaction, datos: DatosIntento):
 	transaccion.create(baseDatos.doc(`usuarios/${entrega.uid}/intentos/${entrega.id}`), intento);
 	transaccion.update(baseDatos.doc(`entregas/${entrega.id}`), { intentoRegistrado: true });
 
-	if (entrega.modo === 'normal') {
-		const temaNuevo = actualizarTemaUsuario(tema, reto.materiaId, resultado, akPoints);
+	const temaNuevo = actualizarTemaUsuario(tema, reto.materiaId, resultado, akPoints, entrega.modo);
+	if (temaNuevo !== null) {
 		const referenciaTema = baseDatos.doc(`usuarios/${entrega.uid}/temas/${entrega.temaId}`);
 		transaccion.set(referenciaTema, { ...temaNuevo, actualizadoEn: ahora });
 		// Aquí se agregan, en esta misma transacción, los AK Points totales, el nivel, las rachas y el ranking.

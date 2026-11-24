@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-23, RF-25, RF-44, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-09, HU-13, HU-15
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-23, RF-25, RF-44, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-10, HU-13, HU-15
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -106,6 +106,8 @@ export const TEXTOS_INTERFAZ = {
 		eligeRespuesta: 'Elige una respuesta',
 		enviar: 'Enviar respuesta',
 		globoNormal: 'Tómate tu tiempo. Si fallas, te explico qué reforzar y no pierdes AK Points.',
+		globoEntrenamiento: 'Aquí practicas sin presión: no cuenta para tus AK Points, tu racha ni el ranking.',
+		notaEntrenamiento: 'Modo entrenamiento: este reto no suma AK Points ni cuenta para tu racha.',
 		preparando: 'Preparando tu reto…',
 		sinRetos:
 			'Por ahora no hay más retos de estos temas en esta modalidad. Elige otros temas o cambia la modalidad para seguir practicando.',

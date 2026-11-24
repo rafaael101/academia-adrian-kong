@@ -12,4 +12,10 @@ describe('calcularAkPoints', () => {
 	it('un error da 0', () => {
 		expect(calcularAkPoints('error', 'normal', 'dificil')).toBe(0);
 	});
+
+	it('en entrenamiento siempre da 0', () => {
+		expect(calcularAkPoints('acierto', 'entrenamiento', 'facil')).toBe(0);
+		expect(calcularAkPoints('acierto', 'entrenamiento', 'dificil')).toBe(0);
+		expect(calcularAkPoints('error', 'entrenamiento', 'media')).toBe(0);
+	});
 });

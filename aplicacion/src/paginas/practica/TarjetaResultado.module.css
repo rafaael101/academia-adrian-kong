@@ -67,6 +67,12 @@
 	font-weight: 700;
 }
 
+.nota {
+	margin-top: var(--espacio-5);
+	color: var(--color-info);
+	font-size: var(--texto-chico);
+}
+
 .pie {
 	display: flex;
 	align-items: flex-end;
