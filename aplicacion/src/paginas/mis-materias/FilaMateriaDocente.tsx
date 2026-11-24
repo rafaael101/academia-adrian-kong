@@ -29,7 +29,7 @@ export function FilaMateriaDocente({ materiaDocente }: PropsFilaMateriaDocente) 
 	return (
 		<Link to={crearRutaRetosMateria(materia.id)} className={estilos.fila}>
 			<div className={estilos.recuadro}>
-				<RecuadroArea areaId={materia.areaId} />
+				<RecuadroArea areaId={materia.areaId} materiaId={materia.id} />
 			</div>
 			<div className={estilos.datos}>
 				<h2 className={estilos.nombre}>{materia.nombre}</h2>
