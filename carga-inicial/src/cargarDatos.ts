@@ -14,7 +14,7 @@ import type { Firestore } from 'firebase-admin/firestore';
 // Con esta variable, Firebase Admin solo se conecta al emulador: el script no puede tocar el proyecto real.
 process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
 
-const ID_PROYECTO = 'academia-adrian-kong-7d27c';
+const ID_PROYECTO = 'annular-strata-473818-m1';
 
 interface DocenteAutorizado {
 	correo: string;
