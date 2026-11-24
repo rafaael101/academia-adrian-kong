@@ -1,14 +1,14 @@
 /**
  * @file TarjetaResultado.tsx
  * @description Retroalimentación de un reto: resultado, argumentación y concepto.
- * @requerimientos RF-10, RF-11 | HU-09, HU-10
+ * @requerimientos RF-10, RF-11, RF-22 | HU-09, HU-10, HU-11
  */
 import { Boton } from '../../componentes/base/Boton';
 import { LETRAS_OPCIONES } from '../../constantes/reglasJuego';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 
 import type { Modo } from '../../tipos/practica';
-import type { RespuestaEnviarRespuesta } from '../../tipos/retos';
+import type { RespuestaEnviarRespuesta, ResultadoIntento } from '../../tipos/retos';
 
 import estilos from './TarjetaResultado.module.css';
 
@@ -21,17 +21,25 @@ interface PropsTarjetaResultado {
 	alSiguiente: () => void;
 }
 
+// Lo que cambia en el encabezado de la tarjeta según el resultado.
+interface VarianteTarjeta {
+	clase: string;
+	icono: string;
+	titulo: string;
+}
+
 export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: PropsTarjetaResultado) {
+	const variante = obtenerVariante(respuesta.resultado);
 	const esAcierto = respuesta.resultado === 'acierto';
 
 	return (
 		<aside className={estilos.tarjeta} role="status">
-			<div className={esAcierto ? estilos.encabezadoAcierto : estilos.encabezadoError}>
+			<div className={variante.clase}>
 				<span className={estilos.icono}>
-					<img src={esAcierto ? '/iconos/palomita-clara.svg' : '/iconos/foco.svg'} alt="" />
+					<img src={variante.icono} alt="" />
 				</span>
 				<div>
-					<h2 className={estilos.titulo}>{esAcierto ? TEXTOS.aciertoTitulo : TEXTOS.errorTitulo}</h2>
+					<h2 className={estilos.titulo}>{variante.titulo}</h2>
 					<p className={estilos.detalle}>{escribirDetalle(respuesta)}</p>
 				</div>
 			</div>
@@ -59,10 +67,20 @@ export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: P
 	);
 }
 
+function obtenerVariante(resultado: ResultadoIntento): VarianteTarjeta {
+	if (resultado === 'acierto') {
+		return { clase: estilos.encabezadoAcierto, icono: '/iconos/palomita-clara.svg', titulo: TEXTOS.aciertoTitulo };
+	}
+	if (resultado === 'error') {
+		return { clase: estilos.encabezadoError, icono: '/iconos/foco.svg', titulo: TEXTOS.errorTitulo };
+	}
+	return { clase: estilos.encabezadoAgotado, icono: '/iconos/reloj-claro.svg', titulo: TEXTOS.agotadoTitulo };
+}
+
 function escribirDetalle(respuesta: RespuestaEnviarRespuesta): string {
 	const letraCorrecta = LETRAS_OPCIONES[respuesta.indiceCorrecto];
-	if (respuesta.opcionElegida === null) {
-		return `${TEXTOS.laCorrecta} ${letraCorrecta}.`;
+	if (respuesta.resultado === 'tiempo_agotado' || respuesta.opcionElegida === null) {
+		return `${TEXTOS.agotadoDetalle} ${TEXTOS.laCorrecta} ${letraCorrecta}.`;
 	}
 	const elegiste = `${TEXTOS.elegiste} ${LETRAS_OPCIONES[respuesta.opcionElegida]}.`;
 	if (respuesta.resultado === 'acierto') {

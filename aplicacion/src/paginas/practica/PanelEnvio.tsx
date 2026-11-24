@@ -30,11 +30,7 @@ export function PanelEnvio({ modo, estado, puedeEnviar, alEnviar }: PropsPanelEn
 			<GloboMascota texto={modo === 'normal' ? TEXTOS.globoNormal : TEXTOS.globoEntrenamiento} />
 			<div className={estilos.enviar}>
 				{tieneError && <Aviso texto={TEXTOS.noEnviado} />}
-				<Boton
-					variante="primario"
-					estaDeshabilitado={estado === 'enviando' || !puedeEnviar}
-					alPulsar={alEnviar}
-				>
+				<Boton variante="primario" estaDeshabilitado={!puedeEnviar} alPulsar={alEnviar}>
 					{tieneError ? TEXTOS.reintentar : TEXTOS.enviar}
 				</Boton>
 			</div>

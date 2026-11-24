@@ -1,7 +1,7 @@
 /**
  * @file registrarIntento.ts
  * @description Registra el intento de una entrega y actualiza el progreso del estudiante en el tema.
- * @requerimientos RF-07, RF-09, RF-11, RF-14, RF-50, RNF-07 | HU-09, HU-10
+ * @requerimientos RF-07, RF-09, RF-11, RF-14, RF-22, RF-50, RNF-07 | HU-09, HU-10, HU-11
  */
 import { baseDatos } from '../comun/firestore';
 import { actualizarTemaUsuario } from '../reglas-negocio/actualizarTemaUsuario';
@@ -25,6 +25,12 @@ interface DatosIntento {
 export function registrarIntento(transaccion: Transaction, datos: DatosIntento): Intento {
 	const { entrega, reto, tema, opcionElegida, resultado, ahora } = datos;
 	const akPoints = calcularAkPoints(resultado, entrega.modo, entrega.dificultad);
+	const tiempoEmpleadoSeg = calcularTiempoEmpleado(
+		entrega.horaEntrega.toMillis(),
+		ahora.toMillis(),
+		entrega.tiempoLimiteSeg,
+		resultado,
+	);
 	const intento: Intento = {
 		retoId: entrega.retoId,
 		temaId: entrega.temaId,
@@ -34,7 +40,7 @@ export function registrarIntento(transaccion: Transaction, datos: DatosIntento):
 		dificultad: entrega.dificultad,
 		opcionElegida,
 		resultado,
-		tiempoEmpleadoSeg: calcularTiempoEmpleado(entrega.horaEntrega.toMillis(), ahora.toMillis()),
+		tiempoEmpleadoSeg,
 		akPoints,
 		concepto: reto.concepto,
 		creadoEn: ahora,

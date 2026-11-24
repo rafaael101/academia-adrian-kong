@@ -1,7 +1,7 @@
 /**
  * @file PaginaPractica.tsx
  * @description Pantalla del reto. Sin una práctica configurada, lleva a Inicio.
- * @requerimientos RF-06, RF-08, RF-10, RF-11 | HU-06, HU-08, HU-09, HU-10
+ * @requerimientos RF-06, RF-08, RF-10, RF-11, RF-22 | HU-06, HU-08, HU-09, HU-10, HU-11
  */
 import { Navigate, useNavigate } from 'react-router';
 
@@ -22,7 +22,7 @@ const TEXTOS = TEXTOS_INTERFAZ.reto;
 
 export function PaginaPractica() {
 	const navegar = useNavigate();
-	const { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar } = useReto();
+	const { estado, entrega, respuesta, materiaId, numeroPedido, pedirSiguiente, enviar, reintentarEnvio } = useReto();
 
 	const esPantallaReto = ['pregunta', 'enviando', 'error_envio', 'resultado'].includes(estado);
 	const tieneReto = esPantallaReto && entrega !== null && entrega.reto !== null;
@@ -41,7 +41,14 @@ export function PaginaPractica() {
 
 	return (
 		<>
-			<EncabezadoReto entrega={tieneReto ? entrega : null} alSalir={() => navegar(RUTAS.inicio)} />
+			<EncabezadoReto
+				key={numeroPedido}
+				entrega={tieneReto ? entrega : null}
+				estado={estado}
+				respuesta={respuesta}
+				alAgotarse={() => enviar(null)}
+				alSalir={() => navegar(RUTAS.inicio)}
+			/>
 			<main>
 				{estado === 'cargando' && (
 					<div className={estilos.carga}>
@@ -59,7 +66,7 @@ export function PaginaPractica() {
 						modo={entrega.modo}
 						estado={estado}
 						respuesta={respuesta}
-						alEnviar={enviar}
+						alEnviar={estado === 'error_envio' ? reintentarEnvio : enviar}
 						alTerminar={irMateria}
 						alSiguiente={pedirSiguiente}
 					/>
