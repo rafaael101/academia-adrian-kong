@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+funciones/lib/
+
+# Correos reales de los docentes
+carga-inicial/datos/docentes.json
+
+# Secretos
+.env
+.env.*
+*adminsdk*.json
+serviceAccount*.json
+
+# Depuración de los emuladores
+*-debug.log
+.firebase/
