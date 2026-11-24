@@ -1,0 +1,35 @@
+/* Tamaños medidos en el diseño. */
+.semestre,
+.area {
+	border: var(--borde-grueso) solid var(--color-borde-fuerte);
+	border-radius: var(--radio);
+	background-color: var(--color-borde);
+	cursor: pointer;
+}
+
+.semestre {
+	width: 86px;
+	height: 68px;
+	color: var(--color-texto-terciario);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.area {
+	height: 52px;
+	padding: 0 calc(var(--espacio-4) + var(--borde-grueso));
+	color: var(--color-texto-secundario);
+}
+
+/* Estas dos clases van después de las anteriores para que sus colores sean los que queden. */
+.elegida {
+	border-color: var(--color-acento);
+	background-color: var(--color-acento);
+	color: var(--color-sobre-acento);
+}
+
+.rechazada {
+	border-color: var(--color-error);
+	color: var(--color-texto);
+}

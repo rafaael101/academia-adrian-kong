@@ -1,7 +1,8 @@
 /**
  * @file verificarCuenta.ts
- * @description Verifica el dominio y la sesión, asigna el rol y responde a dónde debe llegar la cuenta.
- * @requerimientos RF-01, RF-02, RF-48, RNF-10 | HU-01, HU-02
+ * @description Verifica el dominio y la sesión, asigna el rol, da su alias al estudiante con perfil y responde a
+ * dónde debe llegar la cuenta.
+ * @requerimientos RF-01, RF-02, RF-31, RF-48, RNF-10 | HU-01, HU-02, HU-03
  */
 import { getAuth } from 'firebase-admin/auth';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
@@ -14,6 +15,8 @@ import { REGION_FUNCIONES } from '../constantes/region';
 import { calcularRol } from '../reglas-negocio/calcularRol';
 import { esCorreoInstitucional } from '../reglas-negocio/esCorreoInstitucional';
 import { estaSesionExpirada } from '../reglas-negocio/estaSesionExpirada';
+
+import { crearAlias } from './crearAlias';
 
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import type { RespuestaVerificarCuenta, Rol } from '../tipos/cuenta';
@@ -70,7 +73,17 @@ async function revisarCuenta(uid: string, token: DecodedIdToken, correo: string)
 	}
 
 	const perfil = await baseDatos.doc(`perfiles/${uid}`).get();
-	return { sesionExpirada: false, rol, tienePerfil: perfil.exists };
+	if (!perfil.exists) {
+		return { sesionExpirada: false, rol, tienePerfil: false };
+	}
+
+	// RF-31: El alias se crea la primera vez que la verificación encuentra el perfil. Si esa vez falla, la
+	// cuenta no pasa a Inicio y el alias se crea en la siguiente verificación.
+	const usuario = await baseDatos.doc(`usuarios/${uid}`).get();
+	if (usuario.get('alias') === undefined) {
+		await crearAlias(uid);
+	}
+	return { sesionExpirada: false, rol, tienePerfil: true };
 }
 
 async function guardarUsuario(uid: string, token: DecodedIdToken, correo: string, rol: Rol): Promise<void> {

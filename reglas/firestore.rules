@@ -1,6 +1,6 @@
 // @file firestore.rules
-// @description Define la condición base de acceso y niega todo lo que todavía no tiene una regla propia.
-// @requerimientos RNF-02, RNF-03, RI-03 | HU-01, T-04
+// @description Define la condición base de acceso, deja al estudiante crear su perfil una sola vez y niega todo lo demás.
+// @requerimientos RF-04, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, T-04
 rules_version = '2';
 
 service cloud.firestore {
@@ -19,9 +19,54 @@ service cloud.firestore {
 				&& request.auth.token.rol in ['estudiante', 'docente'];
 		}
 
+		// RF-49: Las 9 áreas. Deben coincidir con aplicacion/src/constantes/areas.ts.
+		function idsAreas() {
+			return [
+				'fundamentos-programacion',
+				'desarrollo-aplicaciones-backend',
+				'diseno-interfaces-ux',
+				'algoritmos-datos-ia',
+				'nube-tecnologias-emergentes',
+				'infraestructura-redes-seguridad',
+				'analisis-diseno-software',
+				'calidad-pruebas',
+				'gestion-innovacion-investigacion'
+			];
+		}
+
+		// RNF-02: La interfaz ya valida el semestre y las áreas, pero esa validación se puede saltar.
+		// Esta función es la protección real: revisa cada campo del perfil que se quiere guardar.
+		// creadoEn debe ser la hora del servidor (request.time), para que el navegador no invente la fecha.
+		function esPerfilValido(perfil) {
+			return perfil.keys().hasOnly(['semestre', 'areasInteres', 'creadoEn'])
+				&& perfil.keys().hasAll(['semestre', 'areasInteres', 'creadoEn'])
+				&& perfil.semestre is int
+				&& perfil.semestre >= 3
+				&& perfil.semestre <= 8
+				&& perfil.areasInteres is list
+				&& perfil.areasInteres.size() <= 3
+				&& perfil.areasInteres.hasOnly(idsAreas())
+				&& noTieneRepetidos(perfil.areasInteres)
+				&& perfil.creadoEn == request.time;
+		}
+
+		// RF-49: Un conjunto no guarda repetidos. Si mide lo mismo que la lista, ningún elemento se repite.
+		function noTieneRepetidos(lista) {
+			return lista.toSet().size() == lista.size();
+		}
+
 		// RNF-02: Nadie lee ni escribe por defecto, para que ningún dato quede abierto antes de T-04.
 		match /{documento=**} {
 			allow read, write: if false;
+		}
+
+		match /perfiles/{uid} {
+			// RI-03: El estudiante crea solo su propio perfil. Se usa create y no write porque escribir
+			// sobre un perfil que ya existe es una actualización, y así queda negada: el perfil no se edita.
+			allow create: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid
+				&& esPerfilValido(request.resource.data);
 		}
 	}
 }
