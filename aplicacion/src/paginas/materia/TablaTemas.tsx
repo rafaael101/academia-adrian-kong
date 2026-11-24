@@ -1,7 +1,7 @@
 /**
  * @file TablaTemas.tsx
- * @description Temas de una unidad, en su orden. La primera columna es para las casillas de la práctica.
- * @requerimientos RF-05, RC-10 | HU-05
+ * @description Temas de una unidad, en su orden, con las casillas para elegirlos.
+ * @requerimientos RF-05, RF-06, RC-10 | HU-05, HU-06
  */
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 import { FilaTema } from './FilaTema';
@@ -14,9 +14,11 @@ const TEXTOS = TEXTOS_INTERFAZ.materia;
 
 interface PropsTablaTemas {
 	temas: Tema[];
+	temaIds: string[];
+	alPulsarTema: (tema: Tema) => void;
 }
 
-export function TablaTemas({ temas }: PropsTablaTemas) {
+export function TablaTemas({ temas, temaIds, alPulsarTema }: PropsTablaTemas) {
 	return (
 		<table className={estilos.tabla}>
 			<thead>
@@ -30,7 +32,12 @@ export function TablaTemas({ temas }: PropsTablaTemas) {
 			</thead>
 			<tbody>
 				{temas.map((tema) => (
-					<FilaTema key={tema.id} tema={tema} />
+					<FilaTema
+						key={tema.id}
+						tema={tema}
+						estaElegido={temaIds.includes(tema.id)}
+						alPulsar={() => alPulsarTema(tema)}
+					/>
 				))}
 			</tbody>
 		</table>

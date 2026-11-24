@@ -1,0 +1,21 @@
+/* Tamaño medido en el diseño. */
+.casilla {
+	display: block;
+	width: 25px;
+	height: 25px;
+	margin: 0;
+	border: var(--borde-grueso) solid var(--color-texto-deshabilitado);
+	border-radius: var(--radio);
+	appearance: none;
+	cursor: pointer;
+}
+
+.casilla:checked {
+	border-color: var(--color-acento);
+	background: var(--color-acento) url('/iconos/palomita.svg') center no-repeat;
+}
+
+.casilla:disabled {
+	border-color: var(--color-borde-fuerte);
+	cursor: not-allowed;
+}

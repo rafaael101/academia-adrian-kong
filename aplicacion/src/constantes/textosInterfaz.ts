@@ -1,7 +1,7 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-44, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -37,6 +37,15 @@ export const TEXTOS_INTERFAZ = {
 		reintentar: 'Reintentar',
 	},
 	inicio: {
+		primerReto: 'Empieza con tu primer reto.',
+		eligeMateria:
+			'Elige una materia de tu semestre o pulsa Jugar para empezar con la primera. Cada reto dura 5 minutos o menos.',
+		ultimaPractica: 'Tu última práctica',
+		teoria: 'Teoría',
+		practica: 'Práctica',
+		modoNormal: 'Modo normal',
+		modoEntrenamiento: 'Modo entrenamiento',
+		jugar: 'Jugar',
 		tusMaterias: 'Tus materias de',
 		sufijoSemestre: '.º semestre',
 		verTodas: 'Ver todas las materias',
@@ -66,6 +75,25 @@ export const TEXTOS_INTERFAZ = {
 		columnaRetos: 'Retos',
 		sinDato: '—',
 		sinRetos: 'No hay retos disponibles para este tema en este momento',
+	},
+	panelPractica: {
+		titulo: 'Configura tu práctica',
+		temasElegidos: 'Temas elegidos',
+		modalidad: 'Modalidad',
+		teoria: 'Teoría',
+		detalleTeoria: 'Conceptos y definiciones',
+		practica: 'Práctica',
+		detallePractica: 'Código y casos',
+		modo: 'Modo',
+		normal: 'Normal',
+		detalleNormal: 'Ganas AK Points y racha',
+		entrenamiento: 'Entrenamiento',
+		detalleEntrenamiento: 'Practica sin que cuente',
+		nota: 'Rondas de 5 retos de máximo 5 minutos cada uno. Cada tema empieza en dificultad media y sube o baja cada 5 retos según tus aciertos.',
+		empezar: 'Empezar práctica',
+		faltaTema: 'Falta elegir un tema. Marca al menos uno para empezar.',
+		noGuardado: 'No pudimos empezar tu práctica. Revisa tu conexión e intenta de nuevo.',
+		reintentar: 'Reintentar',
 	},
 	errorCarga: {
 		inicio: 'No pudimos cargar tu inicio.',
