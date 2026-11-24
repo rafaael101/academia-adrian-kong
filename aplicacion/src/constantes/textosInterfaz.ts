@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-23, RF-44, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-15
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-23, RF-25, RF-44, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-13, HU-15
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -110,6 +110,21 @@ export const TEXTOS_INTERFAZ = {
 		sinRetos:
 			'Por ahora no hay más retos de estos temas en esta modalidad. Elige otros temas o cambia la modalidad para seguir practicando.',
 		elegirTemas: 'Elegir otros temas',
+		sinRevisar: 'Sin revisar',
+		revisado: 'Revisado por el docente',
+		aciertoTitulo: '¡Correcto!',
+		errorTitulo: 'Este concepto vale la pena reforzarlo',
+		elegiste: 'Elegiste la',
+		laCorrecta: 'La correcta es la',
+		porQue: 'Por qué',
+		concepto: 'Concepto',
+		conceptoReforzar: 'Concepto para reforzar',
+		tuRespuesta: 'Tu respuesta',
+		correcta: 'Correcta',
+		terminar: 'Terminar',
+		siguiente: 'Siguiente reto',
+		noEnviado: 'No pudimos enviar tu respuesta. Revisa tu conexión e intenta de nuevo.',
+		reintentar: 'Reintentar',
 		salirTitulo: '¿Salir del reto?',
 		salirTexto: 'Si sales ahora, este reto contará como no acertado. No pierdes AK Points.',
 		seguirRespondiendo: 'Seguir respondiendo',

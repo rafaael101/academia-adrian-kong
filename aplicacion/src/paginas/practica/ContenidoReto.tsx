@@ -1,17 +1,17 @@
 /**
  * @file ContenidoReto.tsx
- * @description El reto en pantalla: enunciado, código, opciones y la columna de la mascota.
- * @requerimientos RF-08, RF-23 | HU-08, HU-15
+ * @description El reto en pantalla: a la izquierda la pregunta y a la derecha la mascota o el resultado.
+ * @requerimientos RF-08, RF-09, RF-10, RF-23, RF-50 | HU-08, HU-09, HU-15
  */
 import { useState } from 'react';
 
-import { Boton } from '../../componentes/base/Boton';
 import { FragmentoCodigo } from '../../componentes/dominio/FragmentoCodigo';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
-import { GloboMascota } from './GloboMascota';
 import { ListaOpciones } from './ListaOpciones';
+import { PanelEnvio } from './PanelEnvio';
+import { TarjetaResultado } from './TarjetaResultado';
 
-import type { RetoPublico } from '../../tipos/retos';
+import type { EstadoPractica, RespuestaEnviarRespuesta, RetoPublico } from '../../tipos/retos';
 
 import estilos from './ContenidoReto.module.css';
 
@@ -19,30 +19,40 @@ const TEXTOS = TEXTOS_INTERFAZ.reto;
 
 interface PropsContenidoReto {
 	reto: RetoPublico;
+	estado: EstadoPractica;
+	respuesta: RespuestaEnviarRespuesta | null;
+	alEnviar: (opcionElegida: number | null) => void;
+	alTerminar: () => void;
+	alSiguiente: () => void;
 }
 
-export function ContenidoReto({ reto }: PropsContenidoReto) {
+export function ContenidoReto({ reto, estado, respuesta, alEnviar, alTerminar, alSiguiente }: PropsContenidoReto) {
 	const [opcionElegida, setOpcionElegida] = useState<number | null>(null);
 
-	// TODO(AAK-54): Enviar la respuesta. Mientras tanto el botón está deshabilitado.
-	function manejarEnvio() {}
-
 	return (
-		<div className={estilos.contenido}>
+		<div className={respuesta === null ? estilos.contenido : estilos.contenidoResultado}>
 			<section className={estilos.pregunta}>
 				<h2 className={estilos.enunciado}>{reto.enunciado}</h2>
 				{reto.fragmentoCodigo !== null && <FragmentoCodigo codigo={reto.fragmentoCodigo} />}
-				<p className={estilos.instruccion}>{TEXTOS.eligeRespuesta}</p>
-				<ListaOpciones reto={reto} opcionElegida={opcionElegida} alElegir={setOpcionElegida} />
+				{respuesta === null && <p className={estilos.instruccion}>{TEXTOS.eligeRespuesta}</p>}
+				<ListaOpciones
+					reto={reto}
+					opcionElegida={opcionElegida}
+					respuesta={respuesta}
+					estaBloqueada={estado !== 'pregunta'}
+					alElegir={setOpcionElegida}
+				/>
 			</section>
-			<aside className={estilos.lateral}>
-				<GloboMascota texto={TEXTOS.globoNormal} />
-				<div className={estilos.enviar}>
-					<Boton variante="primario" estaDeshabilitado alPulsar={manejarEnvio}>
-						{TEXTOS.enviar}
-					</Boton>
-				</div>
-			</aside>
+			{respuesta === null && (
+				<PanelEnvio
+					estado={estado}
+					puedeEnviar={opcionElegida !== null}
+					alEnviar={() => alEnviar(opcionElegida)}
+				/>
+			)}
+			{respuesta !== null && (
+				<TarjetaResultado respuesta={respuesta} alTerminar={alTerminar} alSiguiente={alSiguiente} />
+			)}
 		</div>
 	);
 }

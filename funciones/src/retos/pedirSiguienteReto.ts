@@ -17,6 +17,7 @@ import { elegirTema } from '../reglas-negocio/elegirTema';
 import { crearEntrega } from './crearEntrega';
 import { leerCandidatos } from './leerCandidatos';
 import { leerPractica } from './leerPractica';
+import { leerUltimaEntrega } from './leerUltimaEntrega';
 
 import type { Transaction } from 'firebase-admin/firestore';
 import type { RespuestaPedirSiguienteReto } from '../tipos/reto';
@@ -57,9 +58,8 @@ async function entregarReto(
 }
 
 async function ordenarTemas(transaccion: Transaction, uid: string, practica: Practica): Promise<TemaPractica[]> {
-	const consulta = baseDatos.collection('entregas').where('uid', '==', uid).orderBy('horaEntrega', 'desc').limit(1);
-	const entregas = await transaccion.get(consulta);
-	const ultimoTemaId: string | null = entregas.empty ? null : entregas.docs[0].get('temaId');
+	const ultimaEntrega = await leerUltimaEntrega(transaccion, uid);
+	const ultimoTemaId = ultimaEntrega === null ? null : ultimaEntrega.temaId;
 
 	const temaIds = practica.temas.map((tema) => tema.id);
 	const conRetos = practica.temas.filter((tema) => tema.retosDisponibles[practica.modalidad] > 0);

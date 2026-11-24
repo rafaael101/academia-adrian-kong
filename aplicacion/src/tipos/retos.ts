@@ -1,7 +1,7 @@
 /**
  * @file retos.ts
- * @description Tipos de los retos que recibe el estudiante. Deben coincidir con funciones/src/tipos/reto.ts.
- * @requerimientos RF-08, RF-23, RNF-03 | HU-08, HU-15
+ * @description Tipos de los retos que recibe el estudiante. Deben coincidir con funciones/src/tipos/reto.ts e intento.ts.
+ * @requerimientos RF-08, RF-09, RF-10, RF-23, RNF-03 | HU-08, HU-09, HU-15
  */
 import type { Modalidad, Modo } from './practica';
 
@@ -22,6 +22,8 @@ export interface RetoPublico {
 	estado: EstadoReto;
 }
 
+export type ResultadoIntento = 'acierto' | 'error' | 'tiempo_agotado';
+
 export interface RespuestaPedirSiguienteReto {
 	// null si ningún tema de la práctica tiene retos de la modalidad.
 	reto: RetoPublico | null;
@@ -29,3 +31,22 @@ export interface RespuestaPedirSiguienteReto {
 	modo: Modo;
 	tiempoLimiteSeg: number | null;
 }
+
+export interface SolicitudEnviarRespuesta {
+	opcionElegida: number | null;
+}
+
+export interface RespuestaEnviarRespuesta {
+	resultado: ResultadoIntento;
+	// null si no se envió una opción.
+	opcionElegida: number | null;
+	indiceCorrecto: number;
+	argumentacion: string;
+	concepto: string;
+	tiempoEmpleadoSeg: number;
+	akPoints: number;
+}
+
+// Estados de la pantalla del reto.
+export type EstadoPractica =
+	'cargando' | 'error' | 'vacio' | 'sin_practica' | 'pregunta' | 'enviando' | 'error_envio' | 'resultado';

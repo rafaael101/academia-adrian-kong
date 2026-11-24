@@ -1,10 +1,19 @@
 /* Columnas medidas en el diseño, a 1440 × 900. */
-.contenido {
+.contenido,
+.contenidoResultado {
 	display: grid;
-	grid-template-columns: minmax(0, 800px) minmax(0, 1fr);
-	gap: calc(var(--espacio-6) + var(--espacio-4));
 	min-height: calc(100vh - var(--alto-barra-superior) - var(--borde-grueso));
 	padding: var(--espacio-6) calc(var(--espacio-5) + var(--espacio-4));
+}
+
+.contenido {
+	grid-template-columns: minmax(0, 800px) minmax(0, 1fr);
+	gap: calc(var(--espacio-6) + var(--espacio-4));
+}
+
+.contenidoResultado {
+	grid-template-columns: minmax(0, 764px) minmax(0, 1fr);
+	gap: calc(var(--espacio-5) + var(--espacio-4));
 }
 
 .pregunta {
@@ -24,20 +33,4 @@
 .instruccion {
 	color: var(--color-texto-terciario);
 	font-size: var(--texto-chico);
-}
-
-.lateral {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: var(--espacio-5);
-	padding-top: var(--margen-pagina);
-}
-
-.enviar {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: var(--espacio-4);
-	padding-bottom: var(--margen-pagina);
 }

@@ -1,7 +1,7 @@
 /**
  * @file reglasJuego.ts
  * @description Constantes de las reglas del sistema que usa el Servidor.
- * @requerimientos RF-01, RF-07, RF-13, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-15
+ * @requerimientos RF-01, RF-07, RF-13, RF-14, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-09, HU-15
  */
 import type { Dificultad } from '../tipos/reto';
 
@@ -22,6 +22,9 @@ export const RETOS_POR_BLOQUE = 5;
 export const DIFICULTAD_INICIAL: Dificultad = 'media';
 export const ACIERTOS_PARA_SUBIR = 4;
 export const ACIERTOS_PARA_BAJAR = 2;
+
+// RF-14: Lo que da un acierto en modo normal.
+export const AK_POINTS_POR_DIFICULTAD: Record<Dificultad, number> = { facil: 10, media: 20, dificil: 30 };
 
 // RF-13, RF-22: Límites de un reto publicado.
 export const TIEMPO_MAXIMO_RETO_SEG = 300;
