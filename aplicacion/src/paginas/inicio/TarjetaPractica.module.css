@@ -1,0 +1,30 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.tarjeta {
+	width: 100%;
+	padding: calc(var(--espacio-5) - var(--borde-grueso)) var(--espacio-5);
+	border-left: calc(var(--alto-indicador-pestania) + var(--borde-grueso)) solid var(--color-acento);
+	background-color: var(--color-superficie);
+}
+
+.etiqueta {
+	margin-bottom: var(--espacio-2);
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+/* Los nombres se recortan a dos renglones. */
+.temas {
+	display: -webkit-box;
+	overflow: hidden;
+	margin-bottom: var(--espacio-2);
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-base) * 1.4);
+	font-weight: 700;
+	line-height: 1.25;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.detalle {
+	color: var(--color-texto-secundario);
+}

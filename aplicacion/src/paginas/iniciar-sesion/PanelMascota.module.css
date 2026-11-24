@@ -1,0 +1,124 @@
+.panel {
+	display: flex;
+	align-items: center;
+	background-color: var(--color-fondo-profundo);
+}
+
+/* Posiciones medidas en el diseño, sobre un panel de 700 × 900. */
+.lienzo {
+	position: relative;
+	width: 700px;
+	height: 900px;
+}
+
+.platano1,
+.platano2,
+.platano3,
+.platano4,
+.platano5,
+.platano6,
+.platano7,
+.fuego1,
+.fuego2,
+.fuego3,
+.fuego4,
+.circulo,
+.recorte,
+.mascota {
+	position: absolute;
+}
+
+.platano1 {
+	top: 80px;
+	left: 238px;
+	width: 54px;
+}
+
+.platano2 {
+	top: 62px;
+	left: 538.5px;
+	width: 63px;
+}
+
+.platano3 {
+	top: 260px;
+	left: 77.5px;
+	width: 45px;
+}
+
+.platano4 {
+	top: 500px;
+	left: 608.7px;
+	width: 66.6px;
+}
+
+.platano5 {
+	top: 630px;
+	left: 157.2px;
+	width: 39.6px;
+}
+
+.platano6 {
+	top: 750px;
+	left: 49.8px;
+	width: 86.4px;
+}
+
+.platano7 {
+	top: 790px;
+	left: 582px;
+	width: 36px;
+}
+
+.fuego1 {
+	top: 145px;
+	left: 138px;
+	width: 30px;
+	height: 30px;
+}
+
+.fuego2 {
+	top: 205px;
+	left: 590px;
+	width: 48px;
+	height: 48px;
+}
+
+.fuego3 {
+	top: 415px;
+	left: 25px;
+	width: 56px;
+	height: 56px;
+}
+
+.fuego4 {
+	top: 700px;
+	left: 395px;
+	width: 52px;
+	height: 52px;
+}
+
+.circulo {
+	top: 174px;
+	left: 104px;
+	width: 512px;
+	height: 512px;
+	border: var(--borde-grueso) solid var(--color-borde);
+	border-radius: var(--radio-circulo);
+	background-color: var(--color-superficie);
+}
+
+.recorte {
+	top: 190px;
+	left: 120px;
+	width: 480px;
+	height: 480px;
+	overflow: hidden;
+	border-radius: var(--radio-circulo);
+}
+
+.mascota {
+	top: -6.6px;
+	left: -34px;
+	width: 547px;
+}

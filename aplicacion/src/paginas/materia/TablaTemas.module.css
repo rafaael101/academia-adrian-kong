@@ -1,0 +1,38 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.tabla {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.tabla th {
+	height: 40px;
+	padding: 0;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+	font-weight: 400;
+	text-align: left;
+}
+
+.tabla .casilla {
+	width: 60px;
+}
+
+.tabla .tema {
+	width: auto;
+}
+
+.tabla .dificultad {
+	width: 130px;
+}
+
+.tabla .aciertos {
+	width: 250px;
+	text-align: right;
+}
+
+.tabla .retos {
+	width: 86px;
+	padding-right: calc(var(--espacio-4) + var(--espacio-1));
+	text-align: right;
+}

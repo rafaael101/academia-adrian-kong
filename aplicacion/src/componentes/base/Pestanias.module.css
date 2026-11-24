@@ -1,0 +1,25 @@
+.pestanias {
+	display: flex;
+	gap: var(--espacio-2);
+}
+
+/* Tamaños medidos en el diseño. */
+.pestania,
+.pestaniaElegida {
+	height: 50px;
+	padding: 0 calc(var(--espacio-5) - var(--borde-grueso));
+	border: var(--borde-grueso) solid var(--color-borde-fuerte);
+	border-radius: var(--radio);
+	background: none;
+	color: var(--color-texto-terciario);
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-base) * 1.2);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.pestaniaElegida {
+	border-color: var(--color-acento);
+	background-color: var(--color-acento);
+	color: var(--color-sobre-acento);
+}

@@ -1,0 +1,582 @@
+[
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Cuál es una función principal del sistema operativo?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Diseñar las páginas web del usuario",
+			"Administrar los recursos de la computadora",
+			"Traducir los manuales del hardware",
+			"Corregir los errores de los programas"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "El sistema operativo reparte el procesador, la memoria, el almacenamiento y los dispositivos entre los programas que los necesitan.",
+		"concepto": "Administración de recursos",
+		"contextoLaboral": null,
+		"estado": "revisado"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Qué componente decide qué proceso usa el procesador en cada momento?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"El planificador de procesos",
+			"El sistema de archivos",
+			"El controlador de impresora",
+			"El intérprete de comandos"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "El planificador elige, entre los procesos listos, cuál recibe el procesador y durante cuánto tiempo.",
+		"concepto": "Planificación de procesos",
+		"contextoLaboral": null,
+		"estado": "revisado"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Qué función del sistema operativo organiza los datos en carpetas y archivos?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"La gestión de procesos",
+			"La gestión de memoria",
+			"La gestión del almacenamiento",
+			"La gestión de la red"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "El sistema de archivos, parte de la gestión del almacenamiento, organiza los datos en directorios y archivos y controla su ubicación en el disco.",
+		"concepto": "Gestión del almacenamiento",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Qué permite que un programa use la impresora sin conocer sus detalles técnicos?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"El monitor de recursos",
+			"El controlador del dispositivo",
+			"El gestor de ventanas",
+			"El antivirus"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "El controlador traduce las peticiones generales del sistema operativo a las órdenes específicas de cada dispositivo.",
+		"concepto": "Controlador de dispositivo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Qué busca el sistema operativo con el objetivo de conveniencia?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Que la computadora sea más fácil de usar",
+			"Que el procesador consuma menos energía",
+			"Que los programas no ocupen memoria",
+			"Que solo haya un usuario por equipo"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "La conveniencia es que el usuario y sus programas usen el equipo sin tratar directamente con el hardware.",
+		"concepto": "Conveniencia",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "Un programa necesita leer un archivo. ¿Cómo le pide ese servicio al núcleo?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Escribe directamente en el disco",
+			"Hace una llamada al sistema",
+			"Cambia la configuración del arranque",
+			"Reinicia el planificador"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "Una llamada al sistema pasa el control al núcleo, que revisa los permisos y hace la operación por el programa.",
+		"concepto": "Llamadas al sistema",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Por qué existen el modo usuario y el modo núcleo?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Para que cada usuario tenga su escritorio",
+			"Para ejecutar más rápido los juegos",
+			"Para impedir que un programa ejecute instrucciones privilegiadas",
+			"Para separar los archivos por tipo"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "Las instrucciones privilegiadas solo se ejecutan en modo núcleo. Así, un programa con errores o malicioso no controla el hardware por su cuenta.",
+		"concepto": "Modo usuario y modo núcleo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "El sistema impide que un proceso lea la memoria de otro. ¿Qué función cumple?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Protección",
+			"Compilación",
+			"Impresión",
+			"Respaldo"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "La protección controla qué recursos puede usar cada proceso; aislar la memoria evita que uno dañe o espíe a otro.",
+		"concepto": "Protección",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Qué objetivo se cumple cuando otro proceso usa el procesador mientras uno espera el disco?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Portabilidad",
+			"Eficiencia",
+			"Estética",
+			"Compatibilidad"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "Aprovechar el procesador durante la espera reduce el tiempo ocioso: es un uso eficiente de los recursos.",
+		"concepto": "Eficiencia",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Qué hace el sistema operativo cuando un programa intenta usar una dirección de memoria que no le pertenece?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Le cede la memoria del otro programa",
+			"Ignora el acceso y guarda el dato en disco",
+			"Atiende la excepción y normalmente termina el programa",
+			"Apaga el monitor"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "El hardware detecta el acceso no válido y genera una excepción; el núcleo la atiende y por lo general termina el proceso.",
+		"concepto": "Protección de memoria",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Para qué sirve la memoria virtual?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Para guardar contraseñas",
+			"Para dar a cada proceso un espacio de direcciones propio",
+			"Para acelerar la conexión a internet",
+			"Para reemplazar al procesador"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "La memoria virtual da a cada proceso sus propias direcciones y permite usar parte del disco cuando la memoria física no alcanza.",
+		"concepto": "Memoria virtual",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "¿Qué diferencia hay entre un mecanismo y una política en un sistema operativo?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"El mecanismo dice cómo se hace; la política decide qué se hace",
+			"El mecanismo es de software; la política, de hardware",
+			"El mecanismo cambia a diario; la política nunca",
+			"No hay diferencia"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "Por ejemplo, el cambio de contexto es un mecanismo, y elegir qué proceso sigue es una política. Separarlos permite cambiar la política sin reescribir el mecanismo.",
+		"concepto": "Mecanismo y política",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "Un sistema con muchas páginas en disco pasa casi todo el tiempo intercambiándolas. ¿Cómo se llama el problema?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Interbloqueo",
+			"Inanición",
+			"Hiperpaginación",
+			"Fragmentación interna"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "En la hiperpaginación los procesos no tienen suficientes marcos y generan fallos de página sin avanzar en su trabajo.",
+		"concepto": "Hiperpaginación",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "¿Cuál es la ventaja principal de un micronúcleo frente a un núcleo monolítico?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Siempre es más rápido",
+			"Una falla en un servicio fuera del núcleo no tiene por qué detener el sistema",
+			"No necesita llamadas al sistema",
+			"No usa memoria"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "En un micronúcleo muchos servicios corren en modo usuario, así que un servicio que falla puede reiniciarse. El costo es una mayor comunicación entre procesos.",
+		"concepto": "Micronúcleo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "¿Qué función permite saber cuánto procesador y disco usó cada usuario?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"La detección de errores",
+			"La contabilidad de recursos",
+			"La carga de programas",
+			"El control de interrupciones"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "La contabilidad registra el uso de recursos por usuario o proceso; sirve para cobrar, limitar o analizar el sistema.",
+		"concepto": "Contabilidad de recursos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "¿Por qué una interrupción del reloj ayuda a repartir el procesador?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Porque borra los procesos terminados",
+			"Porque ajusta la hora del equipo",
+			"Porque devuelve el control al núcleo aunque el proceso no lo ceda",
+			"Porque aumenta la velocidad del procesador"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "El temporizador interrumpe al proceso en ejecución y el núcleo puede elegir otro; sin él, un ciclo infinito acapararía el procesador.",
+		"concepto": "Planificación apropiativa",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "encuentra_error",
+		"modalidad": "practica",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 120,
+		"enunciado": "En Linux, ¿en qué línea está el error que impide entrar a la carpeta recién creada?",
+		"fragmentoCodigo": "#!/bin/bash\n# Crea una carpeta y entra en ella.\nmkdir reportes\ncd Reportes\npwd",
+		"opciones": [
+			"Línea 1: falta un punto y coma",
+			"Línea 3: mkdir no crea carpetas",
+			"Línea 4: el nombre no coincide, porque se distinguen mayúsculas",
+			"Línea 5: pwd borra la carpeta"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "En los sistemas de archivos habituales de Linux, reportes y Reportes son nombres distintos, así que cd no encuentra la carpeta.",
+		"concepto": "Sistema de archivos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "completa_codigo",
+		"modalidad": "practica",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 120,
+		"enunciado": "¿Qué comando completa la línea para listar los procesos en Linux?",
+		"fragmentoCodigo": "# Muestra los procesos de todos los usuarios.\n_____ aux",
+		"opciones": [
+			"ls",
+			"ps",
+			"cp",
+			"mv"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "ps muestra los procesos; con aux incluye los de todos los usuarios. ls lista archivos, cp copia y mv mueve.",
+		"concepto": "Gestión de procesos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "encuentra_error",
+		"modalidad": "practica",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 150,
+		"enunciado": "Si datos.txt no existe, el programa falla. ¿Cuál es el error?",
+		"fragmentoCodigo": "#include <stdio.h>\n\nint main(void) {\n    FILE *archivo = fopen(\"datos.txt\", \"r\");\n    int letra = fgetc(archivo);\n    printf(\"%c\\n\", letra);\n    fclose(archivo);\n    return 0;\n}",
+		"opciones": [
+			"Línea 4: el modo \"r\" borra el archivo",
+			"Línea 5: se usa archivo sin revisar si fopen regresó NULL",
+			"Línea 6: printf no muestra caracteres",
+			"Línea 7: fclose debe ir antes de fopen"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "fopen regresa NULL si el sistema operativo no puede abrir el archivo. Hay que revisarlo antes de leer.",
+		"concepto": "Manejo de archivos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "completa_codigo",
+		"modalidad": "practica",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 150,
+		"enunciado": "¿Qué instrucción hace que el padre espere al proceso hijo?",
+		"fragmentoCodigo": "#include <unistd.h>\n#include <sys/wait.h>\n\nint main(void) {\n    pid_t pid = fork();\n    if (pid == 0) {\n        execlp(\"ls\", \"ls\", (char *)NULL);\n        _exit(1);\n    }\n    _____\n    return 0;\n}",
+		"opciones": [
+			"sleep(0);",
+			"exit(0);",
+			"wait(NULL);",
+			"fork();"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "wait bloquea al padre hasta que termina un hijo y permite al sistema liberar su entrada en la tabla de procesos.",
+		"concepto": "Creación de procesos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "encuentra_error",
+		"modalidad": "practica",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 240,
+		"enunciado": "Se espera que el hijo termine en cuanto lee el dato, pero sigue esperando. ¿Por qué?",
+		"fragmentoCodigo": "#include <unistd.h>\n\nint main(void) {\n    int tubo[2];\n    pipe(tubo);\n    if (fork() == 0) {\n        char dato;\n        close(tubo[1]);\n        while (read(tubo[0], &dato, 1) > 0) { }\n        _exit(0);\n    }\n    write(tubo[1], \"x\", 1);\n    sleep(60);\n    return 0;\n}",
+		"opciones": [
+			"Línea 5: pipe debe ir después de fork",
+			"Línea 8: el hijo debe conservar tubo[1]",
+			"Línea 9: read solo lee números",
+			"Línea 13: el padre no cerró tubo[1] después de escribir"
+		],
+		"indiceCorrecto": 3,
+		"argumentacion": "read regresa 0 cuando ya no hay ningún extremo de escritura abierto. Mientras el padre duerme lo mantiene abierto y el hijo sigue bloqueado.",
+		"concepto": "Comunicación entre procesos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t2",
+		"formato": "completa_codigo",
+		"modalidad": "practica",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 210,
+		"enunciado": "¿Qué línea falta para que varios hilos sumen sin bloquearse para siempre?",
+		"fragmentoCodigo": "#include <pthread.h>\n\npthread_mutex_t candado = PTHREAD_MUTEX_INITIALIZER;\nint total = 0;\n\nvoid *sumar(void *argumento) {\n    for (int i = 0; i < 1000; i++) {\n        pthread_mutex_lock(&candado);\n        total = total + 1;\n        _____\n    }\n    return NULL;\n}",
+		"opciones": [
+			"pthread_mutex_unlock(&candado);",
+			"pthread_mutex_lock(&candado);",
+			"pthread_exit(NULL);",
+			"pthread_mutex_destroy(&candado);"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "Cada lock necesita su unlock. Si no se libera el candado, el siguiente intento de tomarlo se queda esperando.",
+		"concepto": "Exclusión mutua",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 60,
+		"enunciado": "¿Qué es un sistema operativo?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Un programa para escribir documentos",
+			"El software que administra el hardware y da servicios a los programas",
+			"La pantalla y el teclado",
+			"Un lenguaje de programación"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "Es el software que está entre el hardware y los programas: administra los recursos y ofrece servicios comunes.",
+		"concepto": "Sistema operativo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Qué es el núcleo (kernel)?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"El disco donde se instala el sistema",
+			"La parte del sistema operativo que controla directamente los recursos",
+			"El escritorio gráfico",
+			"El conjunto de aplicaciones del usuario"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "El núcleo es la parte central: corre con privilegios y controla procesos, memoria y dispositivos.",
+		"concepto": "Núcleo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 90,
+		"enunciado": "¿Qué distingue a la multiprogramación del tiempo compartido?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"La multiprogramación necesita varios procesadores",
+			"El tiempo compartido no permite varios usuarios",
+			"La multiprogramación busca mantener ocupado al procesador; el tiempo compartido, además, responder rápido a cada usuario",
+			"Son lo mismo con distinto nombre"
+		],
+		"indiceCorrecto": 2,
+		"argumentacion": "Las dos mantienen varios procesos en memoria, pero el tiempo compartido alterna entre ellos con tanta frecuencia que cada usuario puede interactuar.",
+		"concepto": "Multiprogramación",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "completa_codigo",
+		"modalidad": "practica",
+		"dificultad": "facil",
+		"tiempoEstimadoSeg": 120,
+		"enunciado": "¿Qué comando completa la línea?",
+		"fragmentoCodigo": "# Muestra el nombre y la versión del núcleo en Linux.\n_____ -sr",
+		"opciones": [
+			"uname",
+			"whoami",
+			"date",
+			"clear"
+		],
+		"indiceCorrecto": 0,
+		"argumentacion": "uname muestra datos del sistema: -s el nombre del núcleo y -r su versión.",
+		"concepto": "Núcleo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "encuentra_error",
+		"modalidad": "practica",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 150,
+		"enunciado": "¿En qué línea está el error de este script?",
+		"fragmentoCodigo": "#!/bin/bash\narchivo=\"notas.txt\"\nif [ -f $archivo]; then\n    echo \"Existe\"\nfi",
+		"opciones": [
+			"Línea 2: falta $ antes de archivo",
+			"Línea 3: falta un espacio antes de ]",
+			"Línea 4: echo no acepta comillas",
+			"Línea 5: fi debe ser end"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "El corchete de cierre es un argumento del comando [, así que necesita un espacio antes.",
+		"concepto": "Intérprete de comandos",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t1",
+		"formato": "completa_codigo",
+		"modalidad": "practica",
+		"dificultad": "dificil",
+		"tiempoEstimadoSeg": 180,
+		"enunciado": "¿Qué valor escribe el mensaje en la salida estándar?",
+		"fragmentoCodigo": "#include <unistd.h>\n\nint main(void) {\n    char mensaje[] = \"Hola\\n\";\n    write(_____, mensaje, sizeof(mensaje) - 1);\n    return 0;\n}",
+		"opciones": [
+			"0",
+			"1",
+			"2",
+			"-1"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "El descriptor 0 es la entrada estándar, 1 la salida estándar y 2 la salida de errores.",
+		"concepto": "Descriptores de archivo",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	},
+	{
+		"temaId": "administracion-sistemas-operativos-u1-t3",
+		"formato": "opcion_multiple",
+		"modalidad": "teoria",
+		"dificultad": "media",
+		"tiempoEstimadoSeg": 75,
+		"enunciado": "¿Qué aportaron los sistemas por lotes frente a operar la computadora a mano?",
+		"fragmentoCodigo": null,
+		"opciones": [
+			"Permitieron usar el mouse",
+			"Redujeron el tiempo muerto entre un trabajo y otro",
+			"Eliminaron la necesidad de memoria",
+			"Conectaron los equipos a internet"
+		],
+		"indiceCorrecto": 1,
+		"argumentacion": "Al agrupar los trabajos y ejecutarlos uno tras otro, un monitor evitaba la preparación manual entre ellos.",
+		"concepto": "Procesamiento por lotes",
+		"contextoLaboral": null,
+		"estado": "sin_revisar"
+	}
+]

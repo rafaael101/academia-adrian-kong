@@ -1,0 +1,83 @@
+.lista {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.opcion {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-4);
+	width: 100%;
+	min-height: 62px;
+	padding: var(--espacio-3) var(--espacio-5);
+	border: none;
+	background-color: var(--color-superficie);
+	color: var(--color-texto);
+	text-align: left;
+	cursor: pointer;
+}
+
+.opcion:disabled {
+	cursor: default;
+}
+
+.elegida {
+	background-color: var(--color-acento);
+	color: var(--color-sobre-acento);
+}
+
+.correcta {
+	background-color: var(--color-correcto);
+	color: var(--color-sobre-correcto);
+}
+
+.incorrecta {
+	background-color: var(--color-info);
+	color: var(--color-sobre-acento);
+}
+
+.atenuada {
+	color: var(--color-texto-deshabilitado);
+}
+
+.letra {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	font-family: var(--fuente-titulos);
+	font-weight: 700;
+}
+
+.elegida .letra,
+.correcta .letra,
+.incorrecta .letra {
+	background-color: var(--color-sobre-acento);
+	color: var(--color-texto);
+}
+
+.texto {
+	line-height: 1.35;
+}
+
+.codigo {
+	font-family: var(--fuente-codigo);
+	font-variant-ligatures: none;
+	font-size: var(--texto-chico);
+	white-space: pre-wrap;
+}
+
+.marca {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--espacio-1);
+	margin-left: auto;
+	font-size: var(--texto-chico);
+}

@@ -1,0 +1,19 @@
+.contenedor {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--espacio-3);
+}
+
+/* Medida en el diseño, a 1440 × 900. */
+.mascota {
+	flex-shrink: 0;
+	width: 190px;
+}
+
+.globo {
+	padding: var(--espacio-4) calc(var(--espacio-4) + var(--espacio-1));
+	background-color: var(--color-texto);
+	color: var(--color-sobre-acento);
+	font-size: var(--texto-chico);
+	line-height: 1.5;
+}

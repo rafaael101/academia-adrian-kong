@@ -1,0 +1,71 @@
+:root {
+	/* Fondos */
+	--color-fondo: #13183a;
+	--color-fondo-profundo: #0b0f28;
+	--color-superficie: #1e2550;
+	--color-superficie-elevada: #262e5e;
+
+	/* Bordes */
+	--color-borde: #2c3466;
+	--color-borde-fuerte: #3b4478;
+
+	/* Texto */
+	--color-texto: #ffffff;
+	--color-texto-suave: #e9ecf8;
+	--color-texto-secundario: #c3c9e6;
+	--color-texto-terciario: #9aa2c7;
+	--color-texto-deshabilitado: #5d6593;
+
+	/* Acento de la marca */
+	--color-acento: #ffd02e;
+	--color-sobre-acento: #13183a;
+
+	/* Estados */
+	--color-correcto: #2fa65a;
+	--color-correcto-claro: #6fd98f;
+	--color-sobre-correcto: #0b1f12;
+	--color-info: #8ec5ff;
+	--color-error: #ff8a3d;
+	--color-error-claro: #ffb37a;
+
+	/* Áreas: un solo color por área en todo el sistema. */
+	--color-area-fundamentos-programacion: #ffd02e;
+	--color-area-desarrollo-aplicaciones-backend: #ff8a3d;
+	--color-area-diseno-interfaces-ux: #f472b6;
+	--color-area-algoritmos-datos-ia: #a78bfa;
+	--color-area-nube-tecnologias-emergentes: #3d8bff;
+	--color-area-infraestructura-redes-seguridad: #94a3b8;
+	--color-area-analisis-diseno-software: #2fa65a;
+	--color-area-calidad-pruebas: #c5e86c;
+	--color-area-gestion-innovacion-investigacion: #d9a87a;
+
+	/* Tipografía: cada familia tiene un solo peso. */
+	--fuente-titulos: 'Chakra Petch', sans-serif;
+	--fuente-texto: 'Barlow', sans-serif;
+	--fuente-codigo: 'JetBrains Mono', monospace;
+
+	--texto-titulo-pagina: 32px;
+	--texto-titulo-seccion: 24px;
+	--texto-grande: 18px;
+	--texto-base: 16px;
+	--texto-chico: 14px;
+	--texto-mini: 12px;
+
+	/* Espacios, bordes y medidas */
+	--espacio-1: 4px;
+	--espacio-2: 8px;
+	--espacio-3: 12px;
+	--espacio-4: 16px;
+	--espacio-5: 24px;
+	--espacio-6: 32px;
+	--margen-pagina: 56px;
+	--alto-barra-superior: 76px;
+
+	--radio: 0;
+	--radio-circulo: 50%;
+	--borde-fino: 1px;
+	--borde-grueso: 2px;
+	--alto-indicador-pestania: 4px;
+
+	--color-velo: rgba(11, 15, 40, 0.7);
+}

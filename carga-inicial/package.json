@@ -1,0 +1,25 @@
+{
+	"name": "carga-inicial",
+	"private": true,
+	"version": "0.0.0",
+	"engines": {
+		"node": "24"
+	},
+	"scripts": {
+		"build": "tsc --noEmit",
+		"cargar": "tsx src/cargarDatos.ts",
+		"cargar:ejemplos": "tsx src/cargarEjemplos.ts",
+		"lint": "eslint . && prettier --check src eslint.config.mjs",
+		"formato": "prettier --write src eslint.config.mjs"
+	},
+	"dependencies": {
+		"firebase-admin": "14.5.0"
+	},
+	"devDependencies": {
+		"eslint": "9.39.5",
+		"prettier": "3.9.10",
+		"tsx": "4.23.15",
+		"typescript": "6.0.3",
+		"typescript-eslint": "8.72.1"
+	}
+}

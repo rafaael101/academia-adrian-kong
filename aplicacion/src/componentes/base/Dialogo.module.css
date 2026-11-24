@@ -1,0 +1,50 @@
+.velo {
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--color-velo);
+}
+
+/* Ancho medido en el diseño, a 1440 × 900. */
+.dialogo {
+	width: 600px;
+	padding: calc(var(--espacio-6) - var(--espacio-1));
+	background-color: var(--color-superficie-elevada);
+}
+
+.encabezado {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--espacio-4);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.cerrar {
+	display: flex;
+	padding: var(--espacio-1);
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+.texto {
+	margin-bottom: var(--espacio-5);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}
+
+.botones {
+	display: flex;
+	align-items: stretch;
+	justify-content: flex-end;
+	gap: var(--espacio-3);
+}

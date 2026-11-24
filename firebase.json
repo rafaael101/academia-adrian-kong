@@ -1,42 +1,40 @@
 {
-  "functions": [
-    {
-      "source": "functions",
-      "codebase": "default",
-      "disallowLegacyRuntimeConfig": true,
-      "ignore": [
-        "node_modules",
-        ".git",
-        "firebase-debug.log",
-        "firebase-debug.*.log",
-        "*.local"
-      ],
-      "predeploy": [
-        "npm --prefix \"$RESOURCE_DIR\" run lint"
-      ]
-    }
-  ],
-  "emulators": {
-    "auth": {
-      "port": 9099
-    },
-    "functions": {
-      "port": 5001
-    },
-    "firestore": {
-      "port": 8080
-    },
-    "ui": {
-      "enabled": true
-    },
-    "singleProjectMode": true
-  },
-  "hosting": {
-    "public": "src",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ]
-  }
+	"functions": [
+		{
+			"source": "funciones",
+			"runtime": "nodejs24",
+			"ignore": ["node_modules", "src", "*.log", ".*"],
+			"predeploy": ["npm --prefix funciones run build"]
+		}
+	],
+	"hosting": {
+		"public": "aplicacion/dist",
+		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+		"predeploy": ["npm --prefix aplicacion run build"],
+		"rewrites": [
+			{
+				"source": "**",
+				"destination": "/index.html"
+			}
+		]
+	},
+	"firestore": {
+		"rules": "reglas/firestore.rules",
+		"indexes": "reglas/firestore.indexes.json"
+	},
+	"emulators": {
+		"auth": {
+			"port": 9099
+		},
+		"firestore": {
+			"port": 8080
+		},
+		"functions": {
+			"port": 5001
+		},
+		"ui": {
+			"enabled": true
+		},
+		"singleProjectMode": true
+	}
 }

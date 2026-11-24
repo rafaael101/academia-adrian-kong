@@ -1,0 +1,36 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.opcion,
+.opcionElegida {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-1);
+	min-height: 76px;
+	padding: var(--espacio-3) var(--espacio-4);
+	border: var(--borde-grueso) solid var(--color-borde-fuerte);
+	border-radius: var(--radio);
+	background-color: var(--color-fondo);
+	color: var(--color-texto);
+	text-align: left;
+	cursor: pointer;
+}
+
+.opcionElegida {
+	border-color: var(--color-acento);
+	background-color: var(--color-acento);
+	color: var(--color-sobre-acento);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-base) * 1.2);
+	font-weight: 700;
+}
+
+.detalle {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.opcionElegida .detalle {
+	color: var(--color-sobre-acento);
+}

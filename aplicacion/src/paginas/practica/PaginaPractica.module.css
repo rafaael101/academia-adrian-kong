@@ -1,0 +1,3 @@
+.carga {
+	padding: var(--espacio-6) calc(var(--espacio-5) + var(--espacio-4));
+}
