@@ -1,8 +1,10 @@
 /**
  * @file PlantillaEstudiante.tsx
  * @description Arma la barra superior del estudiante y envuelve a sus pantallas.
- * @requerimientos RF-03, RI-06 | HU-01
+ * @requerimientos RF-03, RI-06 | HU-01, HU-05
  */
+import { useLocation } from 'react-router';
+
 import { MenuAvatar } from '../../componentes/dominio/MenuAvatar';
 import { BarraSuperior } from '../../componentes/dominio/BarraSuperior';
 import { RUTAS } from '../../constantes/rutas';
@@ -15,18 +17,20 @@ interface PropsPlantillaEstudiante {
 	children?: ReactNode;
 }
 
-const PESTANIAS = [
-	{ texto: TEXTOS_INTERFAZ.barraEstudiante.inicio, ruta: RUTAS.inicio },
-	{ texto: TEXTOS_INTERFAZ.barraEstudiante.progreso, ruta: RUTAS.progreso },
-	{ texto: TEXTOS_INTERFAZ.barraEstudiante.ranking, ruta: RUTAS.ranking },
-];
-
 export function PlantillaEstudiante({ children }: PropsPlantillaEstudiante) {
 	const { usuario, cerrarSesion } = useSesion();
+	const { pathname } = useLocation();
+
+	const estaEnMaterias = pathname.startsWith(RUTAS.materias);
+	const pestanias = [
+		{ texto: TEXTOS_INTERFAZ.barraEstudiante.inicio, ruta: RUTAS.inicio, estaActiva: estaEnMaterias },
+		{ texto: TEXTOS_INTERFAZ.barraEstudiante.progreso, ruta: RUTAS.progreso },
+		{ texto: TEXTOS_INTERFAZ.barraEstudiante.ranking, ruta: RUTAS.ranking },
+	];
 
 	return (
 		<>
-			<BarraSuperior destinoLogo={RUTAS.inicio} pestanias={PESTANIAS}>
+			<BarraSuperior destinoLogo={RUTAS.inicio} pestanias={pestanias}>
 				{usuario !== null && (
 					<MenuAvatar nombre={usuario.nombre} correo={usuario.correo} alCerrarSesion={cerrarSesion} />
 				)}

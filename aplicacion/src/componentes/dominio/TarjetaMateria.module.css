@@ -1,0 +1,42 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.tarjeta {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--color-superficie);
+}
+
+.recuadro {
+	height: 128px;
+}
+
+.cuerpo {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: var(--espacio-4);
+}
+
+/* Dos renglones para el área y tres para el nombre, para que las tarjetas queden alineadas. */
+.area {
+	min-height: 2.5em;
+	margin-bottom: var(--espacio-1);
+}
+
+.nombre {
+	min-height: 3.6em;
+	margin-bottom: var(--espacio-2);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-grande);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.practica {
+	margin-top: auto;
+	margin-bottom: var(--espacio-2);
+}
+
+.temas {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}

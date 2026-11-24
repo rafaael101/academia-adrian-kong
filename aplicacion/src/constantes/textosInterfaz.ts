@@ -1,7 +1,7 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-49, RI-06 | HU-01, HU-02, HU-03
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-49, RI-06 | HU-01, HU-02, HU-03, HU-05
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -34,6 +34,44 @@ export const TEXTOS_INTERFAZ = {
 		faltaSemestre: 'Elige tu semestre para continuar. Es obligatorio.',
 		maximoAreas: 'Ya elegiste 3 áreas, que es el máximo. Quita una para elegir',
 		noGuardado: 'No pudimos guardar tu perfil. Revisa tu conexión e intenta de nuevo.',
+		reintentar: 'Reintentar',
+	},
+	inicio: {
+		tusMaterias: 'Tus materias de',
+		sufijoSemestre: '.º semestre',
+		verTodas: 'Ver todas las materias',
+	},
+	catalogo: {
+		sinPractica: 'Sin práctica',
+		tema: 'tema',
+		temas: 'temas',
+	},
+	materias: {
+		migas: 'Inicio',
+		titulo: 'Materias',
+		subtitulo: 'Ordenadas por semestre según el mapa curricular de ISyTE. Las optativas tienen su propia pestaña.',
+		sufijoPestania: '.º',
+		optativas: 'Optativas',
+	},
+	materia: {
+		migas: 'Materias',
+		sufijoSemestre: '.º semestre',
+		optativa: 'Optativa',
+		unidad: 'unidad',
+		unidades: 'unidades',
+		prefijoUnidad: 'Unidad',
+		columnaTema: 'Tema',
+		columnaDificultad: 'Dificultad',
+		columnaAciertos: 'Aciertos',
+		columnaRetos: 'Retos',
+		sinDato: '—',
+		sinRetos: 'No hay retos disponibles para este tema en este momento',
+	},
+	errorCarga: {
+		inicio: 'No pudimos cargar tu inicio.',
+		materias: 'No pudimos cargar las materias.',
+		materia: 'No pudimos cargar la materia.',
+		revisaConexion: 'Revisa tu conexión e intenta de nuevo.',
 		reintentar: 'Reintentar',
 	},
 	sesion: {

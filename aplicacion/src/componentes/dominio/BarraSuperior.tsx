@@ -1,7 +1,7 @@
 /**
  * @file BarraSuperior.tsx
  * @description Barra superior con el logo, las pestañas del rol y, a la derecha, lo que reciba como contenido.
- * @requerimientos RI-06 | HU-01
+ * @requerimientos RI-06 | HU-01, HU-05
  */
 import { Link, NavLink } from 'react-router';
 
@@ -14,6 +14,8 @@ import type { ReactNode } from 'react';
 interface Pestania {
 	texto: string;
 	ruta: string;
+	// Para marcar la pestaña también en otras rutas, como Inicio en las materias.
+	estaActiva?: boolean;
 }
 
 interface PropsBarraSuperior {
@@ -37,7 +39,9 @@ export function BarraSuperior({ destinoLogo, pestanias = [], children }: PropsBa
 					<NavLink
 						key={pestania.ruta}
 						to={pestania.ruta}
-						className={(enlace) => (enlace.isActive ? estilos.pestaniaActiva : estilos.pestania)}
+						className={(enlace) =>
+							enlace.isActive || pestania.estaActiva ? estilos.pestaniaActiva : estilos.pestania
+						}
 					>
 						{pestania.texto}
 					</NavLink>

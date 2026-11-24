@@ -2,3 +2,15 @@
 	color: var(--color-texto-secundario);
 	font-size: var(--texto-chico);
 }
+
+.cuadros {
+	display: flex;
+	gap: var(--espacio-2);
+	padding: var(--espacio-6) var(--margen-pagina);
+}
+
+.cuadro {
+	width: var(--espacio-4);
+	height: var(--espacio-4);
+	background-color: var(--color-acento);
+}

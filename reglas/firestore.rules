@@ -1,6 +1,7 @@
 // @file firestore.rules
-// @description Define la condición base de acceso, deja al estudiante crear su perfil una sola vez y niega todo lo demás.
-// @requerimientos RF-04, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, T-04
+// @description Define la condición base de acceso, abre la lectura del catálogo, deja al estudiante crear su perfil una
+// sola vez y leerlo, y niega todo lo demás.
+// @requerimientos RF-04, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, HU-05, T-04
 rules_version = '2';
 
 service cloud.firestore {
@@ -67,6 +68,21 @@ service cloud.firestore {
 				&& request.auth.token.rol == 'estudiante'
 				&& request.auth.uid == uid
 				&& esPerfilValido(request.resource.data);
+
+			// RNF-02: Cada estudiante lee solo su perfil.
+			allow read: if tieneAccesoBase()
+				&& request.auth.token.rol == 'estudiante'
+				&& request.auth.uid == uid;
+		}
+
+		// RNF-02: El catálogo lo leen el estudiante y el docente. Nadie lo escribe desde el navegador: lo carga el
+		// script del equipo. temasPua no tiene regla, así que el texto de la PUA sigue negado para todos.
+		match /materias/{materiaId} {
+			allow read: if tieneAccesoBase();
+		}
+
+		match /temas/{temaId} {
+			allow read: if tieneAccesoBase();
 		}
 	}
 }
