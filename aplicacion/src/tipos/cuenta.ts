@@ -1,7 +1,7 @@
 /**
  * @file cuenta.ts
  * @description Tipos de la sesión y de la verificación de la cuenta. Deben coincidir con funciones/src/tipos/cuenta.ts.
- * @requerimientos RF-02 | HU-01
+ * @requerimientos RF-02 | HU-01, HU-02
  */
 export type Rol = 'estudiante' | 'docente';
 
@@ -24,4 +24,5 @@ export type EstadoCuenta =
 	| 'cuenta_rechazada'
 	| 'no_verificada'
 	| 'estudiante_sin_perfil'
-	| 'estudiante_con_perfil';
+	| 'estudiante_con_perfil'
+	| 'docente';

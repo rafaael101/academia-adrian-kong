@@ -1,7 +1,7 @@
 /**
  * @file rutas.ts
  * @description Rutas de la aplicación.
- * @requerimientos RI-06 | HU-01
+ * @requerimientos RI-06 | HU-01, HU-02
  */
 export const RUTAS = {
 	iniciarSesion: '/iniciar-sesion',
@@ -9,4 +9,5 @@ export const RUTAS = {
 	inicio: '/inicio',
 	progreso: '/progreso',
 	ranking: '/ranking',
+	misMaterias: '/mis-materias',
 };

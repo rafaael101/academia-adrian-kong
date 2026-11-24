@@ -1,0 +1,4 @@
+[
+	{ "correo": "docente.uno@uabc.edu.mx", "materiaIds": [] },
+	{ "correo": "docente.dos@uabc.edu.mx", "materiaIds": ["poo", "bd"] }
+]

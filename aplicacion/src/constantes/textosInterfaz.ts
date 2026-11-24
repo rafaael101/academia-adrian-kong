@@ -1,7 +1,7 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RI-06 | HU-01
+ * @requerimientos RF-01, RF-02, RF-03, RI-06 | HU-01, HU-02
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -25,5 +25,8 @@ export const TEXTOS_INTERFAZ = {
 		inicio: 'Inicio',
 		progreso: 'Progreso',
 		ranking: 'Ranking',
+	},
+	barraDocente: {
+		materias: 'Materias',
 	},
 };

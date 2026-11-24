@@ -1,7 +1,7 @@
 /**
  * @file ContextoSesion.tsx
  * @description Guarda el estado de la cuenta y lo comparte con todas las pantallas.
- * @requerimientos RF-01, RF-02, RF-03, RNF-10 | HU-01
+ * @requerimientos RF-01, RF-02, RF-03, RF-48, RNF-10 | HU-01, HU-02
  */
 import { createContext, useEffect, useState } from 'react';
 
@@ -88,6 +88,9 @@ async function obtenerEstadoVerificado(): Promise<EstadoCuenta> {
 
 		await renovarToken();
 
+		if (respuesta.rol === 'docente') {
+			return 'docente';
+		}
 		if (respuesta.tienePerfil) {
 			return 'estudiante_con_perfil';
 		}
