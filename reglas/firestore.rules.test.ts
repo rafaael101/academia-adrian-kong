@@ -408,3 +408,51 @@ describe('última práctica', () => {
 		await assertFails(contexto.firestore().doc(`ultimasPracticas/${UID_ESTUDIANTE}`).delete());
 	});
 });
+
+const RUTAS_RETOS = ['retos/reto-prueba', 'entregas/entrega-prueba'];
+
+describe('retos y entregas', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto.firestore().doc('retos/reto-prueba').set({ enunciado: '¿Pregunta?', indiceCorrecto: 1 });
+			await contexto.firestore().doc('entregas/entrega-prueba').set({ uid: UID_ESTUDIANTE, modo: 'normal' });
+		});
+	});
+
+	it('rechaza que un estudiante lea retos o entregas, aunque la entrega sea suya', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		for (const ruta of RUTAS_RETOS) {
+			await assertFails(contexto.firestore().doc(ruta).get());
+		}
+		await assertFails(contexto.firestore().collection('retos').get());
+		await assertFails(contexto.firestore().collection('entregas').where('uid', '==', UID_ESTUDIANTE).get());
+	});
+
+	it('rechaza que un estudiante escriba retos o entregas', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		for (const ruta of RUTAS_RETOS) {
+			await assertFails(contexto.firestore().doc(ruta).update({ modo: 'entrenamiento' }));
+			await assertFails(contexto.firestore().doc(ruta).delete());
+		}
+		await assertFails(contexto.firestore().doc('retos/nuevo').set({ enunciado: 'Nuevo' }));
+		await assertFails(contexto.firestore().doc('entregas/nueva').set({ uid: UID_ESTUDIANTE }));
+	});
+
+	it('rechaza que un estudiante escriba sus temas o sus intentos', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const rutaUsuario = `usuarios/${UID_ESTUDIANTE}`;
+		await assertFails(contexto.firestore().doc(`${rutaUsuario}/temas/tema`).set({ dificultadActual: 'facil' }));
+		await assertFails(contexto.firestore().doc(`${rutaUsuario}/intentos/intento`).set({ resultado: 'error' }));
+	});
+
+	it('rechaza que un estudiante escriba los retos disponibles de un tema', async () => {
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			const tema = { nombre: 'Tema', retosDisponibles: { teoria: 0, practica: 0 } };
+			await contexto.firestore().doc('temas/tema-prueba').set(tema);
+		});
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const cambio = { retosDisponibles: { teoria: 5, practica: 5 } };
+		await assertFails(contexto.firestore().doc('temas/tema-prueba').update(cambio));
+	});
+});

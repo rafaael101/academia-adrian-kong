@@ -102,13 +102,15 @@ async function cargarCatalogo(baseDatos: Firestore): Promise<void> {
 
 async function cargarTemas(baseDatos: Firestore, materiaId: string, unidad: UnidadCatalogo): Promise<void> {
 	for (const tema of unidad.temas) {
-		await baseDatos.doc(`temas/${tema.id}`).set({
-			materiaId,
-			unidadId: unidad.id,
-			nombre: tema.nombre,
-			orden: tema.orden,
-			retosDisponibles: { teoria: 0, practica: 0 },
-		});
+		const referencia = baseDatos.doc(`temas/${tema.id}`);
+		const campos = { materiaId, unidadId: unidad.id, nombre: tema.nombre, orden: tema.orden };
+		const documento = await referencia.get();
+		// El contador solo se pone en 0 al crear el tema; después lo mantiene el Servidor.
+		if (documento.exists) {
+			await referencia.update(campos);
+		} else {
+			await referencia.set({ ...campos, retosDisponibles: { teoria: 0, practica: 0 } });
+		}
 		// Va aparte porque el catálogo lo lee cualquier cuenta con rol y el texto de la PUA solo el Servidor.
 		await baseDatos.doc(`temasPua/${tema.id}`).set({ materiaId, textoPua: tema.textoPua });
 	}
