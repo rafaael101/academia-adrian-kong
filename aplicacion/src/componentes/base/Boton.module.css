@@ -1,0 +1,17 @@
+.secundario {
+	padding: var(--espacio-3) var(--espacio-5);
+	border: var(--borde-grueso) solid var(--color-borde-fuerte);
+	border-radius: var(--radio);
+	background: none;
+	color: var(--color-texto);
+	cursor: pointer;
+}
+
+.texto {
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--color-texto-secundario);
+	text-decoration: underline;
+	cursor: pointer;
+}

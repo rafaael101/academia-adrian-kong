@@ -1,7 +1,8 @@
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-const PREFIJOS_BOOLEANOS = ['es', 'esta', 'tiene', 'puede', 'debe'];
+// 'esta' va antes de 'es': ESLint recorta el primer prefijo que coincide.
+const PREFIJOS_BOOLEANOS = ['esta', 'es', 'tiene', 'puede', 'debe'];
 
 export default defineConfig([
 	{

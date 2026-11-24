@@ -1,0 +1,73 @@
+.pagina {
+	display: grid;
+	grid-template-columns: 700px 1fr;
+	min-height: 100vh;
+}
+
+.panelAcceso {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--espacio-5);
+	width: 630px;
+	padding-left: calc(var(--margen-pagina) * 2 - var(--borde-grueso));
+}
+
+.academia,
+.nombre,
+.lema {
+	font-family: var(--fuente-titulos);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.academia {
+	font-size: calc(var(--texto-titulo-seccion) * 1.25);
+}
+
+.nombre {
+	color: var(--color-acento);
+	font-size: calc(var(--texto-titulo-pagina) * 1.75);
+}
+
+.lema {
+	font-size: calc(var(--texto-titulo-seccion) * 1.25);
+}
+
+.descripcion {
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-grande);
+	line-height: 1.4;
+}
+
+.acciones {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-5);
+}
+
+.botonGoogle {
+	display: flex;
+	align-self: flex-start;
+	align-items: center;
+	gap: var(--espacio-3);
+	height: 52px;
+	padding: 0 var(--espacio-6);
+	border: none;
+	border-radius: var(--radio);
+	background-color: var(--color-texto);
+	color: var(--color-sobre-acento);
+	font-size: var(--texto-grande);
+	cursor: pointer;
+}
+
+.botonGoogle:disabled {
+	background-color: var(--color-borde-fuerte);
+	color: var(--color-texto-deshabilitado);
+	cursor: not-allowed;
+}
+
+.iconoGoogle {
+	width: 22px;
+	height: 22px;
+}
