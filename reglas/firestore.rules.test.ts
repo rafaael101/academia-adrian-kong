@@ -2,10 +2,17 @@ import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebas
 import { serverTimestamp } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
-import type { RulesTestContext, RulesTestEnvironment } from '@firebase/rules-unit-testing';
+import type { RulesTestContext, RulesTestEnvironment, TokenOptions } from '@firebase/rules-unit-testing';
 
 // Sin la opción rules, las pruebas usan las reglas que el emulador carga desde firebase.json.
 const ID_PROYECTO = 'annular-strata-473818-m1';
+
+// Lo que trae el token de una sesión de Google. Va también en las pruebas de rechazo, para que cada una falle por lo
+// que dice su descripción.
+const SESION_GOOGLE: TokenOptions = {
+	email_verified: true,
+	firebase: { sign_in_provider: 'google.com', identities: {} },
+};
 
 let entorno: RulesTestEnvironment;
 
@@ -30,6 +37,7 @@ describe('condición base de acceso', () => {
 
 	it('rechaza un correo de otro dominio aunque traiga el claim rol', async () => {
 		const contexto = entorno.authenticatedContext('cuenta-prueba', {
+			...SESION_GOOGLE,
 			email: 'ana.perez@gmail.com',
 			rol: 'estudiante',
 		});
@@ -37,19 +45,31 @@ describe('condición base de acceso', () => {
 	});
 
 	it('rechaza un correo institucional sin el claim rol', async () => {
-		const contexto = entorno.authenticatedContext('cuenta-prueba', { email: 'ana.perez@uabc.edu.mx' });
+		const contexto = entorno.authenticatedContext('cuenta-prueba', {
+			...SESION_GOOGLE,
+			email: 'ana.perez@uabc.edu.mx',
+		});
 		await comprobarRechazo(contexto);
 	});
 
 	it('rechaza un correo sin arroba aunque traiga el claim rol', async () => {
-		const contexto = entorno.authenticatedContext('cuenta-prueba', { email: 'uabc.edu.mx', rol: 'estudiante' });
+		const contexto = entorno.authenticatedContext('cuenta-prueba', {
+			...SESION_GOOGLE,
+			email: 'uabc.edu.mx',
+			rol: 'estudiante',
+		});
 		await comprobarRechazo(contexto);
 	});
 });
 
 const UID_ESTUDIANTE = 'estudiante-prueba';
-const TOKEN_ESTUDIANTE = { email: 'ana.perez@uabc.edu.mx', rol: 'estudiante' };
-const TOKEN_DOCENTE = { email: 'docente.uno@uabc.edu.mx', rol: 'docente' };
+const TOKEN_ESTUDIANTE = { ...SESION_GOOGLE, email: 'ana.perez@uabc.edu.mx', rol: 'estudiante' };
+const TOKEN_SIN_VERIFICAR = { ...TOKEN_ESTUDIANTE, email_verified: false };
+const TOKEN_CONTRASENIA: TokenOptions = {
+	...TOKEN_ESTUDIANTE,
+	firebase: { sign_in_provider: 'password', identities: {} },
+};
+const TOKEN_DOCENTE = { ...SESION_GOOGLE, email: 'docente.uno@uabc.edu.mx', rol: 'docente' };
 
 function crearPerfilValido(): Record<string, unknown> {
 	return { semestre: 5, areasInteres: ['calidad-pruebas'], creadoEn: serverTimestamp() };
@@ -86,6 +106,7 @@ describe('creación del perfil', () => {
 
 	it('rechaza crear el perfil como docente', async () => {
 		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			...SESION_GOOGLE,
 			email: 'docente.uno@uabc.edu.mx',
 			rol: 'docente',
 		});
@@ -99,6 +120,7 @@ describe('creación del perfil', () => {
 
 	it('rechaza crear el perfil con un correo de otro dominio', async () => {
 		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			...SESION_GOOGLE,
 			email: 'ana.perez@gmail.com',
 			rol: 'estudiante',
 		});
@@ -106,7 +128,20 @@ describe('creación del perfil', () => {
 	});
 
 	it('rechaza crear el perfil sin el claim rol', async () => {
-		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, { email: 'ana.perez@uabc.edu.mx' });
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			...SESION_GOOGLE,
+			email: 'ana.perez@uabc.edu.mx',
+		});
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil con un correo sin verificar', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_SIN_VERIFICAR);
+		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
+	});
+
+	it('rechaza crear el perfil con una sesión de correo y contraseña', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_CONTRASENIA);
 		await assertFails(contexto.firestore().doc(`perfiles/${UID_ESTUDIANTE}`).set(crearPerfilValido()));
 	});
 
@@ -252,13 +287,26 @@ describe('catálogo', () => {
 	});
 
 	it('rechaza leer el catálogo con un correo de otro dominio', async () => {
-		const token = { email: 'ana.perez@gmail.com', rol: 'estudiante' };
+		const token = { ...SESION_GOOGLE, email: 'ana.perez@gmail.com', rol: 'estudiante' };
 		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, token));
 	});
 
 	it('rechaza leer el catálogo sin el claim rol', async () => {
-		const token = { email: 'ana.perez@uabc.edu.mx' };
+		const token = { ...SESION_GOOGLE, email: 'ana.perez@uabc.edu.mx' };
 		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza leer el catálogo con un correo sin verificar', async () => {
+		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_SIN_VERIFICAR));
+	});
+
+	it('rechaza leer el catálogo a un estudiante con sesión de correo y contraseña', async () => {
+		await comprobarRechazoCatalogo(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_CONTRASENIA));
+	});
+
+	it('rechaza leer el catálogo a un docente con sesión de correo y contraseña', async () => {
+		const token = { ...TOKEN_DOCENTE, firebase: TOKEN_CONTRASENIA.firebase };
+		await comprobarRechazoCatalogo(entorno.authenticatedContext('docente-prueba', token));
 	});
 
 	it('rechaza que un estudiante escriba en materias o temas', async () => {
@@ -344,13 +392,21 @@ describe('última práctica', () => {
 	});
 
 	it('rechaza un correo de otro dominio', async () => {
-		const token = { email: 'ana.perez@gmail.com', rol: 'estudiante' };
+		const token = { ...SESION_GOOGLE, email: 'ana.perez@gmail.com', rol: 'estudiante' };
 		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, token));
 	});
 
 	it('rechaza una sesión sin el claim rol', async () => {
-		const token = { email: 'ana.perez@uabc.edu.mx' };
+		const token = { ...SESION_GOOGLE, email: 'ana.perez@uabc.edu.mx' };
 		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, token));
+	});
+
+	it('rechaza un correo sin verificar', async () => {
+		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_SIN_VERIFICAR));
+	});
+
+	it('rechaza una sesión de correo y contraseña', async () => {
+		await comprobarRechazoPractica(entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_CONTRASENIA));
 	});
 
 	it('rechaza leer todas las últimas prácticas', async () => {

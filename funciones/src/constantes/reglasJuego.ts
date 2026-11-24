@@ -8,6 +8,9 @@ import type { Dificultad } from '../tipos/reto';
 // Debe coincidir con aplicacion/src/constantes/reglasJuego.ts.
 export const DOMINIO_INSTITUCIONAL = '@uabc.edu.mx';
 
+// RF-01: El único método de acceso, con el nombre que Firebase pone en el token de la sesión.
+export const PROVEEDOR_GOOGLE = 'google.com';
+
 // RF-31: El alias es el prefijo, un espacio y un número de 4 dígitos que se sortea hasta encontrar uno libre.
 export const PREFIJO_ALIAS = 'Estudiante';
 export const ALIAS_MINIMO = 1000;

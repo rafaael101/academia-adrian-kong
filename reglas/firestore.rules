@@ -12,10 +12,18 @@ service cloud.firestore {
 			return partes.size() == 2 && partes[1] == 'uabc.edu.mx';
 		}
 
-		// RNF-02: Toda regla que abra una colección debe empezar con esta condición. Exige el correo
+		// RNF-02: El dominio no basta. Con otro método de acceso, o al cambiar el correo de una cuenta, alguien podría
+		// usar un correo institucional que no es suyo. El correo verificado y la sesión de Google lo impiden.
+		function esSesionDeGoogle(token) {
+			return token.email_verified == true
+				&& token.firebase.sign_in_provider == 'google.com';
+		}
+
+		// RNF-02: Toda regla que abra una colección debe empezar con esta condición. Exige la sesión de Google, el correo
 		// institucional y el rol que solo escribe el Servidor; así una cuenta rechazada nunca lee ni escribe.
 		function tieneAccesoBase() {
 			return request.auth != null
+				&& esSesionDeGoogle(request.auth.token)
 				&& esCorreoInstitucional(request.auth.token.email)
 				&& request.auth.token.rol in ['estudiante', 'docente'];
 		}
