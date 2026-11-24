@@ -1,12 +1,12 @@
 /**
  * @file validarEstudiante.ts
- * @description Revisa que quien llama a una función sea un estudiante con sesión.
+ * @description Revisa que quien llama a una función sea un estudiante con sesión de Google.
  * @requerimientos RNF-02, RI-04 | HU-08
  */
 import { HttpsError } from 'firebase-functions/https';
 
 import { MENSAJES } from '../constantes/mensajes';
-import { esCorreoInstitucional } from '../reglas-negocio/esCorreoInstitucional';
+import { esCuentaPermitida } from '../reglas-negocio/esCuentaPermitida';
 
 import type { CallableRequest } from 'firebase-functions/https';
 
@@ -17,7 +17,9 @@ export function validarEstudiante(solicitud: CallableRequest): string {
 	}
 
 	const { uid, token } = solicitud.auth;
-	if (token.email === undefined || !esCorreoInstitucional(token.email)) {
+	const estaVerificado = token.email_verified === true;
+	const proveedor = token.firebase.sign_in_provider;
+	if (token.email === undefined || !esCuentaPermitida(token.email, estaVerificado, proveedor)) {
 		throw new HttpsError('permission-denied', MENSAJES.dominioRechazado);
 	}
 	// RNF-02: El rol viene del custom claim, que solo escribe el Servidor.
