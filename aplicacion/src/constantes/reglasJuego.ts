@@ -17,6 +17,10 @@ export const ZONA_HORARIA = 'America/Tijuana';
 // Letras de las 4 opciones de un reto.
 export const LETRAS_OPCIONES = ['A', 'B', 'C', 'D'];
 
+// RF-27: LUGARES_TOP debe coincidir con LIMITE_TOP_RANKING de funciones/src/constantes/reglasJuego.ts.
+export const LUGARES_TOP = 30;
+export const FILAS_EXTRACTO = 5;
+
 // RF-15: Debe coincidir con funciones/src/reglas-negocio/calcularUmbralNivel.ts. Aquí solo sirve para mostrar el avance.
 export function calcularUmbralNivel(nivel: number): number {
 	if (nivel === 1) {

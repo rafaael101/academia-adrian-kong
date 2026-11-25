@@ -7,6 +7,14 @@
 				{ "fieldPath": "uid", "order": "ASCENDING" },
 				{ "fieldPath": "horaEntrega", "order": "DESCENDING" }
 			]
+		},
+		{
+			"collectionGroup": "participantes",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "akPoints", "order": "DESCENDING" },
+				{ "fieldPath": "alcanzadoEn", "order": "ASCENDING" }
+			]
 		}
 	],
 	"fieldOverrides": []

@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-28, RF-29, RF-30, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19, HU-21
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-27, RF-28, RF-29, RF-30, RF-31, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19, HU-21, HU-25, HU-26
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -160,6 +160,40 @@ export const TEXTOS_INTERFAZ = {
 		seguido: 'seguido',
 		seguidos: 'seguidos',
 	},
+	ranking: {
+		titulo: 'Ranking semanal',
+		columnaLugar: '#',
+		columnaEstudiante: 'Estudiante',
+		columnaPuntos: 'AK Points de la semana',
+		anonimo: 'anónimo',
+		tu: 'Tú',
+		tuSemana: 'Tu semana',
+		primerLugar: '1.er lugar',
+		sufijoLugar: '.º lugar',
+		lugar: 'Lugar',
+		puntosSemana: 'AK Points esta semana.',
+		vasPrimero: 'Vas en primer lugar.',
+		teFaltan: 'Te faltan',
+		paraSubir: 'para subir al',
+		paraEntrar: 'para entrar a los mejores 30.',
+		sinPuntosTitulo: 'Aún sin AK Points',
+		sinPuntosTexto: 'Resuelve retos en modo normal para obtener puntos y escalar en el ranking.',
+		participacionAnonima: 'Participación anónima',
+		desactivada: 'Desactivada. Si la activas, aparecerás como',
+		activada: 'Activada. En el ranking apareces como',
+		noCambiado: 'No pudimos cambiar tu participación anónima. Revisa tu conexión e intenta de nuevo.',
+		reintentar: 'Reintentar',
+		reinicio: 'El ranking se reinicia cada lunes a las 00:00, así que todos empiezan de nuevo cada semana.',
+		nota: 'Se muestran los primeros 30 lugares. Solo cuentan los AK Points ganados en modo normal esta semana.',
+		vacio: 'Nadie ha sumado AK Points esta semana. Resuelve un reto en modo normal y sé el primero en aparecer.',
+	},
+	extractoRanking: {
+		titulo: 'Ranking semanal',
+		cierre: 'Cierra el domingo',
+		verMejores: 'Ver los mejores 30',
+		sinPuntos: 'Resuelve retos en modo normal para obtener AK Points.',
+		vacio: 'Nadie ha sumado AK Points esta semana. Resuelve un reto en modo normal para aparecer aquí.',
+	},
 	logro: {
 		titulo: '¡Logro desbloqueado!',
 		subisteNivel: 'Subiste al nivel',
@@ -175,6 +209,7 @@ export const TEXTOS_INTERFAZ = {
 		materias: 'No pudimos cargar las materias.',
 		materia: 'No pudimos cargar la materia.',
 		reto: 'No pudimos traer tu siguiente reto.',
+		ranking: 'No pudimos cargar el ranking.',
 		revisaConexion: 'Revisa tu conexión e intenta de nuevo.',
 		reintentar: 'Reintentar',
 	},

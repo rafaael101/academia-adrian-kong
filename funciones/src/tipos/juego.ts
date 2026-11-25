@@ -4,6 +4,8 @@
  * @requerimientos RF-14, RF-15, RF-28, RF-29 | HU-18, HU-19, HU-21
  */
 
+import type { UsuarioVisible } from './ranking';
+
 export interface RachaDiaria {
 	rachaDiaria: number;
 	// Día como AAAA-MM-DD, o null si todavía no responde ningún reto.
@@ -16,6 +18,9 @@ export interface UsuarioJuego extends RachaDiaria {
 	nivel: number;
 	rachaAciertos: number;
 }
+
+// Lo que se lee del usuario al registrar un intento.
+export interface UsuarioEstudiante extends UsuarioJuego, UsuarioVisible {}
 
 export interface JuegoActualizado {
 	usuario: UsuarioJuego;

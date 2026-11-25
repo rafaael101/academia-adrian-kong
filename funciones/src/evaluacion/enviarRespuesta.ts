@@ -1,8 +1,8 @@
 /**
  * @file enviarRespuesta.ts
  * @description Evalúa la respuesta a la última entrega del estudiante y regresa la retroalimentación.
- * @requerimientos RF-09, RF-10, RF-11, RF-14, RF-15, RF-22, RF-30, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19,
- * HU-21
+ * @requerimientos RF-09, RF-10, RF-11, RF-14, RF-15, RF-22, RF-27, RF-30, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19,
+ * HU-21, HU-25
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/https';
@@ -15,6 +15,7 @@ import { validarEstudiante } from '../comun/validarEstudiante';
 import { MENSAJES } from '../constantes/mensajes';
 import { REGION_FUNCIONES } from '../constantes/region';
 import { OPCIONES_POR_RETO } from '../constantes/reglasJuego';
+import { leerRanking } from '../ranking/sumarRanking';
 import { calcularAkPoints } from '../reglas-negocio/calcularAkPoints';
 import { calcularNivel } from '../reglas-negocio/calcularNivel';
 import { evaluarRespuesta } from '../reglas-negocio/evaluarRespuesta';
@@ -87,7 +88,9 @@ async function evaluar(
 		throw new HttpsError('invalid-argument', MENSAJES.opcionNoValida);
 	}
 	const akPoints = calcularAkPoints(resultado, entrega.modo, entrega.dificultad, entrega.repetido);
-	const datos = { entrega, reto, tema, usuario, akPoints, opcionElegida, resultado, ahora };
+	// RF-27: Solo cambia el ranking un intento que da AK Points. Se lee aquí porque después ya se escribe.
+	const ranking = akPoints > 0 ? await leerRanking(transaccion, uid, ahora) : null;
+	const datos = { entrega, reto, tema, usuario, akPoints, opcionElegida, resultado, ranking, ahora };
 	const { intento, juego } = registrarIntento(transaccion, datos);
 	return armarRespuesta(entrega, reto, intento, juego);
 }

@@ -41,6 +41,8 @@ async function registrarPendiente(transaccion: Transaction, entregaId: string): 
 		akPoints: calcularAkPoints('tiempo_agotado', entrega.modo, entrega.dificultad, entrega.repetido),
 		opcionElegida: null,
 		resultado: 'tiempo_agotado',
+		// Un tiempo agotado da 0 AK Points, así que no cambia el ranking.
+		ranking: null,
 		ahora: Timestamp.now(),
 	});
 }

@@ -1,16 +1,19 @@
 /**
  * @file leerUsuarioJuego.ts
- * @description Lee los datos de juego de un estudiante.
- * @requerimientos RF-14, RF-15, RF-28, RF-29 | HU-18, HU-19, HU-21
+ * @description Lee los datos de juego de un estudiante y con qué nombre aparece en el ranking.
+ * @requerimientos RF-14, RF-15, RF-28, RF-29 | HU-18, HU-19, HU-21, HU-25
  */
 import { baseDatos } from '../comun/firestore';
 
 import type { Transaction } from 'firebase-admin/firestore';
-import type { UsuarioJuego } from '../tipos/juego';
+import type { UsuarioEstudiante } from '../tipos/juego';
 
-export async function leerUsuarioJuego(transaccion: Transaction, uid: string): Promise<UsuarioJuego> {
+export async function leerUsuarioJuego(transaccion: Transaction, uid: string): Promise<UsuarioEstudiante> {
 	const documento = await transaccion.get(baseDatos.doc(`usuarios/${uid}`));
 	return {
+		nombre: documento.get('nombre'),
+		alias: documento.get('alias'),
+		anonimo: documento.get('anonimo'),
 		akPointsTotal: documento.get('akPointsTotal'),
 		nivel: documento.get('nivel'),
 		rachaDiaria: documento.get('rachaDiaria'),

@@ -569,3 +569,60 @@ describe('datos de juego del usuario', () => {
 		await assertFails(documento.delete());
 	});
 });
+
+const RUTA_TOP = 'rankingPublico/2026-11-23';
+const RUTA_PARTICIPANTES = 'rankingSemanal/2026-11-23/participantes';
+
+describe('ranking semanal', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			const fila = { lugar: 1, nombre: 'Estudiante 3051', akPoints: 20, anonimo: true };
+			await contexto
+				.firestore()
+				.doc(RUTA_TOP)
+				.set({ top: [fila] });
+			await contexto.firestore().doc(`${RUTA_PARTICIPANTES}/${UID_ESTUDIANTE}`).set({ akPoints: 20 });
+			await contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).set({ anonimo: false });
+		});
+	});
+
+	it('permite al estudiante leer el top, aunque la semana todavía no exista', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(RUTA_TOP).get());
+		await assertSucceeds(contexto.firestore().doc('rankingPublico/2026-11-30').get());
+	});
+
+	it('rechaza que un docente lea el top', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+		await assertFails(contexto.firestore().doc(RUTA_TOP).get());
+	});
+
+	it('rechaza leer el top sin sesión o sin el claim rol', async () => {
+		await assertFails(entorno.unauthenticatedContext().firestore().doc(RUTA_TOP).get());
+		const sinRol = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			...SESION_GOOGLE,
+			email: 'ana.perez@uabc.edu.mx',
+		});
+		await assertFails(sinRol.firestore().doc(RUTA_TOP).get());
+	});
+
+	it('rechaza que un estudiante lea los participantes, aunque el documento sea suyo', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`${RUTA_PARTICIPANTES}/${UID_ESTUDIANTE}`).get());
+		await assertFails(contexto.firestore().collection(RUTA_PARTICIPANTES).get());
+	});
+
+	it('rechaza que un estudiante escriba en el ranking', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(RUTA_TOP).set({ top: [] }));
+		await assertFails(contexto.firestore().doc(RUTA_TOP).delete());
+		const participante = contexto.firestore().doc(`${RUTA_PARTICIPANTES}/${UID_ESTUDIANTE}`);
+		await assertFails(participante.update({ akPoints: 9999 }));
+	});
+
+	it('rechaza que un estudiante cambie su participación anónima directamente', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).update({ anonimo: true }));
+	});
+});

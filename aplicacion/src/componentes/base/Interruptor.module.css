@@ -1,0 +1,33 @@
+.apagado,
+.encendido {
+	display: flex;
+	flex-shrink: 0;
+	width: 56px;
+	height: 30px;
+	padding: var(--espacio-1);
+	border: var(--borde-grueso) solid var(--color-borde-fuerte);
+	border-radius: var(--radio);
+	background-color: var(--color-borde);
+	cursor: pointer;
+}
+
+.encendido {
+	justify-content: flex-end;
+	border-color: var(--color-acento);
+	background-color: var(--color-acento);
+}
+
+.apagado:disabled,
+.encendido:disabled {
+	cursor: not-allowed;
+}
+
+.perilla {
+	width: 22px;
+	height: 100%;
+	background-color: var(--color-texto-terciario);
+}
+
+.encendido .perilla {
+	background-color: var(--color-sobre-acento);
+}
