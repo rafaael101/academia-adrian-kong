@@ -1,7 +1,7 @@
 /**
  * @file enviarRespuesta.ts
  * @description Evalúa la respuesta a la última entrega del estudiante y regresa la retroalimentación.
- * @requerimientos RF-09, RF-10, RF-11, RF-22, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11
+ * @requerimientos RF-09, RF-10, RF-11, RF-14, RF-15, RF-22, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/https';
@@ -14,15 +14,19 @@ import { validarEstudiante } from '../comun/validarEstudiante';
 import { MENSAJES } from '../constantes/mensajes';
 import { REGION_FUNCIONES } from '../constantes/region';
 import { OPCIONES_POR_RETO } from '../constantes/reglasJuego';
+import { calcularAkPoints } from '../reglas-negocio/calcularAkPoints';
+import { calcularNivel } from '../reglas-negocio/calcularNivel';
 import { evaluarRespuesta } from '../reglas-negocio/evaluarRespuesta';
 import { leerUltimaEntrega } from '../retos/leerUltimaEntrega';
 
 import { leerTemaUsuario } from './leerTemaUsuario';
+import { leerUsuarioJuego } from './leerUsuarioJuego';
 import { registrarIntento } from './registrarIntento';
 
 import type { Transaction } from 'firebase-admin/firestore';
 import type { Intento, RespuestaEnviarRespuesta, SolicitudEnviarRespuesta } from '../tipos/intento';
-import type { Reto } from '../tipos/reto';
+import type { JuegoActualizado } from '../tipos/juego';
+import type { Entrega, Reto } from '../tipos/reto';
 
 export const enviarRespuesta = onCall<SolicitudEnviarRespuesta | null>(
 	{ region: REGION_FUNCIONES },
@@ -65,9 +69,14 @@ async function evaluar(
 	const intentoGuardado = await transaccion.get(baseDatos.doc(`usuarios/${uid}/intentos/${entrega.id}`));
 	const reto = convertirReto(await transaccion.get(baseDatos.doc(`retos/${entrega.retoId}`)));
 
+	const usuario = await leerUsuarioJuego(transaccion, uid);
+
 	// RF-50: Si la respuesta ya se había registrado, se regresa el mismo resultado sin escribir.
 	if (intentoGuardado.exists) {
-		return armarRespuesta(convertirIntento(intentoGuardado), reto);
+		const intento = convertirIntento(intentoGuardado);
+		const nivelAnterior = calcularNivel(usuario.akPointsTotal - intento.akPoints);
+		const tieneNivelNuevo = calcularNivel(usuario.akPointsTotal) > nivelAnterior;
+		return armarRespuesta(entrega, reto, intento, { usuario, subioNivel: tieneNivelNuevo });
 	}
 
 	const tema = await leerTemaUsuario(transaccion, uid, entrega.temaId);
@@ -76,12 +85,19 @@ async function evaluar(
 	if (resultado === null) {
 		throw new HttpsError('invalid-argument', MENSAJES.opcionNoValida);
 	}
-	const intento = registrarIntento(transaccion, { entrega, reto, tema, opcionElegida, resultado, ahora });
-	return armarRespuesta(intento, reto);
+	const akPoints = calcularAkPoints(resultado, entrega.modo, entrega.dificultad, entrega.repetido);
+	const datos = { entrega, reto, tema, usuario, akPoints, opcionElegida, resultado, ahora };
+	const { intento, juego } = registrarIntento(transaccion, datos);
+	return armarRespuesta(entrega, reto, intento, juego);
 }
 
 // RNF-03: La opción correcta, la argumentación y el concepto solo salen del Servidor en esta respuesta.
-function armarRespuesta(intento: Intento, reto: Reto): RespuestaEnviarRespuesta {
+function armarRespuesta(
+	entrega: Entrega,
+	reto: Reto,
+	intento: Intento,
+	juego: JuegoActualizado,
+): RespuestaEnviarRespuesta {
 	return {
 		resultado: intento.resultado,
 		opcionElegida: intento.opcionElegida,
@@ -90,5 +106,9 @@ function armarRespuesta(intento: Intento, reto: Reto): RespuestaEnviarRespuesta 
 		concepto: intento.concepto,
 		tiempoEmpleadoSeg: intento.tiempoEmpleadoSeg,
 		akPoints: intento.akPoints,
+		akPointsTotal: juego.usuario.akPointsTotal,
+		nivel: juego.usuario.nivel,
+		subioNivel: juego.subioNivel,
+		repetido: entrega.repetido,
 	};
 }

@@ -3,9 +3,14 @@
  * @description Retroalimentación de un reto: resultado, argumentación y concepto.
  * @requerimientos RF-10, RF-11, RF-22 | HU-09, HU-10, HU-11
  */
+import { useState } from 'react';
+
 import { Boton } from '../../componentes/base/Boton';
 import { LETRAS_OPCIONES } from '../../constantes/reglasJuego';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
+
+import { FranjaJuego } from './FranjaJuego';
+import { LogroNivel } from './LogroNivel';
 
 import type { Modo } from '../../tipos/practica';
 import type { RespuestaEnviarRespuesta, ResultadoIntento } from '../../tipos/retos';
@@ -29,6 +34,7 @@ interface VarianteTarjeta {
 }
 
 export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: PropsTarjetaResultado) {
+	const [tieneLogroAbierto, setTieneLogroAbierto] = useState(respuesta.subioNivel);
 	const variante = obtenerVariante(respuesta.resultado);
 	const esAcierto = respuesta.resultado === 'acierto';
 
@@ -43,6 +49,8 @@ export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: P
 					<p className={estilos.detalle}>{escribirDetalle(respuesta)}</p>
 				</div>
 			</div>
+
+			{modo === 'normal' && esAcierto && <FranjaJuego respuesta={respuesta} />}
 
 			<div className={estilos.cuerpo}>
 				<h3 className={estilos.seccion}>{TEXTOS.porQue}</h3>
@@ -63,6 +71,14 @@ export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: P
 					</Boton>
 				</div>
 			</div>
+
+			{tieneLogroAbierto && (
+				<LogroNivel
+					akPointsTotal={respuesta.akPointsTotal}
+					nivel={respuesta.nivel}
+					alCerrar={() => setTieneLogroAbierto(false)}
+				/>
+			)}
 		</aside>
 	);
 }

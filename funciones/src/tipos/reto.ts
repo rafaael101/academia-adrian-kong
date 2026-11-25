@@ -49,6 +49,8 @@ export interface DatosEntrega {
 	horaEntrega: Timestamp;
 	venceEn: Timestamp | null;
 	intentoRegistrado: boolean;
+	// true si el estudiante ya había visto el reto en cualquier modo.
+	repetido: boolean;
 }
 
 export interface Entrega extends DatosEntrega {

@@ -1,7 +1,7 @@
 // @file firestore.rules
 // @description Define la condición base de acceso, abre la lectura del catálogo, deja al estudiante crear su perfil una
-// sola vez y leerlo, le deja guardar su última práctica, y niega todo lo demás.
-// @requerimientos RF-04, RF-06, RF-44, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, HU-05, HU-06, HU-07, T-04
+// sola vez y leerlo, le deja guardar su última práctica, deja a cada cuenta leer sus propios datos, y niega lo demás.
+// @requerimientos RF-04, RF-06, RF-44, RF-49, RNF-02, RNF-03, RI-03 | HU-01, HU-03, HU-05, HU-06, HU-07, HU-18, HU-19, T-04
 rules_version = '2';
 
 service cloud.firestore {
@@ -95,6 +95,12 @@ service cloud.firestore {
 			allow read: if tieneAccesoBase()
 				&& request.auth.token.rol == 'estudiante'
 				&& request.auth.uid == uid;
+		}
+
+		// RNF-02: Cada cuenta lee solo sus propios datos. Nadie los escribe desde el navegador, para que los
+		// AK Points y el nivel solo los cambie el Servidor.
+		match /usuarios/{uid} {
+			allow get: if tieneAccesoBase() && request.auth.uid == uid;
 		}
 
 		// RNF-02: El catálogo lo leen el estudiante y el docente. Nadie lo escribe desde el navegador: lo carga el

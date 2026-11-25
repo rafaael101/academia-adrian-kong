@@ -13,3 +13,11 @@ export const MAXIMO_AREAS = 3;
 
 // Letras de las 4 opciones de un reto.
 export const LETRAS_OPCIONES = ['A', 'B', 'C', 'D'];
+
+// RF-15: Debe coincidir con funciones/src/reglas-negocio/calcularUmbralNivel.ts. Aquí solo sirve para mostrar el avance.
+export function calcularUmbralNivel(nivel: number): number {
+	if (nivel === 1) {
+		return 0;
+	}
+	return 25 * nivel * (nivel + 1) - 50;
+}

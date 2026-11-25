@@ -1,0 +1,22 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.indicadores {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-2);
+}
+
+.avance {
+	width: 150px;
+}
+
+.barra {
+	height: 12px;
+	margin-bottom: var(--espacio-1);
+}
+
+.texto {
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-mini);
+	text-align: center;
+	white-space: nowrap;
+}

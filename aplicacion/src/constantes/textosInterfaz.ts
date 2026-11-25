@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-22, RF-23, RF-25, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -137,6 +137,25 @@ export const TEXTOS_INTERFAZ = {
 		salirTexto: 'Si sales ahora, este reto contará como no acertado. No pierdes AK Points.',
 		seguirRespondiendo: 'Seguir respondiendo',
 	},
+	juego: {
+		nivel: 'Nivel',
+		akPoints: 'AK Points',
+		teFaltan: 'Te faltan',
+		paraElNivel: 'AK Points para el nivel',
+		retoRepetido: 'Ya habías visto este reto',
+		noSuma: 'No suma AK Points',
+		subesNivel: '¡Subes al nivel',
+	},
+	logro: {
+		titulo: '¡Logro desbloqueado!',
+		subisteNivel: 'Subiste al nivel',
+		llevas: 'Llevas',
+		akPoints: 'AK Points.',
+		elNivel: 'El nivel',
+		estaA: 'está a',
+		akPointsMas: 'AK Points más.',
+		seguirJugando: 'Seguir jugando',
+	},
 	errorCarga: {
 		inicio: 'No pudimos cargar tu inicio.',
 		materias: 'No pudimos cargar las materias.',
@@ -152,6 +171,7 @@ export const TEXTOS_INTERFAZ = {
 		inicio: 'Inicio',
 		progreso: 'Progreso',
 		ranking: 'Ranking',
+		reintentar: 'Reintentar',
 	},
 	barraDocente: {
 		materias: 'Materias',

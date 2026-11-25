@@ -518,3 +518,54 @@ describe('retos y entregas', () => {
 		await assertFails(contexto.firestore().doc('temas/tema-prueba').update(cambio));
 	});
 });
+
+describe('datos de juego del usuario', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			const datosJuego = { akPointsTotal: 40, nivel: 1 };
+			await contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).set(datosJuego);
+			await contexto.firestore().doc('usuarios/otro-estudiante').set(datosJuego);
+		});
+	});
+
+	it('permite al estudiante leer sus propios datos', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('permite al docente leer sus propios datos', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+		await assertSucceeds(contexto.firestore().doc('usuarios/docente-prueba').get());
+	});
+
+	it('rechaza leer los datos de otro usuario', async () => {
+		const estudiante = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(estudiante.firestore().doc('usuarios/otro-estudiante').get());
+		const docente = entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+		await assertFails(docente.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza leer todos los usuarios', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().collection('usuarios').get());
+	});
+
+	it('rechaza leer sin sesión o sin el claim rol', async () => {
+		const sinSesion = entorno.unauthenticatedContext();
+		await assertFails(sinSesion.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).get());
+		const sinRol = entorno.authenticatedContext(UID_ESTUDIANTE, {
+			...SESION_GOOGLE,
+			email: 'ana.perez@uabc.edu.mx',
+		});
+		await assertFails(sinRol.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).get());
+	});
+
+	it('rechaza escribir los AK Points o el nivel propios', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const documento = contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`);
+		await assertFails(documento.update({ akPointsTotal: 9999 }));
+		await assertFails(documento.update({ nivel: 10 }));
+		await assertFails(documento.delete());
+	});
+});

@@ -1,0 +1,19 @@
+.franja {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-4);
+	padding: var(--espacio-4) var(--espacio-5);
+	background-color: var(--color-superficie-elevada);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-grande);
+	font-weight: 700;
+}
+
+.detalle {
+	margin-top: var(--espacio-1);
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-chico);
+}

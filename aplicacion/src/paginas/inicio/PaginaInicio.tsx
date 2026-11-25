@@ -5,7 +5,9 @@
  */
 import { ErrorCarga } from '../../componentes/base/ErrorCarga';
 import { IndicadorCarga } from '../../componentes/base/IndicadorCarga';
+import { TarjetaNivel } from '../../componentes/dominio/TarjetaNivel';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
+import { useDatosJuego } from '../../hooks/useDatosJuego';
 import { useMateriasSemestre } from '../../hooks/useMateriasSemestre';
 import { useUltimaPractica } from '../../hooks/useUltimaPractica';
 import { PlantillaEstudiante } from '../plantillas/PlantillaEstudiante';
@@ -17,13 +19,15 @@ import estilos from './PaginaInicio.module.css';
 export function PaginaInicio() {
 	const materias = useMateriasSemestre();
 	const practica = useUltimaPractica();
+	const juego = useDatosJuego();
 
-	const tieneError = materias.estado === 'error' || practica.estado === 'error';
-	const estaCargando = materias.estado === 'cargando' || practica.estado === 'cargando';
+	const tieneError = [materias.estado, practica.estado, juego.estado].includes('error');
+	const estaCargando = [materias.estado, practica.estado, juego.estado].includes('cargando');
 
 	function manejarReintento() {
 		materias.reintentar();
 		practica.reintentar();
+		juego.reintentar();
 	}
 
 	if (tieneError) {
@@ -34,7 +38,7 @@ export function PaginaInicio() {
 		);
 	}
 
-	if (estaCargando || materias.datos === null) {
+	if (estaCargando || materias.datos === null || juego.datos === null) {
 		return (
 			<PlantillaEstudiante>
 				<IndicadorCarga />
@@ -49,6 +53,9 @@ export function PaginaInicio() {
 					<BloquePrincipal resumen={practica.datos} primeraMateria={materias.datos.materias[0]} />
 					<TusMaterias semestre={materias.datos.semestre} materias={materias.datos.materias} />
 				</div>
+				<aside className={estilos.lateral}>
+					<TarjetaNivel datosJuego={juego.datos} />
+				</aside>
 			</div>
 		</PlantillaEstudiante>
 	);

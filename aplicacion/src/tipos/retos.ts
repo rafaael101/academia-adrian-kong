@@ -45,6 +45,10 @@ export interface RespuestaEnviarRespuesta {
 	concepto: string;
 	tiempoEmpleadoSeg: number;
 	akPoints: number;
+	akPointsTotal: number;
+	nivel: number;
+	subioNivel: boolean;
+	repetido: boolean;
 }
 
 // Estados de la pantalla del reto.

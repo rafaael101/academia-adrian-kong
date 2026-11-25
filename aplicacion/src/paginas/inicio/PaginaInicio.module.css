@@ -1,4 +1,4 @@
-/* Tamaños medidos en el diseño, a 1440 × 900. El espacio de la derecha es para el nivel, la racha y el ranking. */
+/* Tamaños medidos en el diseño, a 1440 × 900. */
 .pagina {
 	display: grid;
 	grid-template-columns: 1fr 440px;
@@ -9,4 +9,10 @@
 /* Sin esto, un nombre largo ensancharía la columna. */
 .principal {
 	min-width: 0;
+}
+
+.lateral {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-4);
 }
