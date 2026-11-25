@@ -33,7 +33,7 @@ export function FilaMateria({ materia, temasUsuario }: PropsFilaMateria) {
 	return (
 		<Link to={`${RUTAS.materias}/${materia.id}`} className={estilos.fila}>
 			<div className={estilos.recuadro}>
-				<RecuadroArea areaId={materia.areaId} />
+				<RecuadroArea areaId={materia.areaId} materiaId={materia.id} />
 			</div>
 			<div className={estilos.datos}>
 				<h2 className={estilos.nombre}>{materia.nombre}</h2>

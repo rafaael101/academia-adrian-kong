@@ -34,7 +34,7 @@ export function EncabezadoMateria({ materia, temasUsuario }: PropsEncabezadoMate
 	return (
 		<header className={estilos.encabezado}>
 			<div className={estilos.recuadro}>
-				<RecuadroArea areaId={materia.areaId} />
+				<RecuadroArea areaId={materia.areaId} materiaId={materia.id} />
 			</div>
 			<div className={estilos.textos}>
 				<NombreArea areaId={materia.areaId} detalle={` · ${semestre}`} />

@@ -33,7 +33,7 @@ export function TarjetaMateria({ materia, temasUsuario }: PropsTarjetaMateria) {
 	return (
 		<Link to={`${RUTAS.materias}/${materia.id}`} className={estilos.tarjeta}>
 			<div className={estilos.recuadro}>
-				<RecuadroArea areaId={materia.areaId} />
+				<RecuadroArea areaId={materia.areaId} materiaId={materia.id} />
 			</div>
 			<div className={estilos.cuerpo}>
 				<div className={estilos.area}>
