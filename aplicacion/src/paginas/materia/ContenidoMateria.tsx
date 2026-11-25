@@ -16,6 +16,7 @@ import { UnidadMateria } from './UnidadMateria';
 
 import type { Materia, Tema } from '../../tipos/catalogo';
 import type { UltimaPractica } from '../../tipos/practica';
+import type { TemaUsuario } from '../../tipos/progreso';
 
 import estilos from './ContenidoMateria.module.css';
 
@@ -23,9 +24,10 @@ interface PropsContenidoMateria {
 	materia: Materia;
 	temas: Tema[];
 	practica: UltimaPractica | null;
+	temasUsuario: TemaUsuario[];
 }
 
-export function ContenidoMateria({ materia, temas, practica }: PropsContenidoMateria) {
+export function ContenidoMateria({ materia, temas, practica, temasUsuario }: PropsContenidoMateria) {
 	const seleccionInicial = crearSeleccion(temas, practica);
 	const [temaIds, setTemaIds] = useState(seleccionInicial.temaIds);
 	const [unidadesAbiertas, setUnidadesAbiertas] = useState(obtenerUnidadesIniciales(materia, temas, temaIds));
@@ -48,7 +50,7 @@ export function ContenidoMateria({ materia, temas, practica }: PropsContenidoMat
 		<div className={estilos.pagina}>
 			<div className={estilos.principal}>
 				<Migas texto={TEXTOS_INTERFAZ.materia.migas} destino={RUTAS.materias} />
-				<EncabezadoMateria materia={materia} />
+				<EncabezadoMateria materia={materia} temasUsuario={temasUsuario} />
 				<div className={estilos.unidades}>
 					{materia.unidades.map((unidad) => (
 						<UnidadMateria
@@ -56,6 +58,7 @@ export function ContenidoMateria({ materia, temas, practica }: PropsContenidoMat
 							unidad={unidad}
 							temas={temas.filter((tema) => tema.unidadId === unidad.id)}
 							temaIds={temaIds}
+							temasUsuario={temasUsuario}
 							estaAbierta={unidadesAbiertas.includes(unidad.id)}
 							alPulsar={() => manejarUnidad(unidad.id)}
 							alPulsarTema={manejarTema}

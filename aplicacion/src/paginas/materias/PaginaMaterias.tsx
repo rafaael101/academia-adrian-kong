@@ -18,7 +18,7 @@ export function PaginaMaterias() {
 			{estado === 'cargando' && <IndicadorCarga />}
 			{estado === 'error' && <ErrorCarga texto={TEXTOS_INTERFAZ.errorCarga.materias} alReintentar={reintentar} />}
 			{estado === 'con_datos' && datos !== null && (
-				<ListaMaterias semestre={datos.semestre} materias={datos.materias} />
+				<ListaMaterias semestre={datos.semestre} materias={datos.materias} temasUsuario={datos.temasUsuario} />
 			)}
 		</PlantillaEstudiante>
 	);

@@ -42,7 +42,12 @@ export function PaginaMateria() {
 			{estado === 'cargando' && <IndicadorCarga />}
 			{estado === 'error' && <ErrorCarga texto={TEXTOS_INTERFAZ.errorCarga.materia} alReintentar={reintentar} />}
 			{estado === 'con_datos' && datos !== null && datos.materia !== null && (
-				<ContenidoMateria materia={datos.materia} temas={datos.temas} practica={datos.practica} />
+				<ContenidoMateria
+					materia={datos.materia}
+					temas={datos.temas}
+					practica={datos.practica}
+					temasUsuario={datos.temasUsuario}
+				/>
 			)}
 		</PlantillaEstudiante>
 	);

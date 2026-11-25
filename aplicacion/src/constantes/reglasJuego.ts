@@ -21,6 +21,9 @@ export const LETRAS_OPCIONES = ['A', 'B', 'C', 'D'];
 export const LUGARES_TOP = 30;
 export const FILAS_EXTRACTO = 5;
 
+// RF-17: Con menos intentos no se muestra el porcentaje de aciertos.
+export const INTENTOS_PARA_PORCENTAJE = 5;
+
 // RF-15: Debe coincidir con funciones/src/reglas-negocio/calcularUmbralNivel.ts. Aquí solo sirve para mostrar el avance.
 export function calcularUmbralNivel(nivel: number): number {
 	if (nivel === 1) {

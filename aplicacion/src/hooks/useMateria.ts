@@ -6,16 +6,19 @@
  */
 import { obtenerMateria, obtenerTemas } from '../servicios/catalogo';
 import { obtenerUltimaPractica } from '../servicios/practica';
+import { obtenerTemasUsuario } from '../servicios/progreso';
 import { useCarga } from './useCarga';
 
 import type { Carga } from './useCarga';
 import type { Materia, Tema } from '../tipos/catalogo';
 import type { UltimaPractica } from '../tipos/practica';
+import type { TemaUsuario } from '../tipos/progreso';
 
 interface DatosMateria {
 	materia: Materia | null;
 	temas: Tema[];
 	practica: UltimaPractica | null;
+	temasUsuario: TemaUsuario[];
 }
 
 export function useMateria(materiaId: string, debePrecargar: boolean): Carga<DatosMateria> {
@@ -25,10 +28,11 @@ export function useMateria(materiaId: string, debePrecargar: boolean): Carga<Dat
 async function cargarMateria(materiaId: string): Promise<DatosMateria> {
 	const materia = await obtenerMateria(materiaId);
 	if (materia === null) {
-		return { materia: null, temas: [], practica: null };
+		return { materia: null, temas: [], practica: null, temasUsuario: [] };
 	}
 	const temas = await obtenerTemas(materia);
-	return { materia, temas, practica: null };
+	const temasUsuario = await obtenerTemasUsuario();
+	return { materia, temas, practica: null, temasUsuario };
 }
 
 async function cargarConPractica(materiaId: string): Promise<DatosMateria> {

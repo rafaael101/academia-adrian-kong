@@ -61,7 +61,11 @@ export function PaginaInicio() {
 						primeraMateria={materias.datos.materias[0]}
 						diasRacha={juego.datos.racha.dias}
 					/>
-					<TusMaterias semestre={materias.datos.semestre} materias={materias.datos.materias} />
+					<TusMaterias
+						semestre={materias.datos.semestre}
+						materias={materias.datos.materias}
+						temasUsuario={materias.datos.temasUsuario}
+					/>
 				</div>
 				<aside className={estilos.lateral}>
 					<TarjetaNivel datosJuego={juego.datos} />

@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-27, RF-28, RF-29, RF-30, RF-31, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19, HU-21, HU-25, HU-26
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-17, RF-22, RF-23, RF-25, RF-27, RF-28, RF-29, RF-30, RF-31, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19, HU-21, HU-23, HU-25, HU-26
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -58,6 +58,9 @@ export const TEXTOS_INTERFAZ = {
 		sinPractica: 'Sin práctica',
 		tema: 'tema',
 		temas: 'temas',
+		akPoints: 'AK Points',
+		de: 'de',
+		temasDificil: 'temas en difícil',
 	},
 	materias: {
 		migas: 'Inicio',
@@ -78,6 +81,9 @@ export const TEXTOS_INTERFAZ = {
 		columnaAciertos: 'Aciertos',
 		columnaRetos: 'Retos',
 		sinDato: '—',
+		puntosMateria: 'AK Points en esta materia',
+		de: 'de',
+		temasDificil: 'temas en difícil',
 		sinRetos: 'No hay retos disponibles para este tema en este momento',
 	},
 	panelPractica: {
@@ -160,6 +166,39 @@ export const TEXTOS_INTERFAZ = {
 		seguido: 'seguido',
 		seguidos: 'seguidos',
 	},
+	progreso: {
+		porTema: 'Por tema',
+		porArea: 'Por área',
+		tituloMateria: 'Progreso por materia',
+		tituloArea: 'Progreso por área',
+		akPoints: 'AK Points',
+		de: 'de',
+		enDificil: 'en difícil',
+		porcentajeAciertos: '% de aciertos',
+		sinPractica: 'Sin práctica',
+		sinDato: '—',
+		columnaTema: 'Tema',
+		columnaDificultad: 'Dificultad',
+		columnaAciertos: 'Aciertos',
+		columnaRetos: 'Retos',
+		columnaArea: 'Área',
+		columnaTemasDificil: 'Temas en difícil',
+		facil: 'Fácil',
+		media: 'Media',
+		dificil: 'Difícil',
+		faltan: 'En progreso: faltan',
+		retos: 'retos',
+		faltaUno: 'En progreso: falta 1 reto',
+		temasSinPractica: 'temas más sin práctica',
+		unTemaSinPractica: '1 tema más sin práctica',
+		teInteresa: 'Te interesa',
+		notaArea: 'El porcentaje de aciertos aparece a partir de 5 retos en modo normal en el área.',
+		notaNormal:
+			'Solo cuentan los retos en modo normal. La dificultad de un tema sube cuando aciertas 4 o 5 de un bloque de 5 retos de ese tema.',
+		nivelNoBaja: '. Tu nivel nunca baja.',
+		vacioTitulo: 'Aún no tienes progreso',
+		vacioTexto: 'Resuelve tu primer reto en modo normal y aquí verás tu avance por tema, materia y área.',
+	},
 	ranking: {
 		titulo: 'Ranking semanal',
 		columnaLugar: '#',
@@ -209,6 +248,7 @@ export const TEXTOS_INTERFAZ = {
 		materias: 'No pudimos cargar las materias.',
 		materia: 'No pudimos cargar la materia.',
 		reto: 'No pudimos traer tu siguiente reto.',
+		progreso: 'No pudimos cargar tu progreso.',
 		ranking: 'No pudimos cargar el ranking.',
 		revisaConexion: 'Revisa tu conexión e intenta de nuevo.',
 		reintentar: 'Reintentar',

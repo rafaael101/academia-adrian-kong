@@ -16,9 +16,11 @@ const TEXTOS = TEXTOS_INTERFAZ.juego;
 
 interface PropsTarjetaNivel {
 	datosJuego: DatosJuego;
+	// Texto que se agrega al final, como en Progreso.
+	nota?: string;
 }
 
-export function TarjetaNivel({ datosJuego }: PropsTarjetaNivel) {
+export function TarjetaNivel({ datosJuego, nota = '' }: PropsTarjetaNivel) {
 	const { akPointsTotal, nivel } = datosJuego;
 	const avance = calcularAvanceNivel(akPointsTotal, nivel);
 	const textoAvance = `${akPointsTotal} / ${avance.umbralSiguiente} ${TEXTOS.akPoints}`;
@@ -33,7 +35,9 @@ export function TarjetaNivel({ datosJuego }: PropsTarjetaNivel) {
 			<div className={estilos.barra}>
 				<BarraProgreso porcentaje={avance.porcentaje} nombre={textoAvance} />
 			</div>
-			<p className={estilos.faltan}>{`${TEXTOS.teFaltan} ${avance.faltan} ${TEXTOS.paraElNivel} ${nivel + 1}`}</p>
+			<p
+				className={estilos.faltan}
+			>{`${TEXTOS.teFaltan} ${avance.faltan} ${TEXTOS.paraElNivel} ${nivel + 1}${nota}`}</p>
 		</section>
 	);
 }

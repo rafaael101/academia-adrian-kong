@@ -13,6 +13,7 @@ import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 import { FilaMateria } from './FilaMateria';
 
 import type { Materia } from '../../tipos/catalogo';
+import type { TemaUsuario } from '../../tipos/progreso';
 
 import estilos from './ListaMaterias.module.css';
 
@@ -25,9 +26,10 @@ OPCIONES.push({ id: ID_OPTATIVAS, texto: TEXTOS.optativas });
 interface PropsListaMaterias {
 	semestre: number;
 	materias: Materia[];
+	temasUsuario: TemaUsuario[];
 }
 
-export function ListaMaterias({ semestre, materias }: PropsListaMaterias) {
+export function ListaMaterias({ semestre, materias, temasUsuario }: PropsListaMaterias) {
 	const [pestania, setPestania] = useState(String(semestre));
 
 	const materiasVisibles = materias.filter((materia) => obtenerPestania(materia) === pestania);
@@ -40,7 +42,7 @@ export function ListaMaterias({ semestre, materias }: PropsListaMaterias) {
 			<Pestanias opciones={OPCIONES} elegida={pestania} alElegir={setPestania} />
 			<div className={estilos.filas}>
 				{materiasVisibles.map((materia) => (
-					<FilaMateria key={materia.id} materia={materia} />
+					<FilaMateria key={materia.id} materia={materia} temasUsuario={temasUsuario} />
 				))}
 			</div>
 		</div>

@@ -626,3 +626,52 @@ describe('ranking semanal', () => {
 		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}`).update({ anonimo: true }));
 	});
 });
+
+describe('progreso por tema', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			const tema = { materiaId: 'materia', dificultadActual: 'media', intentosNormal: 3 };
+			await contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/temas/tema`).set(tema);
+			await contexto.firestore().doc('usuarios/otro-estudiante/temas/tema').set(tema);
+			const intento = { resultado: 'acierto' };
+			await contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/intentos/intento`).set(intento);
+		});
+	});
+
+	it('permite al estudiante leer sus temas', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertSucceeds(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/temas/tema`).get());
+		await assertSucceeds(contexto.firestore().collection(`usuarios/${UID_ESTUDIANTE}/temas`).get());
+	});
+
+	it('rechaza leer los temas de otro estudiante', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc('usuarios/otro-estudiante/temas/tema').get());
+		await assertFails(contexto.firestore().collection('usuarios/otro-estudiante/temas').get());
+		await assertFails(contexto.firestore().collectionGroup('temas').get());
+	});
+
+	it('rechaza que un docente lea los temas de un estudiante', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/temas/tema`).get());
+	});
+
+	it('rechaza leer sin sesión', async () => {
+		const contexto = entorno.unauthenticatedContext();
+		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/temas/tema`).get());
+	});
+
+	it('rechaza escribir en los propios temas', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		const documento = contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/temas/tema`);
+		await assertFails(documento.update({ dificultadActual: 'dificil' }));
+		await assertFails(documento.delete());
+	});
+
+	it('rechaza leer los propios intentos', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc(`usuarios/${UID_ESTUDIANTE}/intentos/intento`).get());
+		await assertFails(contexto.firestore().collection(`usuarios/${UID_ESTUDIANTE}/intentos`).get());
+	});
+});

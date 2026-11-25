@@ -15,6 +15,7 @@ import { PaginaMateria } from './paginas/materia/PaginaMateria';
 import { PaginaMaterias } from './paginas/materias/PaginaMaterias';
 import { PaginaMisMaterias } from './paginas/mis-materias/PaginaMisMaterias';
 import { PaginaPractica } from './paginas/practica/PaginaPractica';
+import { PaginaProgreso } from './paginas/progreso/PaginaProgreso';
 import { PaginaRanking } from './paginas/ranking/PaginaRanking';
 
 // Este tipo de enrutador permite detener "Atrás" en la pantalla del reto. Su única ruta cubre todas las direcciones;
@@ -60,6 +61,7 @@ function RutasPorEstado() {
 				<Route path={RUTAS.materias} element={<PaginaMaterias />} />
 				<Route path={RUTAS.materia} element={<PaginaMateria />} />
 				<Route path={RUTAS.practica} element={<PaginaPractica />} />
+				<Route path={RUTAS.progreso} element={<PaginaProgreso />} />
 				<Route path={RUTAS.ranking} element={<PaginaRanking />} />
 				<Route path="*" element={<Navigate to={RUTAS.inicio} replace />} />
 			</Routes>
