@@ -8,6 +8,7 @@ import { escribirConteo } from '../../logica/escribirConteo';
 import { TablaTemas } from './TablaTemas';
 
 import type { Tema, Unidad } from '../../tipos/catalogo';
+import type { TemaUsuario } from '../../tipos/progreso';
 
 import estilos from './UnidadMateria.module.css';
 
@@ -17,12 +18,21 @@ interface PropsUnidadMateria {
 	unidad: Unidad;
 	temas: Tema[];
 	temaIds: string[];
+	temasUsuario: TemaUsuario[];
 	estaAbierta: boolean;
 	alPulsar: () => void;
 	alPulsarTema: (tema: Tema) => void;
 }
 
-export function UnidadMateria({ unidad, temas, temaIds, estaAbierta, alPulsar, alPulsarTema }: PropsUnidadMateria) {
+export function UnidadMateria({
+	unidad,
+	temas,
+	temaIds,
+	temasUsuario,
+	estaAbierta,
+	alPulsar,
+	alPulsarTema,
+}: PropsUnidadMateria) {
 	return (
 		<section>
 			<button
@@ -37,7 +47,9 @@ export function UnidadMateria({ unidad, temas, temaIds, estaAbierta, alPulsar, a
 				</span>
 				<span className={estilos.temas}>{escribirConteo(temas.length, TEXTOS.tema, TEXTOS.temas)}</span>
 			</button>
-			{estaAbierta && <TablaTemas temas={temas} temaIds={temaIds} alPulsarTema={alPulsarTema} />}
+			{estaAbierta && (
+				<TablaTemas temas={temas} temaIds={temaIds} temasUsuario={temasUsuario} alPulsarTema={alPulsarTema} />
+			)}
 		</section>
 	);
 }

@@ -20,10 +20,12 @@ const TEXTOS = TEXTOS_INTERFAZ.inicio;
 interface PropsBloquePrincipal {
 	resumen: ResumenPractica | null;
 	primeraMateria: Materia;
+	diasRacha: number;
 }
 
-export function BloquePrincipal({ resumen, primeraMateria }: PropsBloquePrincipal) {
+export function BloquePrincipal({ resumen, primeraMateria, diasRacha }: PropsBloquePrincipal) {
 	const navegar = useNavigate();
+	const diasSeguidos = diasRacha === 1 ? TEXTOS.diaSeguido : TEXTOS.diasSeguidos;
 
 	function manejarJugar() {
 		if (resumen === null) {
@@ -42,6 +44,9 @@ export function BloquePrincipal({ resumen, primeraMateria }: PropsBloquePrincipa
 						<h1 className={estilos.titulo}>{TEXTOS.primerReto}</h1>
 						<p className={estilos.texto}>{TEXTOS.eligeMateria}</p>
 					</>
+				)}
+				{resumen !== null && diasRacha > 0 && (
+					<h1 className={estilos.titulo}>{`${TEXTOS.llevas} ${diasRacha} ${diasSeguidos}`}</h1>
 				)}
 				{resumen !== null && <TarjetaPractica resumen={resumen} />}
 				<Boton variante="primario" alPulsar={manejarJugar}>

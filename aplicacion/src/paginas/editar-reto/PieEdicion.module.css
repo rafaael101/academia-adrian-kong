@@ -1,0 +1,30 @@
+.pie {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-4);
+	padding-top: var(--espacio-4);
+	border-top: var(--borde-fino) solid var(--color-borde);
+}
+
+.error {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-4);
+}
+
+/* El aviso ocupa todo el ancho que deja "Reintentar". */
+.error > :first-child {
+	flex: 1;
+}
+
+.acciones {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+}
+
+.nota {
+	flex: 1;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}

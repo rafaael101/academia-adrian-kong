@@ -25,7 +25,7 @@ export function TarjetaPractica({ resumen }: PropsTarjetaPractica) {
 	return (
 		<div className={estilos.tarjeta}>
 			<p className={estilos.etiqueta}>{TEXTOS.ultimaPractica}</p>
-			<h1 className={estilos.temas}>{unirNombres(nombresTemas)}</h1>
+			<h2 className={estilos.temas}>{unirNombres(nombresTemas)}</h2>
 			<p className={estilos.detalle}>
 				{materia !== null && `${materia.nombre} · `}
 				{`${modalidad} · ${modo}`}

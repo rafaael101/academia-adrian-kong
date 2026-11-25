@@ -1,7 +1,8 @@
 /**
  * @file reglasJuego.ts
  * @description Constantes de las reglas del sistema que usa el Servidor.
- * @requerimientos RF-01, RF-07, RF-13, RF-14, RF-15, RF-22, RF-31 | HU-01, HU-03, HU-08, HU-09, HU-11, HU-15
+ * @requerimientos RF-01, RF-07, RF-13, RF-14, RF-15, RF-22, RF-27, RF-28, RF-31 | HU-01, HU-03, HU-08, HU-09, HU-11, HU-15,
+ * HU-21, HU-25
  */
 import type { Dificultad } from '../tipos/reto';
 
@@ -28,6 +29,12 @@ export const ACIERTOS_PARA_BAJAR = 2;
 
 // RF-14: Lo que da un acierto en modo normal.
 export const AK_POINTS_POR_DIFICULTAD: Record<Dificultad, number> = { facil: 10, media: 20, dificil: 30 };
+
+// RF-28: Debe coincidir con aplicacion/src/constantes/reglasJuego.ts.
+export const ZONA_HORARIA = 'America/Tijuana';
+
+// RF-27: Lugares que se muestran en el ranking semanal.
+export const LIMITE_TOP_RANKING = 30;
 
 // RF-13, RF-22: Límites de un reto publicado.
 export const TIEMPO_MAXIMO_RETO_SEG = 300;

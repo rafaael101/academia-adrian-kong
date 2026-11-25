@@ -9,7 +9,9 @@ import { convertirEntrega } from '../comun/convertirEntrega';
 import { convertirReto } from '../comun/convertirReto';
 import { baseDatos } from '../comun/firestore';
 import { leerTemaUsuario } from '../evaluacion/leerTemaUsuario';
+import { leerUsuarioJuego } from '../evaluacion/leerUsuarioJuego';
 import { registrarIntento } from '../evaluacion/registrarIntento';
+import { calcularAkPoints } from '../reglas-negocio/calcularAkPoints';
 
 import type { Transaction } from 'firebase-admin/firestore';
 
@@ -30,12 +32,17 @@ async function registrarPendiente(transaccion: Transaction, entregaId: string): 
 
 	const reto = convertirReto(await transaccion.get(baseDatos.doc(`retos/${entrega.retoId}`)));
 	const tema = await leerTemaUsuario(transaccion, entrega.uid, entrega.temaId);
+	const usuario = await leerUsuarioJuego(transaccion, entrega.uid);
 	registrarIntento(transaccion, {
 		entrega,
 		reto,
 		tema,
+		usuario,
+		akPoints: calcularAkPoints('tiempo_agotado', entrega.modo, entrega.dificultad, entrega.repetido),
 		opcionElegida: null,
 		resultado: 'tiempo_agotado',
+		// Un tiempo agotado da 0 AK Points, así que no cambia el ranking.
+		ranking: null,
 		ahora: Timestamp.now(),
 	});
 }

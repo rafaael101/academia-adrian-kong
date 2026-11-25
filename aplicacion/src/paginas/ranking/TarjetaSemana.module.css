@@ -1,0 +1,22 @@
+.tarjeta {
+	padding: var(--espacio-5);
+	background-color: var(--color-superficie);
+}
+
+.etiqueta {
+	margin-bottom: var(--espacio-2);
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.titulo {
+	margin-bottom: var(--espacio-2);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.texto {
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}

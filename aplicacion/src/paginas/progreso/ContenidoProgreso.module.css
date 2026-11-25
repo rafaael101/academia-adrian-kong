@@ -1,0 +1,6 @@
+.titulo {
+	margin: var(--espacio-5) 0 var(--espacio-4);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}

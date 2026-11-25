@@ -1,7 +1,7 @@
 /**
  * @file pedirSiguienteReto.ts
  * @description Elige el siguiente reto del estudiante, guarda su entrega y responde solo la parte pública.
- * @requerimientos RF-07, RF-08, RF-22, RF-23, RNF-03 | HU-08, HU-11, HU-15
+ * @requerimientos RF-07, RF-08, RF-14, RF-22, RF-23, RNF-03 | HU-08, HU-11, HU-15, HU-18
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { onCall } from 'firebase-functions/https';
@@ -47,7 +47,8 @@ async function entregarReto(
 		const reto = elegirReto(candidatos.retos, candidatos.vistos, candidatos.dificultad, sortear);
 		if (reto !== null) {
 			// RF-12: Aquí se pedirá el lote cuando queden menos de 5 retos no vistos. Mientras tanto se sigue sin él.
-			const entrega = crearEntrega(uid, reto, practica, Timestamp.now());
+			const esRepetido = candidatos.vistos.has(reto.id);
+			const entrega = crearEntrega(uid, reto, practica, esRepetido, Timestamp.now());
 			transaccion.create(baseDatos.collection('entregas').doc(), entrega);
 			return {
 				reto: armarRetoPublico(reto),

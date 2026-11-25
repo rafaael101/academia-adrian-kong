@@ -1,0 +1,39 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.pagina {
+	padding: var(--espacio-5) var(--margen-pagina) var(--espacio-6);
+}
+
+.titulo {
+	margin-top: var(--espacio-3);
+	margin-bottom: var(--espacio-1);
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-titulo-pagina) * 1.2);
+	font-weight: 700;
+}
+
+.subtitulo {
+	margin-bottom: var(--espacio-5);
+	color: var(--color-texto-secundario);
+}
+
+.filas {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+}
+
+.nota {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-5);
+	margin-top: var(--espacio-5);
+	padding: var(--espacio-4) var(--espacio-5);
+	background-color: var(--color-superficie);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}
+
+.mascota {
+	flex-shrink: 0;
+	width: 72px;
+}

@@ -1,0 +1,70 @@
+/* Anchos tomados del diseño, a 1440 × 900. */
+.tabla {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.tabla th {
+	height: 36px;
+	padding: 0 var(--espacio-3) 0 0;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+	font-weight: 400;
+	text-align: left;
+}
+
+.tabla .reto {
+	width: auto;
+	padding-left: var(--espacio-4);
+}
+
+.tabla .formato {
+	width: 150px;
+}
+
+.tabla .dificultad {
+	width: 120px;
+}
+
+.tabla .estado {
+	width: 110px;
+}
+
+.tabla .accion {
+	width: 80px;
+	padding-right: var(--espacio-4);
+	text-align: right;
+}
+
+.fila {
+	border-bottom: var(--borde-fino) solid var(--color-borde);
+	color: var(--color-texto-suave);
+	font-size: var(--texto-chico);
+}
+
+.fila td {
+	padding: var(--espacio-3) var(--espacio-3) var(--espacio-3) 0;
+	vertical-align: middle;
+}
+
+.fila .celdaReto {
+	padding-left: var(--espacio-4);
+}
+
+/* El enunciado se corta en dos líneas para que la tabla no crezca. */
+.enunciado {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.modalidad {
+	color: var(--color-texto-terciario);
+}
+
+.editar {
+	color: var(--color-acento);
+}

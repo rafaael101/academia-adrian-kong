@@ -1,0 +1,31 @@
+{
+	"sinCodigo": [
+		"organizacion-computadoras",
+		"estadistica-avanzada",
+		"tecnologia-sociedad",
+		"metodologia-investigacion",
+		"matematicas-discretas",
+		"redes-computadoras",
+		"analisis-tecnologias-emergentes",
+		"ingenieria-requerimientos",
+		"tecnologias-emergentes-soluciones",
+		"ingenieria-procesos",
+		"analisis-diseno-software",
+		"interaccion-humano-computadora",
+		"aseguramiento-calidad-software",
+		"administracion-proyectos-software",
+		"emprendimiento-negocios-software",
+		"computo-nube",
+		"gestion-innovacion",
+		"laboratorio-usabilidad",
+		"topicos-selectos-investigacion",
+		"desarrollo-organizacional"
+	],
+	"tipoDeCodigo": {
+		"bases-datos": "consultas SQL",
+		"administracion-sistemas-operativos": "comandos de terminal",
+		"validacion-verificacion-software": "código y la verificación de que cumple lo que debe hacer (pruebas o casos de prueba)",
+		"gestion-seguridad-redes": "comandos de terminal",
+		"seguridad-software": "comandos de terminal o código con vulnerabilidades"
+	}
+}

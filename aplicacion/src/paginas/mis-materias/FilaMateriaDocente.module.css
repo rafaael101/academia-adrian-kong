@@ -1,0 +1,55 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.fila {
+	display: grid;
+	grid-template-columns: 100px 1fr 120px 120px 120px 20px;
+	align-items: center;
+	column-gap: calc(var(--espacio-4) + var(--espacio-1));
+	min-height: 88px;
+	padding: var(--espacio-2) calc(var(--espacio-4) + var(--espacio-1)) var(--espacio-2) var(--espacio-3);
+	background-color: var(--color-superficie);
+}
+
+.recuadro {
+	height: 68px;
+}
+
+.datos {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-1);
+	min-width: 0;
+}
+
+.nombre {
+	font-family: var(--fuente-titulos);
+	font-size: calc(var(--texto-base) * 1.3);
+	font-weight: 700;
+}
+
+.conteo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--espacio-1);
+}
+
+.numero,
+.revisados {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.revisados {
+	color: var(--color-correcto-claro);
+}
+
+.leyenda {
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-mini);
+}
+
+.flecha {
+	width: 20px;
+	height: 20px;
+}

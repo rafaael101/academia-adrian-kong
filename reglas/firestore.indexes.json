@@ -7,6 +7,22 @@
 				{ "fieldPath": "uid", "order": "ASCENDING" },
 				{ "fieldPath": "horaEntrega", "order": "DESCENDING" }
 			]
+		},
+		{
+			"collectionGroup": "retos",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "materiaId", "order": "ASCENDING" },
+				{ "fieldPath": "estado", "order": "ASCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "participantes",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "akPoints", "order": "DESCENDING" },
+				{ "fieldPath": "alcanzadoEn", "order": "ASCENDING" }
+			]
 		}
 	],
 	"fieldOverrides": []

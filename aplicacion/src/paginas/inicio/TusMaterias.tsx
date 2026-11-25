@@ -10,6 +10,7 @@ import { RUTAS } from '../../constantes/rutas';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 
 import type { Materia } from '../../tipos/catalogo';
+import type { TemaUsuario } from '../../tipos/progreso';
 
 import estilos from './TusMaterias.module.css';
 
@@ -18,9 +19,10 @@ const TEXTOS = TEXTOS_INTERFAZ.inicio;
 interface PropsTusMaterias {
 	semestre: number;
 	materias: Materia[];
+	temasUsuario: TemaUsuario[];
 }
 
-export function TusMaterias({ semestre, materias }: PropsTusMaterias) {
+export function TusMaterias({ semestre, materias, temasUsuario }: PropsTusMaterias) {
 	return (
 		<section>
 			<div className={estilos.encabezado}>
@@ -29,7 +31,7 @@ export function TusMaterias({ semestre, materias }: PropsTusMaterias) {
 			</div>
 			<div className={estilos.tarjetas}>
 				{materias.map((materia) => (
-					<TarjetaMateria key={materia.id} materia={materia} />
+					<TarjetaMateria key={materia.id} materia={materia} temasUsuario={temasUsuario} />
 				))}
 			</div>
 		</section>

@@ -1,0 +1,39 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+	padding: var(--espacio-5);
+	background-color: var(--color-superficie);
+}
+
+.titulo {
+	margin-bottom: var(--espacio-1);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.opcion {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+	cursor: pointer;
+}
+
+.nombre {
+	flex: 1;
+}
+
+.conteo {
+	color: var(--color-texto-terciario);
+}
+
+.nota {
+	margin-top: var(--espacio-3);
+	padding: var(--espacio-4);
+	background-color: var(--color-fondo);
+	color: var(--color-texto-secundario);
+	font-size: var(--texto-chico);
+	line-height: 1.4;
+}
