@@ -48,6 +48,7 @@ export interface RespuestaEnviarRespuesta {
 	akPointsTotal: number;
 	nivel: number;
 	subioNivel: boolean;
+	rachaAciertos: number;
 	repetido: boolean;
 }
 

@@ -1,8 +1,8 @@
 /**
  * @file textosInterfaz.ts
  * @description Todos los textos que se muestran en la interfaz.
- * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
- * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19
+ * @requerimientos RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-08, RF-10, RF-11, RF-14, RF-15, RF-22, RF-23, RF-25, RF-28, RF-29, RF-30, RF-44, RF-49, RF-51, RI-06 | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07,
+ * HU-08, HU-09, HU-10, HU-11, HU-13, HU-15, HU-18, HU-19, HU-21
  */
 export const TEXTOS_INTERFAZ = {
 	marca: {
@@ -38,6 +38,9 @@ export const TEXTOS_INTERFAZ = {
 		reintentar: 'Reintentar',
 	},
 	inicio: {
+		llevas: 'Llevas',
+		diaSeguido: 'día seguido.',
+		diasSeguidos: 'días seguidos.',
 		primerReto: 'Empieza con tu primer reto.',
 		eligeMateria:
 			'Elige una materia de tu semestre o pulsa Jugar para empezar con la primera. Cada reto dura 5 minutos o menos.',
@@ -145,6 +148,17 @@ export const TEXTOS_INTERFAZ = {
 		retoRepetido: 'Ya habías visto este reto',
 		noSuma: 'No suma AK Points',
 		subesNivel: '¡Subes al nivel',
+		dia: 'día',
+		dias: 'días',
+		rachaDiaria: 'Racha diaria',
+		diaSeguido: 'día seguido',
+		diasSeguidos: 'días seguidos',
+		juegaHoy: 'Juega hoy en modo normal para llegar a',
+		yaJugaste: 'Ya jugaste hoy. Vuelve mañana para llegar a',
+		empiezaRacha: 'Resuelve un reto en modo normal para empezar tu racha.',
+		rachaAciertos: 'Racha de aciertos',
+		seguido: 'seguido',
+		seguidos: 'seguidos',
 	},
 	logro: {
 		titulo: '¡Logro desbloqueado!',

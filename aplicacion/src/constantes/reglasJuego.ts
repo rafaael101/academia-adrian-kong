@@ -11,6 +11,9 @@ export const DOMINIO_INSTITUCIONAL = '@uabc.edu.mx';
 export const SEMESTRES = [3, 4, 5, 6, 7, 8];
 export const MAXIMO_AREAS = 3;
 
+// RF-28: Debe coincidir con funciones/src/constantes/reglasJuego.ts.
+export const ZONA_HORARIA = 'America/Tijuana';
+
 // Letras de las 4 opciones de un reto.
 export const LETRAS_OPCIONES = ['A', 'B', 'C', 'D'];
 

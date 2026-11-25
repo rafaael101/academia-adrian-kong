@@ -1,0 +1,33 @@
+.tarjeta {
+	padding: var(--espacio-5);
+	background-color: var(--color-superficie);
+}
+
+.etiqueta,
+.etiquetaAciertos {
+	margin-bottom: var(--espacio-2);
+	color: var(--color-texto-terciario);
+	font-family: var(--fuente-texto);
+	font-size: var(--texto-chico);
+	font-weight: 400;
+}
+
+.etiquetaAciertos {
+	margin-top: var(--espacio-5);
+}
+
+.dias,
+.aciertos {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-2);
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-seccion);
+	font-weight: 700;
+}
+
+.texto {
+	margin-top: var(--espacio-3);
+	color: var(--color-texto-secundario);
+	line-height: 1.45;
+}

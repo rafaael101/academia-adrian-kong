@@ -1,7 +1,7 @@
 /**
  * @file juego.ts
  * @description Lee los datos de juego del propio estudiante.
- * @requerimientos RF-14, RF-15, RI-03 | HU-18, HU-19
+ * @requerimientos RF-14, RF-15, RF-28, RF-29, RI-03 | HU-18, HU-19, HU-21
  */
 import { doc, getDocFromServer } from 'firebase/firestore';
 
@@ -21,5 +21,8 @@ export async function obtenerDatosJuego(): Promise<DatosJuego> {
 	return {
 		akPointsTotal: documento.get('akPointsTotal'),
 		nivel: documento.get('nivel'),
+		rachaDiaria: documento.get('rachaDiaria'),
+		ultimoDiaRespondido: documento.get('ultimoDiaRespondido'),
+		rachaAciertos: documento.get('rachaAciertos'),
 	};
 }

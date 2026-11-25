@@ -1,7 +1,7 @@
 /**
  * @file leerUsuarioJuego.ts
  * @description Lee los datos de juego de un estudiante.
- * @requerimientos RF-14, RF-15 | HU-18, HU-19
+ * @requerimientos RF-14, RF-15, RF-28, RF-29 | HU-18, HU-19, HU-21
  */
 import { baseDatos } from '../comun/firestore';
 
@@ -13,5 +13,8 @@ export async function leerUsuarioJuego(transaccion: Transaction, uid: string): P
 	return {
 		akPointsTotal: documento.get('akPointsTotal'),
 		nivel: documento.get('nivel'),
+		rachaDiaria: documento.get('rachaDiaria'),
+		ultimoDiaRespondido: documento.get('ultimoDiaRespondido'),
+		rachaAciertos: documento.get('rachaAciertos'),
 	};
 }

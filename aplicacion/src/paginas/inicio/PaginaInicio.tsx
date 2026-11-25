@@ -6,6 +6,7 @@
 import { ErrorCarga } from '../../componentes/base/ErrorCarga';
 import { IndicadorCarga } from '../../componentes/base/IndicadorCarga';
 import { TarjetaNivel } from '../../componentes/dominio/TarjetaNivel';
+import { TarjetaRacha } from '../../componentes/dominio/TarjetaRacha';
 import { TEXTOS_INTERFAZ } from '../../constantes/textosInterfaz';
 import { useDatosJuego } from '../../hooks/useDatosJuego';
 import { useMateriasSemestre } from '../../hooks/useMateriasSemestre';
@@ -50,11 +51,16 @@ export function PaginaInicio() {
 		<PlantillaEstudiante>
 			<div className={estilos.pagina}>
 				<div className={estilos.principal}>
-					<BloquePrincipal resumen={practica.datos} primeraMateria={materias.datos.materias[0]} />
+					<BloquePrincipal
+						resumen={practica.datos}
+						primeraMateria={materias.datos.materias[0]}
+						diasRacha={juego.datos.racha.dias}
+					/>
 					<TusMaterias semestre={materias.datos.semestre} materias={materias.datos.materias} />
 				</div>
 				<aside className={estilos.lateral}>
 					<TarjetaNivel datosJuego={juego.datos} />
+					<TarjetaRacha racha={juego.datos.racha} />
 				</aside>
 			</div>
 		</PlantillaEstudiante>

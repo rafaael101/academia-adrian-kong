@@ -1,7 +1,8 @@
 /**
  * @file enviarRespuesta.ts
  * @description Evalúa la respuesta a la última entrega del estudiante y regresa la retroalimentación.
- * @requerimientos RF-09, RF-10, RF-11, RF-14, RF-15, RF-22, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19
+ * @requerimientos RF-09, RF-10, RF-11, RF-14, RF-15, RF-22, RF-30, RF-50, RNF-03, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19,
+ * HU-21
  */
 import { Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/https';
@@ -109,6 +110,7 @@ function armarRespuesta(
 		akPointsTotal: juego.usuario.akPointsTotal,
 		nivel: juego.usuario.nivel,
 		subioNivel: juego.subioNivel,
+		rachaAciertos: juego.usuario.rachaAciertos,
 		repetido: entrega.repetido,
 	};
 }

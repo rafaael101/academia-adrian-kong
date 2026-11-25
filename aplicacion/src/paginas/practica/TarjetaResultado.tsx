@@ -50,7 +50,7 @@ export function TarjetaResultado({ modo, respuesta, alTerminar, alSiguiente }: P
 				</div>
 			</div>
 
-			{modo === 'normal' && esAcierto && <FranjaJuego respuesta={respuesta} />}
+			{modo === 'normal' && <FranjaJuego respuesta={respuesta} />}
 
 			<div className={estilos.cuerpo}>
 				<h3 className={estilos.seccion}>{TEXTOS.porQue}</h3>

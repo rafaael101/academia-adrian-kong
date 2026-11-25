@@ -1,7 +1,8 @@
 /**
  * @file registrarIntento.ts
  * @description Registra el intento de una entrega y actualiza el tema y los datos de juego del estudiante.
- * @requerimientos RF-07, RF-09, RF-11, RF-14, RF-15, RF-22, RF-50, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19
+ * @requerimientos RF-07, RF-09, RF-11, RF-14, RF-15, RF-22, RF-28, RF-29, RF-50, RNF-07 | HU-09, HU-10, HU-11, HU-18, HU-19,
+ * HU-21
  */
 import { baseDatos } from '../comun/firestore';
 import { actualizarJuego } from '../reglas-negocio/actualizarJuego';
@@ -66,9 +67,7 @@ export function registrarIntento(transaccion: Transaction, datos: DatosIntento):
 	const referenciaTema = baseDatos.doc(`usuarios/${entrega.uid}/temas/${entrega.temaId}`);
 	transaccion.set(referenciaTema, { ...temaNuevo, actualizadoEn: ahora });
 
-	const juego = actualizarJuego(usuario, akPoints);
-	if (akPoints > 0) {
-		transaccion.update(baseDatos.doc(`usuarios/${entrega.uid}`), { ...juego.usuario });
-	}
+	const juego = actualizarJuego(usuario, akPoints, resultado, ahora.toMillis());
+	transaccion.update(baseDatos.doc(`usuarios/${entrega.uid}`), { ...juego.usuario });
 	return { intento, juego };
 }
