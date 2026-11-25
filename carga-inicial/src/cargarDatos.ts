@@ -1,7 +1,7 @@
 /**
  * @file cargarDatos.ts
- * @description Carga en el emulador la configuración de la sesión, la lista de docentes de ejemplo y el catálogo de
- * las PUAs. El resto de la carga inicial se completa en T-03.
+ * @description Carga la configuración de la sesión, la lista de docentes y el catálogo de las PUAs: en el emulador o, con
+ * --proyecto-real, en el proyecto de Firebase.
  * @requerimientos RF-02, RNF-10, RC-09 | HU-01, HU-02, HU-05, T-03
  */
 import { readFileSync } from 'node:fs';
@@ -9,65 +9,50 @@ import { readFileSync } from 'node:fs';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
+import { leerCatalogo } from './catalogo';
+import { BANDERA_PROYECTO_REAL, ID_PROYECTO, usarProyectoReal } from './proyecto';
+
 import type { Firestore } from 'firebase-admin/firestore';
-
-// Con esta variable, Firebase Admin solo se conecta al emulador: el script no puede tocar el proyecto real.
-process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
-
-const ID_PROYECTO = 'annular-strata-473818-m1';
+import type { UnidadCatalogo } from './catalogo';
 
 interface DocenteAutorizado {
 	correo: string;
 	materiaIds: string[];
 }
 
-interface TemaCatalogo {
-	id: string;
-	nombre: string;
-	orden: number;
-	textoPua: string;
-}
-
-interface UnidadCatalogo {
-	id: string;
-	nombre: string;
-	orden: number;
-	temas: TemaCatalogo[];
-}
-
-interface MateriaCatalogo {
-	id: string;
-	nombre: string;
-	semestre: number | null;
-	optativa: boolean;
-	areaId: string;
-	unidades: UnidadCatalogo[];
-}
-
-interface Catalogo {
-	materias: MateriaCatalogo[];
-}
-
 async function cargarDatos(): Promise<void> {
+	let archivoSesion = 'datos/sesion.emulador.json';
+	let archivoDocentes = 'datos/docentes.ejemplo.json';
+	let destino = 'el emulador';
+	if (process.argv.includes(BANDERA_PROYECTO_REAL)) {
+		usarProyectoReal();
+		archivoSesion = 'datos/sesion.produccion.json';
+		archivoDocentes = 'datos/docentes.json';
+		destino = 'el proyecto real';
+	} else {
+		// Con esta variable, Firebase Admin solo se conecta al emulador: sin la bandera no puede tocar el proyecto real.
+		process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+	}
+
 	initializeApp({ projectId: ID_PROYECTO });
 
 	const baseDatos = getFirestore();
 
-	const configSesion = JSON.parse(readFileSync('datos/sesion.emulador.json', 'utf8'));
+	const configSesion = JSON.parse(readFileSync(archivoSesion, 'utf8'));
 	await baseDatos.doc('config/sesion').set(configSesion);
 
-	const docentes: DocenteAutorizado[] = JSON.parse(readFileSync('datos/docentes.ejemplo.json', 'utf8'));
+	const docentes: DocenteAutorizado[] = JSON.parse(readFileSync(archivoDocentes, 'utf8'));
 	for (const docente of docentes) {
 		await baseDatos.doc(`docentesAutorizados/${docente.correo}`).set({ materiaIds: docente.materiaIds });
 	}
 
 	await cargarCatalogo(baseDatos);
 
-	process.stdout.write('Datos cargados en el emulador.\n');
+	process.stdout.write(`Datos cargados en ${destino}.\n`);
 }
 
 async function cargarCatalogo(baseDatos: Firestore): Promise<void> {
-	const catalogo: Catalogo = JSON.parse(readFileSync('datos/catalogo.json', 'utf8'));
+	const catalogo = leerCatalogo();
 
 	// El archivo ya viene por semestre y en orden alfabético: el orden es la posición dentro de cada semestre.
 	let orden = 0;

@@ -1,7 +1,7 @@
 /**
  * @file validarReto.ts
  * @description Revisa un reto antes de publicarlo. El enunciado repetido se revisa aparte, porque necesita Firestore.
- * @requerimientos RF-13, RF-23 | HU-08, HU-15
+ * @requerimientos RF-13, RF-23 | HU-08, HU-15, T-03
  */
 import { MAX_PALABRAS_ARGUMENTACION, OPCIONES_POR_RETO, TIEMPO_MAXIMO_RETO_SEG } from '../constantes/reglasJuego';
 
@@ -33,6 +33,9 @@ export function validarReto(reto: Record<string, unknown>): string[] {
 	}
 	if (!tieneOpcionesValidas(reto.opciones)) {
 		motivos.push('opciones no válidas');
+	}
+	if (tieneOpcionesRepetidas(reto.opciones)) {
+		motivos.push('opciones repetidas');
 	}
 	if (!esEnteroEntre(reto.indiceCorrecto, 0, OPCIONES_POR_RETO - 1)) {
 		motivos.push('opción correcta no válida');
@@ -74,6 +77,16 @@ function tieneOpcionesValidas(opciones: unknown): boolean {
 		return false;
 	}
 	return opciones.every(esTextoConContenido);
+}
+
+// RF-13: Con dos opciones iguales habría más de una correcta.
+function tieneOpcionesRepetidas(opciones: unknown): boolean {
+	if (!Array.isArray(opciones)) {
+		return false;
+	}
+	const textos = opciones.filter((opcion) => typeof opcion === 'string');
+	const normalizadas = textos.map((texto) => separarPalabras(texto.toLowerCase()).join(' '));
+	return new Set(normalizadas).size < normalizadas.length;
 }
 
 function esArgumentacionValida(argumentacion: unknown): boolean {
