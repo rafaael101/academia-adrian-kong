@@ -1,0 +1,7 @@
+/* Tamaños medidos en el diseño, a 1440 × 900. */
+.pagina {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-4);
+	padding: calc(var(--espacio-4) + var(--espacio-1)) var(--margen-pagina) var(--espacio-6);
+}

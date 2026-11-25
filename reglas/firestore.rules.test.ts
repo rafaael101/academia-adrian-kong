@@ -675,3 +675,150 @@ describe('progreso por tema', () => {
 		await assertFails(contexto.firestore().collection(`usuarios/${UID_ESTUDIANTE}/intentos`).get());
 	});
 });
+
+const CORREO_DOCENTE = 'docente.uno@uabc.edu.mx';
+const MATERIA_ASIGNADA = 'bases-datos';
+const MATERIA_AJENA = 'redes';
+
+function obtenerContextoDocente(): RulesTestContext {
+	return entorno.authenticatedContext('docente-prueba', TOKEN_DOCENTE);
+}
+
+describe('lista de docentes autorizados', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			await contexto
+				.firestore()
+				.doc(`docentesAutorizados/${CORREO_DOCENTE}`)
+				.set({ materiaIds: ['bases-datos'] });
+			await contexto.firestore().doc('docentesAutorizados/ana.perez@uabc.edu.mx').set({ materiaIds: [] });
+			await contexto.firestore().doc('docentesAutorizados/otro.docente@uabc.edu.mx').set({ materiaIds: [] });
+		});
+	});
+
+	it('permite al docente leer su propia entrada', async () => {
+		await assertSucceeds(obtenerContextoDocente().firestore().doc(`docentesAutorizados/${CORREO_DOCENTE}`).get());
+	});
+
+	it('permite al docente leer su entrada aunque su correo traiga mayúsculas', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', {
+			...TOKEN_DOCENTE,
+			email: 'Docente.Uno@uabc.edu.mx',
+		});
+		await assertSucceeds(contexto.firestore().doc(`docentesAutorizados/${CORREO_DOCENTE}`).get());
+	});
+
+	it('rechaza leer la entrada de otro correo', async () => {
+		const contexto = obtenerContextoDocente();
+		await assertFails(contexto.firestore().doc('docentesAutorizados/otro.docente@uabc.edu.mx').get());
+	});
+
+	it('rechaza listar la colección', async () => {
+		await assertFails(obtenerContextoDocente().firestore().collection('docentesAutorizados').get());
+	});
+
+	it('rechaza que un estudiante lea la entrada de su propio correo', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc('docentesAutorizados/ana.perez@uabc.edu.mx').get());
+	});
+
+	it('rechaza que el docente se agregue materias o cree entradas', async () => {
+		const contexto = obtenerContextoDocente();
+		const documento = contexto.firestore().doc(`docentesAutorizados/${CORREO_DOCENTE}`);
+		await assertFails(documento.update({ materiaIds: ['bases-datos', 'redes'] }));
+		await assertFails(documento.delete());
+		await assertFails(contexto.firestore().doc('docentesAutorizados/nuevo@uabc.edu.mx').set({ materiaIds: [] }));
+	});
+
+	it('rechaza leer sin sesión, con otro dominio o sin el claim rol', async () => {
+		const contextos = [
+			entorno.unauthenticatedContext(),
+			entorno.authenticatedContext('docente-prueba', { ...TOKEN_DOCENTE, email: 'docente.uno@gmail.com' }),
+			entorno.authenticatedContext('docente-prueba', { ...SESION_GOOGLE, email: CORREO_DOCENTE }),
+		];
+		for (const contexto of contextos) {
+			await assertFails(contexto.firestore().doc(`docentesAutorizados/${CORREO_DOCENTE}`).get());
+		}
+	});
+});
+
+describe('retos del docente', () => {
+	beforeEach(async () => {
+		await entorno.clearFirestore();
+		await entorno.withSecurityRulesDisabled(async (contexto) => {
+			const firestore = contexto.firestore();
+			await firestore.doc(`docentesAutorizados/${CORREO_DOCENTE}`).set({ materiaIds: [MATERIA_ASIGNADA] });
+			const reto = { enunciado: '¿Pregunta?', indiceCorrecto: 1, estado: 'sin_revisar' };
+			await firestore.doc('retos/reto-asignado').set({ ...reto, materiaId: MATERIA_ASIGNADA });
+			await firestore.doc('retos/reto-ajeno').set({ ...reto, materiaId: MATERIA_AJENA });
+		});
+	});
+
+	it('permite al docente leer un reto de su materia, con la clave', async () => {
+		await assertSucceeds(obtenerContextoDocente().firestore().doc('retos/reto-asignado').get());
+	});
+
+	it('permite al docente consultar los retos de su materia filtrando por materiaId', async () => {
+		const retos = obtenerContextoDocente().firestore().collection('retos');
+		await assertSucceeds(retos.where('materiaId', '==', MATERIA_ASIGNADA).get());
+		await assertSucceeds(retos.where('materiaId', '==', MATERIA_ASIGNADA).where('estado', '==', 'revisado').get());
+	});
+
+	it('rechaza leer un reto de una materia que no tiene asignada', async () => {
+		await assertFails(obtenerContextoDocente().firestore().doc('retos/reto-ajeno').get());
+	});
+
+	it('rechaza leer un reto que no existe', async () => {
+		await assertFails(obtenerContextoDocente().firestore().doc('retos/no-existe').get());
+	});
+
+	it('rechaza consultar los retos de una materia que no tiene asignada', async () => {
+		const retos = obtenerContextoDocente().firestore().collection('retos');
+		await assertFails(retos.where('materiaId', '==', MATERIA_AJENA).get());
+	});
+
+	it('rechaza consultar los retos sin filtrar por materiaId', async () => {
+		const retos = obtenerContextoDocente().firestore().collection('retos');
+		await assertFails(retos.get());
+		await assertFails(retos.where('estado', '==', 'sin_revisar').get());
+	});
+
+	it('rechaza a un docente que no está en la lista', async () => {
+		const contexto = entorno.authenticatedContext('docente-prueba', {
+			...TOKEN_DOCENTE,
+			email: 'otro.docente@uabc.edu.mx',
+		});
+		await assertFails(contexto.firestore().doc('retos/reto-asignado').get());
+	});
+
+	it('rechaza que un estudiante lea un reto de cualquier materia', async () => {
+		const contexto = entorno.authenticatedContext(UID_ESTUDIANTE, TOKEN_ESTUDIANTE);
+		await assertFails(contexto.firestore().doc('retos/reto-asignado').get());
+		await assertFails(contexto.firestore().collection('retos').where('materiaId', '==', MATERIA_ASIGNADA).get());
+	});
+
+	it('rechaza que el docente marque un reto como revisado o lo edite directamente', async () => {
+		const documento = obtenerContextoDocente().firestore().doc('retos/reto-asignado');
+		await assertFails(documento.update({ estado: 'revisado' }));
+		await assertFails(documento.update({ indiceCorrecto: 2 }));
+		await assertFails(documento.delete());
+		const nuevo = { materiaId: MATERIA_ASIGNADA, enunciado: 'Nuevo' };
+		await assertFails(obtenerContextoDocente().firestore().doc('retos/nuevo').set(nuevo));
+	});
+
+	it('rechaza leer sin sesión, con otro dominio, sin el claim rol o con correo y contraseña', async () => {
+		const contextos = [
+			entorno.unauthenticatedContext(),
+			entorno.authenticatedContext('docente-prueba', { ...TOKEN_DOCENTE, email: 'docente.uno@gmail.com' }),
+			entorno.authenticatedContext('docente-prueba', { ...SESION_GOOGLE, email: CORREO_DOCENTE }),
+			entorno.authenticatedContext('docente-prueba', {
+				...TOKEN_DOCENTE,
+				firebase: { sign_in_provider: 'password', identities: {} },
+			}),
+		];
+		for (const contexto of contextos) {
+			await assertFails(contexto.firestore().doc('retos/reto-asignado').get());
+		}
+	});
+});

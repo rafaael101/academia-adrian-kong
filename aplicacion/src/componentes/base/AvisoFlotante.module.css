@@ -1,0 +1,19 @@
+.aviso {
+	position: fixed;
+	bottom: var(--espacio-6);
+	left: var(--margen-pagina);
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+	padding: var(--espacio-4) var(--espacio-5);
+	border: var(--borde-fino) solid var(--color-borde-fuerte);
+	background-color: var(--color-superficie-elevada);
+	color: var(--color-texto);
+}
+
+.icono {
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+}

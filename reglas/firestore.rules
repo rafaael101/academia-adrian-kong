@@ -1,9 +1,9 @@
 // @file firestore.rules
 // @description Define la condición base de acceso, abre la lectura del catálogo, deja al estudiante crear su perfil una
 // sola vez y leerlo, le deja guardar su última práctica, deja a cada cuenta leer sus propios datos y al estudiante el
-// top de la semana, y niega lo demás.
-// @requerimientos RF-04, RF-06, RF-44, RF-49, RNF-02, RNF-03, RNF-08, RI-03 | HU-01, HU-03, HU-05, HU-06, HU-07, HU-18, HU-19,
-// HU-23, HU-25, HU-26, T-04
+// top de la semana, deja al docente leer sus materias asignadas y los retos de esas materias, y niega lo demás.
+// @requerimientos RF-04, RF-06, RF-43, RF-44, RF-49, RNF-02, RNF-03, RNF-08, RI-03 | HU-01, HU-03, HU-05, HU-06, HU-07,
+// HU-18, HU-19, HU-23, HU-25, HU-26, HU-29, T-04
 rules_version = '2';
 
 service cloud.firestore {
@@ -80,6 +80,13 @@ service cloud.firestore {
 				&& exists(/databases/$(database)/documents/materias/$(practica.materiaId));
 		}
 
+		// RNF-02: Las materias asignadas al docente que hace la petición. Si su correo no está en la lista, get falla y la
+		// regla que la usa niega el acceso.
+		function materiasDelDocente() {
+			let correo = request.auth.token.email.lower();
+			return get(/databases/$(database)/documents/docentesAutorizados/$(correo)).data.materiaIds;
+		}
+
 		// RNF-02: Nadie lee ni escribe por defecto, para que ningún dato quede abierto antes de T-04.
 		match /{documento=**} {
 			allow read, write: if false;
@@ -139,6 +146,23 @@ service cloud.firestore {
 				&& request.auth.token.rol == 'estudiante'
 				&& request.auth.uid == uid
 				&& esPracticaValida(request.resource.data);
+		}
+
+		// RNF-02: Cada docente lee solo su propia entrada, para conocer sus materias. Solo get: listar la colección
+		// mostraría a todos los docentes. Nadie la escribe desde el navegador: la carga el script del equipo.
+		match /docentesAutorizados/{correo} {
+			allow get: if tieneAccesoBase()
+				&& request.auth.token.rol == 'docente'
+				&& correo == request.auth.token.email.lower();
+		}
+
+		// RF-43, RNF-03: El docente lee los retos completos, con la clave, solo de sus materias asignadas; por eso toda
+		// consulta debe filtrar por materiaId. El estudiante no lee ningún reto: el Servidor le entrega cada uno sin la
+		// clave. Nadie escribe retos desde el navegador: las ediciones del docente pasan por el Servidor.
+		match /retos/{retoId} {
+			allow read: if tieneAccesoBase()
+				&& request.auth.token.rol == 'docente'
+				&& resource.data.materiaId in materiasDelDocente();
 		}
 	}
 }

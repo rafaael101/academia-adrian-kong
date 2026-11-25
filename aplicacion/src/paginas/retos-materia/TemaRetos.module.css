@@ -1,0 +1,51 @@
+.barra,
+.barraAbierta {
+	display: flex;
+	align-items: center;
+	gap: var(--espacio-3);
+	width: 100%;
+	min-height: 44px;
+	padding: var(--espacio-2) var(--espacio-4);
+	border: none;
+	border-bottom: var(--borde-fino) solid var(--color-borde);
+	background-color: transparent;
+	color: var(--color-texto-suave);
+	text-align: left;
+	cursor: pointer;
+}
+
+.barraAbierta {
+	background-color: var(--color-superficie-elevada);
+}
+
+/* Triángulos del acordeón, más chicos que los de la unidad. */
+.flechaDerecha,
+.flechaAbajo {
+	flex-shrink: 0;
+	width: 8px;
+	height: 8px;
+	background-color: var(--color-texto-terciario);
+}
+
+.flechaDerecha {
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.flechaAbajo {
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.nombre {
+	flex: 1;
+}
+
+.conteo {
+	flex-shrink: 0;
+	color: var(--color-texto-terciario);
+	font-size: var(--texto-chico);
+}
+
+.mensaje {
+	padding: var(--espacio-4);
+	color: var(--color-texto-secundario);
+}

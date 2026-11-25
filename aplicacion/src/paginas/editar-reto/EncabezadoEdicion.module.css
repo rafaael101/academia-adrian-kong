@@ -1,0 +1,35 @@
+.encabezado {
+	display: flex;
+	flex-direction: column;
+	gap: var(--espacio-3);
+}
+
+.fila {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--espacio-5);
+}
+
+.titulo {
+	font-family: var(--fuente-titulos);
+	font-size: var(--texto-titulo-pagina);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.subtitulo {
+	color: var(--color-texto-secundario);
+}
+
+.etiquetas {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--espacio-2);
+}
+
+.reloj {
+	width: 14px;
+	height: 14px;
+}

@@ -1,7 +1,7 @@
 /**
  * @file reglasJuego.ts
  * @description Constantes de las reglas del sistema que necesita la interfaz para mostrar datos.
- * @requerimientos RF-01, RF-04, RF-13, RF-49 | HU-01, HU-03, HU-08
+ * @requerimientos RF-01, RF-04, RF-13, RF-49, RF-55 | HU-01, HU-03, HU-08, HU-29
  */
 
 // Debe coincidir con funciones/src/constantes/reglasJuego.ts.
@@ -16,6 +16,12 @@ export const ZONA_HORARIA = 'America/Tijuana';
 
 // Letras de las 4 opciones de un reto.
 export const LETRAS_OPCIONES = ['A', 'B', 'C', 'D'];
+
+// RF-55: Debe coincidir con funciones/src/constantes/reglasJuego.ts. Aquí sirve para el contador y la validación rápida.
+export const MAX_PALABRAS_ARGUMENTACION = 120;
+
+// Tiempo que se ve el aviso "Reto guardado".
+export const DURACION_AVISO_MS = 4000;
 
 // RF-27: LUGARES_TOP debe coincidir con LIMITE_TOP_RANKING de funciones/src/constantes/reglasJuego.ts.
 export const LUGARES_TOP = 30;
