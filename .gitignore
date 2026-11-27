@@ -17,3 +17,4 @@ serviceAccount*.json
 # Depuración de los emuladores
 *-debug.log
 .firebase/
+.secret.local

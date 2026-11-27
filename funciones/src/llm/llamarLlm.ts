@@ -48,7 +48,13 @@ export async function llamarLlm(
 		const intento = await intentarLlamada(llave, cuerpo, revisarContenido);
 		tokensEntrada += intento.tokensEntrada;
 		tokensSalida += intento.tokensSalida;
-		const resultado = { contenido: intento.contenido, tokensEntrada, tokensSalida, motivo: intento.motivo };
+		const resultado = {
+			contenido: intento.contenido,
+			tokensEntrada,
+			tokensSalida,
+			motivo: intento.motivo,
+			reintentos,
+		};
 
 		if (intento.estado === 'esperar') {
 			if (esperas === MAXIMO_ESPERAS_LLM) {

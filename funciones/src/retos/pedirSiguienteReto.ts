@@ -1,9 +1,11 @@
 /**
  * @file pedirSiguienteReto.ts
- * @description Elige el siguiente reto del estudiante, guarda su entrega y responde solo la parte pública.
- * @requerimientos RF-07, RF-08, RF-14, RF-22, RF-23, RNF-03 | HU-08, HU-11, HU-15, HU-18
+ * @description Elige el siguiente reto del estudiante, guarda su entrega y responde solo la parte pública. Después
+ * revisa si hace falta pedir un lote de retos nuevos.
+ * @requerimientos RF-07, RF-08, RF-12, RF-14, RF-22, RF-23, RNF-03, RNF-05 | HU-08, HU-11, HU-15, HU-16, HU-18
  */
 import { Timestamp } from 'firebase-admin/firestore';
+import { logger } from 'firebase-functions';
 import { onCall } from 'firebase-functions/https';
 
 import { convertirError } from '../comun/convertirError';
@@ -19,10 +21,17 @@ import { leerCandidatos } from './leerCandidatos';
 import { leerPractica } from './leerPractica';
 import { leerUltimaEntrega } from './leerUltimaEntrega';
 import { registrarPendientes } from './registrarPendientes';
+import { revisarLote } from './revisarLote';
 
 import type { Transaction } from 'firebase-admin/firestore';
-import type { RespuestaPedirSiguienteReto } from '../tipos/reto';
+import type { Dificultad, RespuestaPedirSiguienteReto } from '../tipos/reto';
 import type { Practica, TemaPractica } from './leerPractica';
+
+interface RetoEntregado {
+	respuesta: RespuestaPedirSiguienteReto;
+	// El tema entregado y la dificultad actual del estudiante en él; null si no se entregó ningún reto.
+	tema: { id: string; dificultad: Dificultad } | null;
+}
 
 export const pedirSiguienteReto = onCall({ region: REGION_FUNCIONES }, async (solicitud) => {
 	const uid = validarEstudiante(solicitud);
@@ -31,34 +40,42 @@ export const pedirSiguienteReto = onCall({ region: REGION_FUNCIONES }, async (so
 		await registrarPendientes(uid);
 		const practica = await leerPractica(uid);
 		// La transacción evita que dos peticiones a la vez elijan el tema y el reto con los mismos datos.
-		return await baseDatos.runTransaction((transaccion) => entregarReto(transaccion, uid, practica));
+		const entregado = await baseDatos.runTransaction((transaccion) => entregarReto(transaccion, uid, practica));
+		// RF-08, RF-12: Va fuera de la transacción, que Firestore puede repetir. Una falla solo se registra: el reto
+		// se entrega de todos modos.
+		if (entregado.tema !== null) {
+			try {
+				await revisarLote(uid, practica, entregado.tema.id, entregado.tema.dificultad);
+			} catch (error) {
+				// RNF-05: Solo el tipo del error, porque su mensaje podría incluir el uid.
+				const tipoError = error instanceof Error ? error.name : typeof error;
+				logger.error('Falló revisarLote', { tipoError });
+			}
+		}
+		return entregado.respuesta;
 	} catch (error) {
 		throw convertirError(error, 'pedirSiguienteReto');
 	}
 });
 
-async function entregarReto(
-	transaccion: Transaction,
-	uid: string,
-	practica: Practica,
-): Promise<RespuestaPedirSiguienteReto> {
+async function entregarReto(transaccion: Transaction, uid: string, practica: Practica): Promise<RetoEntregado> {
 	for (const tema of await ordenarTemas(transaccion, uid, practica)) {
 		const candidatos = await leerCandidatos(transaccion, uid, tema.id, practica.modalidad);
 		const reto = elegirReto(candidatos.retos, candidatos.vistos, candidatos.dificultad, sortear);
 		if (reto !== null) {
-			// RF-12: Aquí se pedirá el lote cuando queden menos de 5 retos no vistos. Mientras tanto se sigue sin él.
 			const esRepetido = candidatos.vistos.has(reto.id);
 			const entrega = crearEntrega(uid, reto, practica, esRepetido, Timestamp.now());
 			transaccion.create(baseDatos.collection('entregas').doc(), entrega);
-			return {
+			const respuesta = {
 				reto: armarRetoPublico(reto),
 				temaNombre: tema.nombre,
 				modo: practica.modo,
 				tiempoLimiteSeg: entrega.tiempoLimiteSeg,
 			};
+			return { respuesta, tema: { id: tema.id, dificultad: candidatos.dificultad } };
 		}
 	}
-	return { reto: null, temaNombre: null, modo: practica.modo, tiempoLimiteSeg: null };
+	return { respuesta: { reto: null, temaNombre: null, modo: practica.modo, tiempoLimiteSeg: null }, tema: null };
 }
 
 async function ordenarTemas(transaccion: Transaction, uid: string, practica: Practica): Promise<TemaPractica[]> {

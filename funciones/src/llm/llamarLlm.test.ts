@@ -45,6 +45,7 @@ describe('llamarLlm', () => {
 			contenido: CONTENIDO,
 			tokensEntrada: 100,
 			tokensSalida: 20,
+			reintentos: 0,
 		});
 		const [url, opciones] = fetchSimulado.mock.calls[0];
 		expect(url).toBe('https://api.anthropic.com/v1/messages');
@@ -55,21 +56,23 @@ describe('llamarLlm', () => {
 
 	it('reintenta 2 veces si se agota el tiempo', async () => {
 		fetchSimulado.mockRejectedValue(new DOMException('Tiempo agotado', 'TimeoutError'));
-		expect((await llamarLlm(LLAVE, {}, aceptar)).estado).toBe('fallida');
+		const respuesta = await llamarLlm(LLAVE, {}, aceptar);
+		expect(respuesta).toMatchObject({ estado: 'fallida', reintentos: 2 });
 		expect(fetchSimulado).toHaveBeenCalledTimes(3);
 	});
 
 	it('reintenta 2 veces ante un formato inválido y suma los tokens de todos los intentos', async () => {
 		fetchSimulado.mockImplementation(async () => responderBien());
 		const respuesta = await llamarLlm(LLAVE, {}, rechazar);
-		expect(respuesta).toMatchObject({ estado: 'fallida', tokensEntrada: 300, tokensSalida: 60 });
+		expect(respuesta).toMatchObject({ estado: 'fallida', tokensEntrada: 300, tokensSalida: 60, reintentos: 2 });
 		expect(fetchSimulado).toHaveBeenCalledTimes(3);
 	});
 
 	it('reintenta ante un error del servidor y después responde bien', async () => {
 		fetchSimulado.mockResolvedValueOnce(new Response('<html>', { status: 502 }));
 		fetchSimulado.mockResolvedValueOnce(responderBien());
-		expect((await llamarLlm(LLAVE, {}, aceptar)).estado).toBe('correcta');
+		const respuesta = await llamarLlm(LLAVE, {}, aceptar);
+		expect(respuesta).toMatchObject({ estado: 'correcta', reintentos: 1 });
 	});
 
 	it('espera lo que indica retry-after y no lo cuenta como reintento', async () => {
@@ -82,7 +85,7 @@ describe('llamarLlm', () => {
 		await vi.advanceTimersByTimeAsync(6999);
 		expect(fetchSimulado).toHaveBeenCalledTimes(1);
 		await vi.advanceTimersByTimeAsync(1);
-		expect((await llamada).estado).toBe('correcta');
+		expect(await llamada).toMatchObject({ estado: 'correcta', reintentos: 2 });
 		expect(fetchSimulado).toHaveBeenCalledTimes(4);
 	});
 

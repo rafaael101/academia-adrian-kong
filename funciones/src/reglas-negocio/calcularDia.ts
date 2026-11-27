@@ -1,7 +1,8 @@
 /**
  * @file calcularDia.ts
- * @description Calcula el día calendario de una hora en la zona horaria del proyecto, y el día anterior a otro.
- * @requerimientos RF-28 | HU-21
+ * @description Calcula el día y el mes calendario de una hora en la zona horaria del proyecto, y el día anterior a
+ * otro.
+ * @requerimientos RF-28, RF-52 | HU-16, HU-21
  */
 import { ZONA_HORARIA } from '../constantes/reglasJuego';
 
@@ -15,6 +16,11 @@ const FORMATO_DIA = new Intl.DateTimeFormat('en-CA', {
 
 export function calcularDia(milisegundos: number): string {
 	return FORMATO_DIA.format(milisegundos);
+}
+
+// El mes de una hora, AAAA-MM, también en la zona horaria del proyecto.
+export function calcularMes(milisegundos: number): string {
+	return calcularDia(milisegundos).slice(0, 7);
 }
 
 export function calcularDiaAnterior(dia: string): string {

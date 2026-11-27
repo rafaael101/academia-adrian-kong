@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { calcularDia, calcularDiaAnterior } from './calcularDia';
+import { calcularDia, calcularDiaAnterior, calcularMes } from './calcularDia';
 
 describe('calcularDia', () => {
 	it('las 23:59 y las 00:01 de Tijuana son días distintos', () => {
@@ -31,5 +31,12 @@ describe('calcularDiaAnterior', () => {
 		expect(calcularDiaAnterior('2027-01-01')).toBe('2026-12-31');
 		expect(calcularDiaAnterior('2026-11-02')).toBe('2026-11-01');
 		expect(calcularDiaAnterior('2026-11-01')).toBe('2026-10-31');
+	});
+});
+
+describe('calcularMes', () => {
+	it('usa el mes de Tijuana aunque en UTC ya sea el siguiente', () => {
+		expect(calcularMes(Date.parse('2026-12-01T07:59:00Z'))).toBe('2026-11');
+		expect(calcularMes(Date.parse('2026-12-01T08:01:00Z'))).toBe('2026-12');
 	});
 });

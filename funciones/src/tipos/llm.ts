@@ -75,4 +75,13 @@ export interface RespuestaLlm {
 	tokensEntrada: number;
 	tokensSalida: number;
 	motivo: string;
+	// RF-53: De 0 a 2. Las esperas por límite de uso o sobrecarga no cuentan.
+	reintentos: number;
 }
+
+// La firma de llamarLlm. En el emulador se usa el LLM simulado, con la misma firma.
+export type LlamadaLlm = (
+	llave: string,
+	cuerpo: CuerpoLlm,
+	revisarContenido: (contenido: unknown) => unknown,
+) => Promise<RespuestaLlm>;

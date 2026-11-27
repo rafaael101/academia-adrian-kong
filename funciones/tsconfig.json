@@ -6,6 +6,7 @@
 		"outDir": "lib",
 		"types": [],
 		"strict": true,
+		"resolveJsonModule": true,
 		"skipLibCheck": true
 	},
 	"include": ["src"]

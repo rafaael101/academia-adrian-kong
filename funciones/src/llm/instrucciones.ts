@@ -1,7 +1,7 @@
 /**
  * @file instrucciones.ts
  * @description Textos de las instrucciones que recibe el LLM para generar y verificar retos.
- * @requerimientos RC-03, RF-12, RF-13, RF-23, RI-02 | T-02, T-03
+ * @requerimientos RC-03, RF-12, RF-13, RF-23, RI-02 | HU-16, T-02, T-03
  */
 import { INCORRECTAS_GENERADAS } from '../constantes/llm';
 
@@ -29,7 +29,7 @@ Contenido del tema en el programa de la materia: ${solicitud.textoPua}
 Modalidad: ${NOMBRE_MODALIDAD[solicitud.modalidad]}
 Dificultad: ${NOMBRE_DIFICULTAD[solicitud.dificultad]}
 Escribe ${solicitud.cantidad} retos distintos.
-Enunciados que ya existen en este tema y modalidad (no los repitas ni hagas variaciones mínimas): ${listarEnunciados(solicitud.enunciadosExistentes)}
+Enunciados que ya existen en este tema y modalidad (no los repitas ni hagas variaciones mínimas): ${listarEnunciados(solicitud.enunciadosExistentes)}${escribirPersonalizacion(solicitud)}
 
 Reglas:
 1. Todo en español. El código, en el lenguaje propio del tema.
@@ -60,6 +60,21 @@ function escribirPractica(solicitud: SolicitudLote): string {
 		return PRACTICA_GENERAL;
 	}
 	return `${PRACTICA_GENERAL} Los fragmentos de "encuentra_error" y "completa_codigo" son ${solicitud.tipoCodigo}.`;
+}
+
+// RF-12: Cada línea solo va si su lista tiene datos. El banco base manda las dos vacías, así que sus instrucciones no
+// cambian.
+function escribirPersonalizacion(solicitud: SolicitudLote): string {
+	let texto = '';
+	if (solicitud.conceptosConErrores.length > 0) {
+		const conceptos = solicitud.conceptosConErrores.join(', ');
+		texto += `\nDa prioridad a estos conceptos, en los que el estudiante ha fallado: ${conceptos}.`;
+	}
+	if (solicitud.areasInteres.length > 0) {
+		const areas = solicitud.areasInteres.join(', ');
+		texto += `\nCuando el tema lo permita, ambienta los casos en estas áreas de interés: ${areas}.`;
+	}
+	return texto;
 }
 
 function nombrarSemestre(semestre: number | null): string {
